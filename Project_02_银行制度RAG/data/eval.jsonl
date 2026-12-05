@@ -1,0 +1,32 @@
+{"id": "E01", "account": "sz_staff", "question": "分期手续费是多少？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["installment-2026:installment_fee"], "must_include": ["4 演练点"]}
+{"id": "E02", "account": "sz_staff", "question": "那时办卡分期的服务费每期记多少？", "as_of": "2026-05-31", "expected_status": "answered", "expected_citations": ["installment-2025:installment_fee"], "must_include": ["7 演练点"]}
+{"id": "E03", "account": "sz_staff", "question": "到了版本切换那天，分期扣几个点？", "as_of": "2026-06-01", "expected_status": "answered", "expected_citations": ["installment-2026:installment_fee"], "must_include": ["4 演练点"]}
+{"id": "E04", "account": "sz_staff", "question": "分期反悔的窗口有多长？", "as_of": "2025-12-31", "expected_status": "answered", "expected_citations": ["installment-2025:installment_cancel"], "must_include": ["48 小时"]}
+{"id": "E05", "account": "sz_staff", "question": "分期手续费和撤销分期有什么要求？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["installment-2026:installment_fee", "installment-2026:installment_cancel"], "must_include": ["4 演练点", "24 小时"]}
+{"id": "E06", "account": "gz_staff", "question": "现在最多能分多少期？可选的期数有哪些？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["installment-2026:installment_cycle"], "must_include": ["3 期", "6 期", "12 期"]}
+{"id": "E07", "account": "sz_staff", "question": "工单多久受理？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["ticket-sz:ticket_response"], "must_include": ["2 个模拟工作小时"]}
+{"id": "E08", "account": "gz_staff", "question": "工单多久受理？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["ticket-gz:ticket_response"], "must_include": ["5 个模拟工作小时"]}
+{"id": "E09", "account": "partner_staff", "question": "工单多久受理？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["partner-ticket:ticket_response"], "must_include": ["9 个模拟工作小时"]}
+{"id": "E10", "account": "gz_staff", "question": "关闭单恢复的宽限有几天？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["ticket-gz:ticket_reopen"], "must_include": ["6 个演练日"]}
+{"id": "E11", "account": "sz_staff", "question": "预约迟到还能留号多久？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["counter-sz:counter_reserve"], "must_include": ["15 分钟"]}
+{"id": "E12", "account": "gz_staff", "question": "预约迟到还能留号多久？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["counter-gz:counter_reserve"], "must_include": ["25 分钟"]}
+{"id": "E13", "account": "gz_staff", "question": "我到柜面要带哪种训练凭条？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["counter-gz:counter_documents"], "must_include": ["黄色演练凭条", "预约编号"]}
+{"id": "E14", "account": "risk_officer", "question": "红灯复核需要谁确认？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["risk-operations:risk_manual"], "must_include": ["双人复核组"]}
+{"id": "E15", "account": "sz_staff", "question": "红灯复核需要谁确认？", "as_of": "2026-11-23", "expected_status": "refused", "expected_citations": [], "must_include": []}
+{"id": "E16", "account": "partner_staff", "question": "红灯复核需要谁确认？", "as_of": "2026-11-23", "expected_status": "refused", "expected_citations": [], "must_include": []}
+{"id": "E17", "account": "maintainer", "question": "红灯复核需要谁确认？", "as_of": "2026-11-23", "expected_status": "refused", "expected_citations": [], "must_include": []}
+{"id": "E18", "account": "risk_officer", "question": "稽核样本导出用哪类演练回执？", "as_of": "2026-11-23", "expected_status": "refused", "expected_citations": [], "must_include": []}
+{"id": "E19", "account": "maintainer", "question": "稽核样本导出用哪类演练回执？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["audit-operations:audit_export"], "must_include": ["紫色审计回执"]}
+{"id": "E20", "account": "maintainer", "question": "稽核档案留多久，起算点在哪里？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["audit-operations:audit_retention"], "must_include": ["120 个演练日", "归档登记时间"]}
+{"id": "E21", "account": "partner_staff", "question": "这家机构月付附加费每次计多少点？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["partner-installment:installment_fee"], "must_include": ["13 演练点"]}
+{"id": "E22", "account": "partner_staff", "question": "旧账单能往回查几个月？", "as_of": "2026-11-23", "expected_status": "refused", "expected_citations": [], "must_include": []}
+{"id": "E23", "account": "sz_staff", "question": "哪天推送账单，且旧账单可以查几个月？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["statement:statement_window", "statement:statement_archive"], "must_include": ["9 日 18:00", "18 个月"]}
+{"id": "E24", "account": "sz_staff", "question": "找不到卡，先暂时冻住训练卡能撑多久？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["card-safety:temporary_freeze"], "must_include": ["36 小时"]}
+{"id": "E25", "account": "sz_staff", "question": "向同事一次积分赠送最多多少演练点？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["rewards:points_transfer"], "must_include": ["160 演练点"]}
+{"id": "E26", "account": "sz_staff", "question": "想知道代理授权能用多久？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["delegate:delegate_expiry"], "must_include": ["16 小时"]}
+{"id": "E27", "account": "gz_staff", "question": "提交测试后退款一直没到，达到多久需要登记？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["refund-routing:refund_followup"], "must_include": ["11 个模拟工作小时"]}
+{"id": "E28", "account": "sz_staff", "question": "分期手续费是多少？", "as_of": "2024-12-31", "expected_status": "refused", "expected_citations": [], "must_include": []}
+{"id": "E29", "account": "gz_staff", "question": "模拟银行有工资的税率表吗？", "as_of": "2026-11-23", "expected_status": "refused", "expected_citations": [], "must_include": []}
+{"id": "E30", "account": "sz_staff", "question": "我要把分期账单和柜面申请都打印为申报证明，模板在哪？", "as_of": "2026-11-23", "expected_status": "refused", "expected_citations": [], "must_include": []}
+{"id": "E31", "account": "gz_staff", "question": "演练开票完成后，下载模拟票据还有多久的窗口？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["invoice:invoice_download"], "must_include": ["14 个演练日"]}
+{"id": "E32", "account": "sz_staff", "question": "支持面板正常时，支持表单附件允许多大？", "as_of": "2026-11-23", "expected_status": "answered", "expected_citations": ["digital-support:service_attachment"], "must_include": ["6 MiB"]}

@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业微信 AI 应用后台 · 按岗位要求练面试与 C++</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #edf3f4;
+      --paper: #fff;
+      --ink: #18323b;
+      --muted: #405a65;
+      --line: #c8d8da;
+      --accent: #075b53;
+      --answer: #eaf5f2;
+      --follow: #edf3fa;
+      --link: #104f78;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font: 17px/1.8 system-ui, "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(960px, calc(100% - 36px)); margin: 28px auto 50px; }
+    header, section, footer {
+      margin-bottom: 18px;
+      padding: clamp(16px, 4.2vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+    }
+    header { border-top: 5px solid var(--accent); }
+    h1, h2, h3, h4 { line-height: 1.42; margin: 0 0 .5em; }
+    h1 { font-size: clamp(29px, 5.5vw, 42px); }
+    h2 { font-size: clamp(22px, 3.7vw, 28px); }
+    h3 { font-size: 21px; }
+    h4 { font-size: 19px; }
+    p { margin: .55em 0 .8em; }
+    a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    .intro { font-size: 1.1em; font-weight: 550; }
+    .date, summary { color: var(--accent); font-weight: 680; }
+    .muted, .plain, .jd-text, .references { color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: .4em 1em; }
+    .actions { margin-top: 13px; }
+    button {
+      font: inherit;
+      color: var(--accent);
+      background: var(--paper);
+      border: 1px solid #7da19c;
+      border-radius: 6px;
+      padding: 5px 11px;
+      margin: 0 5px 5px 0;
+      cursor: pointer;
+    }
+    summary { width: fit-content; cursor: pointer; }
+    :focus-visible { outline: 3px solid #9c4d0c; outline-offset: 3px; }
+    .jd-list { padding-left: 1.5em; }
+    .jd-list li, #practice li { margin-bottom: .45em; }
+    .references { font-size: .9em; margin-top: 18px; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0 12px;
+    }
+    .section-heading a { font-size: .85em; }
+    .topic { margin-top: 24px; color: var(--accent); }
+    .card { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+    .card:target { border-top-color: var(--accent); border-top-width: 3px; }
+    section, .card { scroll-margin-top: 16px; }
+    details { padding: 7px 13px; border-radius: 7px; background: var(--answer); }
+    details p { margin-left: 1em; }
+    .follow { margin-top: 1em; }
+    .follow-answer { background: var(--follow); }
+    pre { padding: 8px 12px; border-radius: 5px; overflow: auto; background: #f5f7fa; }
+    @media (max-width: 580px) {
+      main { width: calc(100% - 20px); margin-top: 10px; }
+      body { font-size: 16px; }
+    }
+
+  </style>
+</head>
+<body>
+<main>
+  <header id="top">
+    <p class="date">广州 WXG · 11 月 27 日面试准备</p>
+    <h1>企业微信 AI 应用后台<br>按岗位要求练面试</h1>
+    <p class="intro">从面试官的角度练 44 道主问题和追问，其中 21 道围绕 C++、STL 和相关手写题。</p>
+    <p>先看岗位清单。进到每题，读「先理解」，试着用自己的话回答，再展开参考口述。回答项目时用真实的工作动作和测试记录，回答设计题时从「我会怎么做」讲起。</p>
+    <nav aria-label="快速跳转">
+      <a href="#jd">岗位清单</a>
+      <a href="#req2">C++ 经典题</a>
+      <a href="#req3">分布式与微服务</a>
+      <a href="#req4">网络、数据库与缓存</a>
+      <a href="#practice">一轮模拟</a>
+    </nav>
+    <div class="actions" hidden>
+      <button type="button" data-state="open">展开主问题答案</button>
+      <button type="button" data-state="close">收起所有答案</button>
+    </div>
+  </header>
+  <section id="jd" aria-labelledby="jd-title">
+    <h2 id="jd-title">岗位清单</h2>
+    <p>点任意一条，跳到这一要求对应的面试题和回答。岗位清单按腾讯招聘正文原顺序概括。</p>
+    <h3>4 条岗位职责</h3>
+    <ol class="jd-list">
+      <li><a href="#duty1">设计和开发企业微信的文档 AI 模块，涉及 Agent 工程以及通过命令行（CLI）开放能力。</a> <span class="muted">（2 题）</span></li>
+      <li><a href="#duty2">和产品经理、算法团队合作，让 AI 功能用于日常文档协作，改善使用体验和效率。</a> <span class="muted">（2 题）</span></li>
+      <li><a href="#duty3">参与 AI 后台架构设计，让服务能处理大量同时到来的请求，并控制响应延迟。</a> <span class="muted">（2 题）</span></li>
+      <li><a href="#duty4">持续维护服务性能，确保系统运行稳定，并且出现问题时容易定位、修改和验证。</a> <span class="muted">（2 题）</span></li>
+    </ol>
+    <h3>6 条任职要求</h3>
+    <ol class="jd-list">
+      <li><a href="#req1">计算机相关专业本科及以上。正文要求两年以上后台开发经验，有 AI 应用开发经验优先。招聘页顶部另标“三年以上工作经验”。</a> <span class="muted">（2 题）</span></li>
+      <li><a href="#req2">能用 C++、Go 等语言中的至少一种做后台开发，掌握常见的数据结构和算法。</a> <span class="muted">（21 题）</span></li>
+      <li><a href="#req3">熟悉分布式系统和微服务架构，并有高并发、大规模服务的开发经历。</a> <span class="muted">（4 题）</span></li>
+      <li><a href="#req4">具备计算机基础，熟悉网络协议以及数据库、缓存相关技术。</a> <span class="muted">（6 题）</span></li>
+      <li><a href="#req5">遇到复杂问题时，能把现象拆开分析，独立排查并找到解决办法。</a> <span class="muted">（1 题）</span></li>
+      <li><a href="#req6">和相关团队对齐需求与交付，遇到涉及多方的问题时，能够推动处理进度。</a> <span class="muted">（2 题）</span></li>
+    </ol>
+    <p class="references"><a href="https://careers.tencent.com/jobdesc.html?postId=2089728223888977920">腾讯招聘 · 广州 WXG 岗位全文</a></p>
+  </section>
+  <section id="duty1" aria-labelledby="duty1-title">
+    <div class="section-heading">
+      <h2 id="duty1-title">职责 1 · 开发文档 AI 功能，涵盖 Agent 工程和对外 CLI 开放</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">设计和开发企业微信的文档 AI 模块，涉及 Agent 工程以及通过命令行（CLI）开放能力。</p>
+    <article id="agent-flow" class="card">
+      <h3>用户说「汇总三份周报，写到共享文档」，你怎么做后台？</h3>
+      <p class="plain"><strong>先理解</strong>　把这句话拆开。先知道谁在发请求、能读哪几份周报，再生成草稿，最后才是有副作用的写入。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先由服务端确认身份和可读文档，再读取用户有权访问的内容，生成带来源的草稿。让用户确认具体改动，并把确认绑定到目标文档、改动内容和版本。真正提交时再检查编辑权限，更新时校验版本，写完返回结果。任务里每一次工具调用都可以记录状态，失败后能定位到具体步骤。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　模型发来一个写文档的工具请求，为什么还要由后台判断能不能写？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>模型给的是一个建议动作。后台握有可信的用户身份和文档权限，还要核对参数、确认状态及版本。假如草稿生成后同事改了原文，我会提示版本冲突，重新生成差异，再让用户确认。</p>
+      </details>
+    </article>
+    <article id="cli-contract" class="card">
+      <h3>文档能力对 CLI 开放，你会先定哪些接口行为？</h3>
+      <p class="plain"><strong>先理解</strong>　CLI 是终端入口。脚本只会看到输出和退出状态，接口要能让它分辨成功、参数错误、无权限和暂时失败。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会把交互入口和后台能力分开设计。CLI 接受文档 ID 等参数，发请求时带上授予它的身份或凭证。服务端校验权限，返回明确错误码。成功结果给脚本稳定的结构化输出，诊断信息走错误输出。读操作和写操作明确各自语义，写入失败时让调用方知道结果已确认失败，还是目前无法确认。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　退出码非零就让脚本自动重试，可以吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>先看错误是否可恢复。无权限和参数错误应让调用方纠正，临时故障可以在时限内退避重试。如果写请求结果不明确，先查询任务结果，或用同一个幂等标识重试，让服务端识别这是同一次操作。</p>
+      </details>
+    </article>
+
+    <p class="references"><a href="https://github.com/WecomTeam/wecom-cli">企业微信公开 CLI</a></p>
+  </section>
+  <section id="duty2" aria-labelledby="duty2-title">
+    <div class="section-heading">
+      <h2 id="duty2-title">职责 2 · 与产品、算法合作，把 AI 用到文档协作中</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">和产品经理、算法团队合作，让 AI 功能用于日常文档协作，改善使用体验和效率。</p>
+    <article id="rag-sources" class="card">
+      <h3>RAG 检索找到了文档，为什么答案仍可能错？你会怎么评测？</h3>
+      <p class="plain"><strong>先理解</strong>　候选列表里存在正确材料、模型实际读到这段材料、给出的结论被材料支持，是三次检查。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先看授权与版本过滤，再对照候选列表确认有没有找对段落。候选正确后检查最终给模型的上下文，防止重排或截断漏掉它。最后抽样核对答案是否符合引用原文，包括例外和数字。评估时把证据召回、答案准确性和引用支持拆开报，并准备无权限、无证据和多来源题。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　Recall@5 有 90%，能说答案正确率有 90% 吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>得先看 Recall 按证据条目还是按题计算。比如需要两条证据的题，只找回一条，按证据算是 50%，而且还没验证答案。最终正确率要按单独标注的题目和评分规则测。</p>
+      </details>
+    </article>
+    <article id="product-metric" class="card">
+      <h3>产品说文档摘要上线要“帮用户省时间”，你怎么和产品、算法定验收？</h3>
+      <p class="plain"><strong>先理解</strong>　“省时间”要落到具体动作，例如用户从打开三份文档到拿到可用摘要用了多久。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会和产品先确认典型用户场景，比如汇总周报，定义什么叫可用答案。算法侧检查遗漏、错误和引用，后台侧检查任务成功率、耗时和异常提示。先用同一批样本走新旧流程，比较从发起到可用结果的时间，再看实际使用里用户是否采纳和要改多少。这样才能判断前端显示快一点是否真的改善了完整流程。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　采纳率低，你先改模型还是先查系统？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>我会把未采纳的请求按超时、失败、有结果但没人用等现象拆开，抽样看失败记录和实际输出。比如许多用户在任务完成前退出，先查耗时与进度体验。如果生成很快但事实错误多，就有证据查检索和生成。</p>
+      </details>
+    </article>
+
+  </section>
+  <section id="duty3" aria-labelledby="duty3-title">
+    <div class="section-heading">
+      <h2 id="duty3-title">职责 3 · 参与后台架构设计，优化并发能力和响应速度</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">参与 AI 后台架构设计，让服务能处理大量同时到来的请求，并控制响应延迟。</p>
+    <article id="qwen-throughput" class="card">
+      <h3>你报告里并发从 1 到 4，吞吐涨了，为什么首段却更慢？</h3>
+      <p class="plain"><strong>先理解</strong>　吞吐看全体请求一秒产出多少，首段等待看单个用户等多久才见到文字。两者可以同时变大。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>在本机 3090、Qwen2.5-1.5B、短问题和 48 token 上限的复测里，并发从 1 到 4，三轮平均输出吞吐约从 88 到 333 token 每秒，平均首段等待约从 15 到 26 毫秒。这表示同一秒处理的总输出变多，用户等待开头略变长。可能原因包括入队等待和不同请求争用计算资源。要确认根因，我会比较排队、prefill 和 decode 等分段计时，并固定输入输出做对照。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　你说的 TTFT 是真的首 token 吗？TPOT 怎么算？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>这次脚本里的客户端指标用第一个非空文本块近似 TTFT。流式块可能带多个 token。TPOT 用完整耗时减去首段等待，再除以输出 token 数减一，只有至少两个输出 token 才计算。结束信号的时间也会进入这个近似值。</p>
+      </details>
+    </article>
+    <article id="slow-agent" class="card">
+      <h3>用户反馈文档 AI 很慢，后台接到问题后你怎么定位？</h3>
+      <p class="plain"><strong>先理解</strong>　先确认“慢”指看见开头慢，还是整个任务做完慢。再沿同一次请求拆时间。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先拿一个失败或变慢的任务编号，结合用户侧时间与后台记录确认慢在哪个时间段。在后台把入队、读文档、检索、模型生成、工具执行和写回分段。找到耗时突出的阶段后，在输入规模和并发相当的条件下做对照。比如怀疑长文档，固定并发比较短文档和长文档的读取时间、输出长度和完成时间。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　P95 是什么？为什么平均值正常还可能有人抱怨？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>在同一统计窗口里，P95 可以理解为约 95% 的样本耗时低于或等于这个位置的值。少数长任务或超时可能让尾部明显变慢，平均值看不出来。还要同时看错误率、样本量和成功请求之外的耗时。</p>
+      </details>
+    </article>
+
+    <p class="references"><a href="../Project_01_LLM推理部署与测试/docs/测试报告.md">本机 3090 测试报告</a></p>
+  </section>
+  <section id="duty4" aria-labelledby="duty4-title">
+    <div class="section-heading">
+      <h2 id="duty4-title">职责 4 · 维护服务表现，保证稳定性和可维护性</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">持续维护服务性能，确保系统运行稳定，并且出现问题时容易定位、修改和验证。</p>
+    <article id="health-500" class="card">
+      <h3>服务健康检查通过，但生成接口报 500，你做过怎样的排查？</h3>
+      <p class="plain"><strong>先理解</strong>　健康接口与真正生成走的路径不同。前者能响应时，后者仍可能因为运行依赖而失败。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>本机 Qwen 复测中，健康检查与模型列表都能返回，但生成请求是 500。最小请求配合服务端日志把问题缩小到 outlines 解码后端，日志明确报 pyairports 导入失败。在当时环境里切换到可导入的 lm-format-enforcer 后，重新验证了普通、流式和错误参数等六项接口用例。能够确认的是普通文本生成恢复，为什么模块在原环境不可导入仍需要额外证据。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　修完后接口返回 HTTP 200，你怎么确认流式真正成功？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>检查流里面有有效正文、用量信息和结束事件。如果准备上线，我还会补流中断用例。复跑原来会报错的请求，再跑普通和流式生成用例。那次验证的范围是普通文本生成。</p>
+      </details>
+    </article>
+    <article id="release-tests" class="card">
+      <h3>修改了 Agent 文档写回逻辑，上线前你会怎么验收？</h3>
+      <p class="plain"><strong>先理解</strong>　有写入副作用的功能，最终要回到文档确认实际状态。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先定下可核验的结果。正常路径验证有权限的用户确认后，目标文档只增加预期内容。异常路径覆盖无权限、版本冲突和超时重试。上线时可先让小范围流量使用，监控写入失败、重复写、请求耗时和状态不明确的比例。发现异常后能够关闭该入口或恢复旧版本，并查明已发出的写入结果。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　功能回滚了，已经重复写入的文档会自己恢复吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>应用版本回滚主要影响后续请求。已经写入的内容需要按操作记录或文档版本核对，必要时通过受控的撤销或修复流程处理。我要事先考虑怎样识别受影响的任务。</p>
+      </details>
+    </article>
+
+    <p class="references"><a href="../Project_01_LLM推理部署与测试/docs/问题排查记录.md">Qwen 生成报错的排查记录</a></p>
+  </section>
+  <section id="req1" aria-labelledby="req1-title">
+    <div class="section-heading">
+      <h2 id="req1-title">要求 1 · 计算机相关本科及以上，有后台开发经验，做过 AI 应用优先</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">计算机相关专业本科及以上。正文要求两年以上后台开发经验，有 AI 应用开发经验优先。招聘页顶部另标“三年以上工作经验”。</p>
+    <article id="own-ascend" class="card">
+      <h3>你有多长的后台开发经历？昇腾项目里具体写了什么、交付了什么？</h3>
+      <p class="plain"><strong>先理解</strong>　工作经历、测试交付经历和独立开发服务的经历，先按实际时间和职责讲清楚。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我的主要语言是 C++，我的后台开发经历是【这里按你的实际经历填时间和主要职责】。昇腾项目里客户给出测试目标，我在服务器上执行推理测试、收集数据和交付结果，命令编写用过 AI 辅助，后续深入分析由客户团队完成。另一个本机项目用 3090 做接口验证与并发测试，脚本和实验有 Codex 协助。我可以用原始记录说明其中一轮的测试口径和限制。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　如果我只能让你挑一个亲手做过的动作来展开，你选什么？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>我会选一轮自己执行并收集结果的测试。讲清当时客户要看的指标、我在服务器上跑了哪个步骤、产物长什么样。如果现场已经讨论本机实验，再拿其中一轮的记录说明计时点和统计分母。</p>
+      </details>
+    </article>
+    <article id="rag-actual" class="card">
+      <h3>你讲的银行 RAG 是生产项目吗？你实际验证了什么？</h3>
+      <p class="plain"><strong>先理解</strong>　把课程案例的内容和本机能复核的实验分开，现场可以直接给一条具体问答。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>银行制度知识库是课程案例，简历里涉及的文档数与召回提升来自案例或规划。我能展开讲已经验证过的设备售后知识库。用工单 CSV 生成八个块，在本地用 BGE-M3 做向量、Milvus 存储检索，Qwen2.5-7B 回答了 WO-004 的设备型号。我能把答案 S10 与引用中的工单内容对起来。这次验证的是一条可复核的问答链路。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　你怎么证明换成另一批工单也有同样效果？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>要用多批留出的题评测，覆盖相似编号、跨文档、无答案和权限条件。给每题标正确证据，再分别看检索与生成是否正确。一条跑通用例可以复现流程，覆盖率和准确率需要独立的数据。</p>
+      </details>
+    </article>
+
+    <p class="references"><a href="腾讯企业微信_1119项目面试朗读笔记.html">11 月 19 日项目朗读笔记</a></p>
+  </section>
+  <section id="req2" aria-labelledby="req2-title">
+    <div class="section-heading">
+      <h2 id="req2-title">要求 2 · 熟练使用 C++、Go 等至少一种后端语言，熟悉数据结构与算法</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">能用 C++、Go 等语言中的至少一种做后台开发，掌握常见的数据结构和算法。</p>
+    <p>先练 <a href="#cb1">vector 扩容</a>、<a href="#cb2">关联容器</a>、<a href="#ca2">智能指针</a>、<a href="#ca5">虚析构</a>、<a href="#cb5">条件变量</a>。被追问时用一个具体对象、线程或操作顺序把边界说明白。</p>
+    <h3 class="topic">简历开场与工程基础</h3>
+    <article id="cpp-intro" class="card">
+      <h4>你说熟练使用 C++，实际用过哪些 C++11 或 C++17 特性？</h4>
+      <p class="plain"><strong>先理解</strong>　从自己能解释的代码说起。说一个特性、一段代码，以及它解决的问题。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我的主要语言是 C++。我会选自己真实写过的一个例子来展开，比如用 lambda 写优先队列的比较规则、用 STL 容器实现有序查询或缓存。准备讲工程写法时，我也可以解释智能指针怎样表达所有权、作用域锁怎样保证退出时释放。比如要说使用了 C++17 的结构化绑定，就说明它具体从哪一组键值中取出哪些变量。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　std::function 跟普通 lambda 有什么关系？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>lambda 本身会生成具体的闭包类型，std::function 则提供固定签名的包装，可以装入满足签名的多种可调用对象。这样方便保存统一类型的回调，可能有间接调用或存储开销。异步回调还要留意捕获对象的寿命。</p>
+      </details>
+    </article>
+    <article id="cpp-build" class="card">
+      <h4>一个 .cpp 到可执行文件经过哪些步骤？undefined reference 怎么查？</h4>
+      <p class="plain"><strong>先理解</strong>　编译器先处理每个源文件，链接器再把多个目标文件中的引用和定义配起来。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>通常有预处理、编译、汇编、链接四步。预处理展开头文件和宏，编译做类型检查并生成汇编或其他中间产物，汇编生成目标文件，链接把目标文件和库组合并解析符号。undefined reference 常表示编译时已经有声明，链接却找不到匹配的定义。我会查实现文件有没有参与链接，再看签名或命名空间是否一致。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　头文件里写了函数声明，为什么在另一个 .cpp 调用时还是可能找不到？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>头文件让编译器知道签名。定义所在的源文件如果没加入构建，或者它定义的是另一个签名，链接器还是找不到。先看报错符号，再确认构建清单和实际链接产物。</p>
+      </details>
+    </article>
+    <h3 class="topic">容器、迭代器与常见手写题</h3>
+    <article id="cb1" class="card">
+      <h4>vector 和 list 怎么选？size、capacity 有什么区别？</h4>
+      <p class="plain"><strong>先理解</strong>　vector 把元素连续排在内存里。size 是已经有多少个元素，capacity 是现有空间装满前最多能放多少个元素。list 的节点分散，用指针连接。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我一般先考虑 vector。它支持按下标访问，顺序遍历也更容易利用 CPU 缓存，尾部追加偶尔要扩容搬数据，把这笔成本分摊到多次追加上，平均到每次是常数。中间插删要移动后面的元素。list 已经找到位置时可以常数时间插删，但按下标找位置要顺着链表走，还要为节点多付指针和分配开销。需要频繁移动已定位的节点时，例如 LRU 调整访问顺序，我才考虑 list。</p>
+        <p class="muted">下面是帮助口述的局部代码。</p>
+        <pre><code>std::vector&lt;int&gt; values{10};
+int* first = &amp;values[0];
+values.reserve(values.capacity() + 1);  // 成功时必然重分配
+// 现在 first 已失效。重新取地址后再用。
+first = &amp;values[0];</code></pre>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　reserve 之后是不是可以放心保存指向元素的指针？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>reserve 可以预留空间，但不会增加 size。如果此次 reserve 发生重分配，原有元素的指针、引用和迭代器全部失效。之后只在尾部追加且未超过容量时，已存在元素的指针仍有效，旧的 end() 已失效。即使没扩容，中间插入也会使插入点及之后的指针和迭代器失效。</p>
+      </details>
+    </article>
+    <article id="cb2" class="card">
+      <h4>map 和 unordered_map 有什么区别？查请求 ID 你会选哪个？</h4>
+      <p class="plain"><strong>先理解</strong>　map 按键排序，可以找某个键附近的一段。unordered_map 通过哈希先定位到桶，再比较具体的键。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>map 的查找、插入和删除按键通常是对数复杂度，典型实现是红黑树，还可以用 lower_bound 做范围查询。unordered_map 的查找平均是常数时间，极端碰撞时可能退化到线性。用任务 ID 查状态并且不关心顺序时，我会先考虑 unordered_map。已知数据量时可以 reserve，减少插入过程中的 rehash。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　unordered_map 扩容时，迭代器和元素引用有什么区别？访问不存在的 key 用方括号会怎样？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>rehash 会让迭代器失效，但现有元素的指针和引用仍有效，除非对应元素被删除。方括号会为不存在的键插入并初始化一个值，所以纯查询用 find，C++20 也可以用 contains 判断存在。</p>
+      </details>
+    </article>
+    <article id="cb3" class="card">
+      <h4>遍历 vector 时删掉所有已取消任务，怎么写才正确？</h4>
+      <p class="plain"><strong>先理解</strong>　vector 删除一个元素后，后面的元素会向前挪。旧迭代器指的位置可能已经变化。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我先看是不是要批量删。如果确实需要逐个处理，删除后用 erase 返回的下一个有效迭代器，保留元素时才做自增。循环里要使用当前的 end()，因为删除会让原来的 end() 失效。只按条件整体移除时可以用 remove_if 加 erase，C++20 可以用 std::erase_if，这样每个元素不必反复向前移动。</p>
+        <p class="muted">下面是帮助口述的局部代码。</p>
+        <pre><code>for (auto it = tasks.begin(); it != tasks.end();) {
+    if (it-&gt;cancelled) {
+        it = tasks.erase(it);
+    } else {
+        ++it;
+    }
+}</code></pre>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　换成 list 或 map 时，删除一个元素会影响哪些迭代器？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>list 和 map 删除单个元素，指向那个元素的迭代器与引用会失效，其他元素的仍有效。逐个遍历删除也可以使用 erase 的返回值。</p>
+      </details>
+    </article>
+    <article id="cb8" class="card">
+      <h4>十亿个数找最大的十个，不能一次装进内存，怎么办？</h4>
+      <p class="plain"><strong>先理解</strong>　随时只记住当前最大的十个。这里面最小的那个，是下一个数要超过的门槛。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会顺序扫描数据，用容量为十的最小堆。堆未满时加入新数，堆满后只有新数比堆顶大才替换。整个过程维护的就是已处理数据里的前十个。扩展到 K 至少为二的情况，时间复杂度是 O(N log K)，额外空间是 O(K)。如果结果要按降序给出，再对堆里的 K 个元素排序。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　数据分散在多个文件或分区时，能不能各自求前十再合并？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>可以先在每个分区求局部前十，再把这些结果送进全局最小堆。某个数若在自己分区都排不进前十，那个分区已经有十个排名更靠前的数，按同一排名规则它也进不了全局前十。重复值和并列的顺序要提前约定。</p>
+      </details>
+    </article>
+    <article id="cb9" class="card">
+      <h4>用 C++ 写 LRU 缓存，为什么要哈希表加双向链表？</h4>
+      <p class="plain"><strong>先理解</strong>　哈希表可以马上找到键所在的位置。链表把最近用过的放在一头，把最久没用的放在另一头。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会用 unordered_map 把键映射到 list 的节点迭代器。访问命中或更新时，用 list::splice 把节点挪到最前面。新键插入后如果超过容量，就从尾部删除，并同步删掉哈希表记录。这样 get 和 put 的平均时间都是常数，空间取决于容量。实现时也要处理容量为零和重复更新。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　两个线程同时调用 get，能不能只用共享读锁？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>命中的 get 会调整链表顺序，实际会修改共享状态。最简单的做法是用一把互斥锁保护哈希表与链表的组合操作。并发再高时可以考虑分片，但各片分别淘汰会改变全局严格 LRU 的行为。</p>
+      </details>
+    </article>
+    <h3 class="topic">所有权、生命周期与面向对象</h3>
+    <article id="ca1" class="card">
+      <h4>RAII 是什么？一个请求处理一半抛异常，文件和锁怎么收尾？</h4>
+      <p class="plain"><strong>先理解</strong>　给资源找一个负责收尾的对象。对象结束生命周期时，析构函数会归还资源。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会让对象负责资源的获取和释放。比如锁用 std::lock_guard，文件描述符用有析构函数的包装类。函数正常返回、提前返回或因异常展开栈时，已构造完成的局部对象会按构造的逆序销毁，所以锁会解开，文件也会关闭。需要在一个函数里拿多把锁时，我会先考虑固定加锁顺序或用 std::scoped_lock，并缩短持锁区间。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　构造函数执行一半就抛异常，应该指望这个对象的析构函数释放资源吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>对普通成员初始化失败的情况，外层对象还没构造完成，外层析构函数不会执行。已构造完成的成员和基类会析构，所以应尽早把资源交给成员对象管理。例如先让成员接管文件描述符，后续成员构造失败时它仍能关闭文件。</p>
+      </details>
+    </article>
+    <article id="ca2" class="card">
+      <h4>裸指针、unique_ptr、shared_ptr 和 weak_ptr 怎么选？如何解决循环引用？</h4>
+      <p class="plain"><strong>先理解</strong>　先问谁负责销毁。独占、共同拥有、暂时借用和观察，对应不同的生命周期约定。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>对象只有一个所有者时，我优先用 unique_ptr，需要转手时移动它。多个任务确实要共同维持对象生命周期时，用 shared_ptr，最后一个拥有者离开时释放对象。调用期间只借用已有对象，可以用引用或裸指针表达，也要确认所有者活得够久。若 A 和 B 都用 shared_ptr 指向彼此，外部句柄都释放后它们仍互相持有，强引用数降不到零。我会把其中一个方向改成 weak_ptr，例如子节点观察父节点，需要使用时先 lock 获得临时的强引用。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　有了 weak_ptr，为什么直接调用一次 expired 之后就去用旧指针会有风险？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>检查后到使用前，其他线程可能已经释放最后一个强引用。直接调用 lock 更合适，它返回一个能维持对象存活的 shared_ptr，或者返回空。对象内部数据的并发访问仍要按业务加同步。</p>
+      </details>
+    </article>
+    <article id="ca3" class="card">
+      <h4>shared_ptr 是线程安全的吗？make_shared 有什么取舍？</h4>
+      <p class="plain"><strong>先理解</strong>　分三样看。引用计数、手上的指针变量、指向的业务数据，各有自己的并发规则。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>不同的 shared_ptr 变量可以共享所有权，并在各自线程中复制或销毁，库会维护共同的计数。但同一个 shared_ptr 变量如果一边 reset 一边读，就需要同步，可以用互斥锁或 C++20 的 std::atomic&lt;std::shared_ptr&lt;T&gt;&gt;。指向的业务对象能否并发读写，要看它自己的同步。常见实现里的 make_shared 能把对象和控制块放到一次分配里，减少分配开销。若还留着 weak_ptr，最后一个强引用消失时对象会析构，但这块合并分配的存储通常要等弱引用都消失才释放。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　原来已有一个 shared_ptr，拿到 get() 再构造一个 shared_ptr 行不行？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>通常会得到第二个控制块，两份计数彼此独立，两个拥有者都以为自己应该销毁对象，可能重复释放。需要新的拥有者时直接复制原 shared_ptr。对象在成员函数里需要取得共享所有权时，可在已有共享所有者的前提下用 enable_shared_from_this。</p>
+      </details>
+    </article>
+    <article id="ca6" class="card">
+      <h4>const T&amp; 什么时候能避免拷贝？绑定临时对象一定安全么？</h4>
+      <p class="plain"><strong>先理解</strong>　const 引用表达从这条引用访问时只读。被引用的对象是否活着，还要单独看。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>传一个已经存在的大对象时，const T&amp; 可以借用它，避免单纯为传参再做一次拷贝。像 const std::string&amp; s = std::string(&quot;hi&quot;) 这种在局部引用声明中直接绑定临时对象，会把临时对象的生命周期延长到这个引用的作用域。若把临时对象传给引用参数，它只活到包含函数调用的完整表达式结束。函数把收到的引用原样返回，保存这个结果也不会再次延长临时对象寿命。后续需要一直用的内容，我会用拥有数据的类型保存。</p>
+        <p class="muted">下面是帮助口述的局部代码。</p>
+        <pre><code>std::string owning_text() {
+    return &quot;ready&quot;;          // 调用者得到拥有内容的对象
+}
+
+// 下面是反例。text 在返回时销毁，视图会悬空。
+std::string_view dangling_view() {
+    std::string text = &quot;ready&quot;;
+    return text;
+}</code></pre>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　函数返回一个指向局部 std::string 的 string_view，为什么有问题？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>string_view 只借用字符缓冲区，局部 string 销毁后它仍记着旧地址。这里应按值返回 std::string，或者让调用方提供比视图活得更久的存储。</p>
+      </details>
+    </article>
+    <article id="ca5" class="card">
+      <h4>基类为什么常要虚析构？构造函数里调用虚函数会走到派生类吗？</h4>
+      <p class="plain"><strong>先理解</strong>　多态要考虑两个时机。完整对象已经存在时能调用什么，以及对象正在建立或拆除时哪层已经可用。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>普通的虚函数调用可以根据实际对象类型进入派生类的实现。若接口允许通过 Base* 直接 delete 派生对象，基类应该有虚析构，才能按顺序执行派生类和基类的析构。典型情况下，基类构造时派生部分还没建好，构造函数里调用虚函数走的是当前构造层的版本。析构时类似，派生部分销毁后不会再分派回去。我会把需要调用派生行为的初始化安排在对象构造完成后。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　把 Derived 对象按值传给接收 Base 的函数，虚函数还能调到 Derived 吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>按值只构造了一个 Base 对象，派生层被切掉，叫对象切片。要保留多态，应按引用或指针传递，并保证调用期间实际对象仍存活。</p>
+      </details>
+    </article>
+    <article id="ca8" class="card">
+      <h4>异步回调里的 lambda 按引用捕获有什么隐患？怎么写更稳？</h4>
+      <p class="plain"><strong>先理解</strong>　回调什么时候执行和它在哪儿创建是两件事。创建函数退出后，引用捕获的局部变量可能已经销毁。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先问回调何时执行和谁负责它的数据。如果把局部 std::string 按引用捕获后丢进队列，函数退出了回调才跑，这个引用就悬空了。可以捕获真正拥有内容的值，或者把独占资源移动到回调里，前提是队列接受不可复制的任务。捕获 this 只保存指针，无法延长当前对象寿命。若任务可以随宿主对象消失而取消，可以捕获一个 weak_ptr，在执行前 lock 检查对象是否还能用。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　对象把回调保存在自己身上，回调再捕获自己的 shared_ptr 会怎样？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>对象持有回调，回调反过来持有对象，形成所有权环。可以在回调里只保存 weak_ptr，或由外层明确定义注销时机并解除循环。</p>
+      </details>
+    </article>
+    <article id="ca4" class="card">
+      <h4>拷贝和移动有什么区别？为什么有人强调移动构造要写 noexcept？</h4>
+      <p class="plain"><strong>先理解</strong>　拷贝让两个对象各自保有需要的状态。移动允许接收方复用来源对象持有的资源。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>拷贝一个自己拥有缓冲区的对象时，通常需要独立复制缓冲区。移动可以把缓冲区的所有权转走，并让原对象保持可安全析构的状态。std::move 本身做的是类型转换，后面有没有真正的移动取决于匹配到的操作。vector 扩容需要把老元素迁到新空间，移动如果可能抛异常且类型能复制，常见实现会选择复制来保住异常时原容器不变的保证。业务类优先用 string、vector 和智能指针管理成员，让编译器生成合适的拷贝、移动和析构操作，这叫零法则。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　类型只能移动，移动还可能抛异常，vector 扩容时怎么办？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>容器没有复制这条路时，只能尝试移动。对于尾部追加触发扩容，若不可复制元素的移动构造抛异常，不能依赖原容器保持不变。只有能保证移动过程不抛异常时，我才会为移动构造声明 noexcept。</p>
+      </details>
+    </article>
+    <article id="cpp-forward" class="card">
+      <h4>std::move 和 std::forward 有什么区别？写了 move 一定会搬资源吗？</h4>
+      <p class="plain"><strong>先理解</strong>　std::move 把表达式转换成可供移动的形式。实际走复制还是移动，由类型和可用的构造函数决定。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>std::move 本身只是类型转换。如果有可用的移动构造，目标对象可能接管资源。被移动的标准库对象通常保持有效但状态未指定，适合重新赋值或析构。std::forward 常用在转发引用参数中，按调用者原来的值类别传给下游，左值仍按左值处理，右值才按右值处理。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　为什么把 const std::string 做 std::move，常见结果还是复制？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>转换后仍带 const，类型是 const std::string&amp;&amp;。普通移动构造接收非 const 的右值引用，因为要修改来源对象。复制构造能接收 const 引用，因此这个例子会选复制。</p>
+      </details>
+    </article>
+    <article id="cpp-copy-assignment" class="card">
+      <h4>手写 String 的拷贝赋值，怎样避免双重释放和自赋值问题？</h4>
+      <p class="plain"><strong>先理解</strong>　如果类自己拥有字符缓冲区，两个对象最终要各有独立的一份。先复制新内容，再替换旧资源。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先构造一个临时对象，对来源做深拷贝。复制成功以后，用不会抛异常的 swap 交换两边资源。临时对象离开时自动释放原来这份旧缓冲区。如果复制时分配失败，原对象没有被修改。这个顺序也能自然处理 a 等于自己的情况。</p>
+        <p class="muted">下面是帮助口述的局部代码。</p>
+        <pre><code>String&amp; String::operator=(const String&amp; rhs) {
+    String copy(rhs);  // 复制构造需要深拷贝
+    swap(copy);        // 交换缓冲区和长度，保证不抛异常
+    return *this;
+}</code></pre>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　为什么赋值运算符一般返回 String&amp;？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>返回 *this 的引用便于链式赋值，也避免再拷贝一个临时对象。示例依赖正确的深拷贝构造、析构，以及能交换完整资源状态的 noexcept swap。日常代码优先用 std::string 管理字符存储。</p>
+      </details>
+    </article>
+    <article id="ca7" class="card">
+      <h4>服务常驻内存越来越高，怎么判断是 C++ 内存泄漏？</h4>
+      <p class="plain"><strong>先理解</strong>　先看哪些对象一直活着，再看已经释放的空间有没有留在分配器里供后续复用。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会用重复的同一批请求，观察请求结束、任务队列排空后内存还是否持续上涨。接着看活跃分配量、分配调用栈和业务里的缓存、队列大小，并在可复现的测试环境用 LeakSanitizer 或堆分析工具辅助定位。进程的常驻内存还可能受分配器保留的内存和碎片影响。比如一个任务表忘了清理已完成任务，分配仍然有人引用，工具不一定把它报为不可达泄漏，但业务内存仍会涨。修完后我会用同一负载复测，确认对应对象数量和内存趋势都恢复。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　局部变量 unique_ptr 在作用域结束时，对象在栈上还是堆上？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>局部 unique_ptr 具有自动存储期，它管理的对象如果由 make_unique 创建，通常在动态分配的存储中。两者存储位置可以不同，作用域结束会析构这个 unique_ptr，并通过删除器清理它拥有的对象。</p>
+      </details>
+    </article>
+    <h3 class="topic">锁、原子操作和线程池</h3>
+    <article id="cb4" class="card">
+      <h4>两个线程分别访问任务表和用户表，怎么加锁才能避免死锁？</h4>
+      <p class="plain"><strong>先理解</strong>　线程 A 拿任务锁等用户锁，线程 B 拿用户锁等任务锁，两边都先不放手，就会一直等。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我先把锁保护的内容写清楚，例如任务表和用户表各自守住哪些状态。需要同时拿两个锁时，整个项目应遵守同一加锁顺序，或者用 C++17 的 std::scoped_lock 一次管理多把锁，通过它的多锁算法避开相互等待。锁交给作用域对象管理，函数提前返回或抛异常时也能解锁。会阻塞的外部请求尽量放到锁外，避免把一次慢调用扩大成所有线程都在等。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　用了递归锁，两个线程拿不同锁还可能死锁吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>还是可能。递归锁允许同一个线程重复拿同一把锁，解决的是这一类重复加锁。不同线程之间的循环等待仍要靠一致顺序或统一的多锁策略处理。</p>
+      </details>
+    </article>
+    <article id="cb5" class="card">
+      <h4>线程池没任务时怎么让工作线程睡眠？为什么 condition_variable 要配条件？</h4>
+      <p class="plain"><strong>先理解</strong>　条件变量是叫醒线程的机制。唤醒后得再看队列，因为可能是虚假唤醒，也可能另一个线程先取走了任务。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>工作线程先拿保护队列的 unique_lock，然后 wait，谓词是队列非空或者线程池正在关闭。wait 会释放互斥锁让生产者进来，醒来后重新加锁并检查谓词。生产者在同一把锁下入队，然后通知。这样就算通知发生在线程开始等待之前，线程拿到锁后也能从队列状态判断现在有任务。</p>
+        <p class="muted">下面是帮助口述的局部代码。</p>
+        <pre><code>std::unique_lock&lt;std::mutex&gt; lock(queue_mutex);
+ready.wait(lock, [&amp;] { return stopping || !tasks.empty(); });
+if (!tasks.empty()) {
+    auto task = std::move(tasks.front());
+    tasks.pop();
+    lock.unlock();
+    task();
+}
+// 共享的 stopping 与 tasks 由同一把锁保护。</code></pre>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　如果要求最多等 200 毫秒，反复被唤醒时怎样避免超时被一再延长？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>可以先用 steady_clock 算出固定截止时间，再用带谓词的 wait_until 等到那个时间点。这样即使中间多次醒来，每次都继续用同一个截止时间。超时后按谓词返回值判断条件是否达成，并把重新拿锁的耗时算进实际响应评估。</p>
+      </details>
+    </article>
+    <article id="cb6" class="card">
+      <h4>atomic 和 mutex 怎么选？acquire 和 release 解决什么问题？</h4>
+      <p class="plain"><strong>先理解</strong>　atomic 可以让一个变量的操作不可分割。mutex 能把一组相关动作放在同一个保护区内。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>单个统计计数可以用原子 fetch_add，若它不承担发布其他数据的职责，relaxed 往往够用。检查容量和插入队列这种组合动作涉及共享状态，我会先用同一把互斥锁保护。需要发出数据就绪信号时，写线程先填数据，再 release 写标志。读线程 acquire 读到这次发布的值，才可以按这个协议读取先前写好的数据。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　把余额或库存做成 atomic，先查大于零再减一，就一定不会超卖吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>两个线程可以先后都看到余额大于零，随后分别扣减。检查和修改需要作为一次操作完成，例如锁住整段，或者对同一个整数用 compare_exchange 做条件更新。有多项业务状态要一起维护时，我会优先考虑锁或事务。</p>
+      </details>
+    </article>
+    <article id="cb7" class="card">
+      <h4>怎么设计一个简单的 C++ 线程池？请求突然增多时怎么办？</h4>
+      <p class="plain"><strong>先理解</strong>　固定一组工作线程从队列取任务。队列有上限，服务忙不过来时，提交方会收到明确反馈。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会用固定数量的线程、一个有界任务队列和条件变量。入队时检查容量，队列满时按业务选择限时等待或拒绝并返回可识别的错误，慢任务不会让队列无限堆积。工作线程持锁取走任务，随后在锁外执行。关闭时先停止接收任务，按约定清空或取消剩余工作，唤醒等待者并 join 线程。我会关注排队时间、执行时间和拒绝率，用这些信息判断是队列积压还是任务本身慢。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　CPU 密集和 I/O 密集任务适合共用一个线程池吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>CPU 密集任务的线程数通常先以可用核心数作为起点，再压测调整。I/O 密集任务常在等待，若长期占住同一批工作线程，可能饿死短任务。我会根据负载决定是否分池，或者让适合的 I/O 任务使用非阻塞方式。</p>
+      </details>
+    </article>
+
+    <p class="references"><a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines">C++ Core Guidelines</a> · <a href="https://eel.is/c++draft/container.requirements.general">C++ 工作草案 · 容器</a> · <a href="https://eel.is/c++draft/vector.modifiers">C++ 工作草案 · vector</a> · <a href="https://eel.is/c++draft/util.smartptr.shared">C++ 工作草案 · shared_ptr</a> · <a href="https://eel.is/c++draft/thread">C++ 工作草案 · 线程与同步</a> · <a href="https://www.nowcoder.com/feed/main/detail/594d782ab0654bc0a7f1b03b510f6027">腾讯 WXG 后端面经（候选人自述）</a></p>
+  </section>
+  <section id="req3" aria-labelledby="req3-title">
+    <div class="section-heading">
+      <h2 id="req3-title">要求 3 · 熟悉分布式和微服务，有大规模、高并发服务开发经验</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">熟悉分布式系统和微服务架构，并有高并发、大规模服务的开发经历。</p>
+    <article id="bd1" class="card">
+      <h3>周一早上一批员工同时用 AI 汇总周报，怎样避免模型和任务队列被压垮？</h3>
+      <p class="plain"><strong>先理解</strong>　限流控制一段时间内放进多少请求，并发上限控制同时处理多少。队列只能用来吸收短时波动，排满了也要有明确处理方式。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会在入口做租户级限流，防止一个大租户用光共享资源。模型调用侧还要单独限制同时执行的数量，因为请求耗时可能差别很大。耗时较长的汇总可以进有上限的队列，把任务编号返回给用户，让他能查询进度。排队太久可以提示繁忙或到期结束。压测时我会同时看排队耗时、成功率、P95 完成时间和模型调用的并发量。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　请求数没增加，为什么光加大队列可能让用户等得更久？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>如果模型处理能力已经到上限，加队列只会让更多任务等待。先看任务是排队慢还是模型实际执行慢，再判断该扩容、调并发上限，还是减少单次任务的输入规模。</p>
+      </details>
+    </article>
+    <article id="bd2" class="card">
+      <h3>追加文档的请求超时，你会自动重试吗？怎样防止追加两遍？</h3>
+      <p class="plain"><strong>先理解</strong>　客户端等不到回复时，写入可能已经成功。幂等的意思是同一笔业务操作重复提交，最终效果仍只有一次。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先把读取和写入分开。读取遇到短暂错误，可以在总时间预算内做少量退避重试。追加文档要用一个稳定的操作编号，同一次用户确认产生的请求始终沿用它。写入服务把这个编号关联到已提交的结果，重复收到时返回原结果。如果下游无法根据编号去重，我会先查写入结果，并根据确认情况决定下一步。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　加 Redis 锁，能保证整个写入过程只执行一次吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>Redis 锁可以约束同时执行的请求。进程可能在写入成功后、登记结果前崩溃，锁过期后下一次调用仍可能再写。最终要让写入方识别同一操作，或者让操作编号与结果在同一个事务中落库。</p>
+      </details>
+    </article>
+    <article id="bd3" class="card">
+      <h3>长文档汇总为什么要做成异步任务？任务中途进程挂了怎么恢复？</h3>
+      <p class="plain"><strong>先理解</strong>　网页提交后立刻拿到任务编号，后台排队处理并持续更新进度。用户离开页面后，也可以回来查结果。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>提交时我会先持久化任务和状态，再让工作进程处理。较长的任务可以按读取、生成和写入等阶段记录进度，也要保留重跑这一阶段需要的输入。工作进程拿到消息后要等处理结果落库，再确认消费。进程中途退出后，未确认的消息可重新投递，新的工作进程根据已记录的状态继续。涉及文档写入的阶段要用同一操作编号去重。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　任务落库成功，但发送消息失败了，怎么办？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>可以把任务和一条待发送事件放到同一个数据库事务里。后台扫描已经提交的事件，再重试发送消息。消息也可能重复发送，所以消费者仍要按任务编号和阶段去重。</p>
+      </details>
+    </article>
+    <article id="bd4" class="card">
+      <h3>把后台服务从 1 台扩到 10 台，为何并发能力可能没涨？</h3>
+      <p class="plain"><strong>先理解</strong>　多台机器能分担后台逻辑。它们如果共用同一个模型服务、数据库或热点文档，瓶颈还可能留在原地。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先把常用请求分成鉴权、查资料、排队、模型生成和写回，再看每段耗时和并发。请求接入层尽量做成无状态，任务状态放到共享存储，这样可以分流到不同实例。后台扩容后，模型配额、数据库连接或热点文档写入依然可能是瓶颈。一次只调整一个环节，用同一批流量对照吞吐、尾延迟和错误率。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　多台实例同时抢同一热点任务，应该怎么处理？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>先明确这段工作是否允许重复。只读计算可以合并同一任务的重复请求，真正写入则需要任务认领和写入条件，例如由数据库原子更新认领状态，再用任务编号检查重复提交。</p>
+      </details>
+    </article>
+
+  </section>
+  <section id="req4" aria-labelledby="req4-title">
+    <div class="section-heading">
+      <h2 id="req4-title">要求 4 · 计算机基础扎实，熟悉网络协议、数据库和缓存</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">具备计算机基础，熟悉网络协议以及数据库、缓存相关技术。</p>
+    <article id="mysql-isolation" class="card">
+      <h3>MySQL 的读已提交和可重复读有什么区别？用两笔事务举例。</h3>
+      <p class="plain"><strong>先理解</strong>　先区分普通查询和会加锁的查询。面试时最容易讲清的是同一个事务重复读取一行。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>假设事务 A 普通查询看到任务状态是“处理中”，事务 B 改成“已完成”并提交。InnoDB 的读已提交下，A 后续的普通一致性读会用新的快照，可以看到“已完成”。可重复读下，同一事务的普通查询通常沿用第一次一致性读建立的快照，所以还会看到旧状态。InnoDB 默认是可重复读，实际以配置为准。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　那用 SELECT ... FOR UPDATE 读的也是之前的快照吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>它是加锁读，通常会读取当前可用的数据并对读到的记录加锁，必要时等待其他事务释放锁。不可把普通快照读的结论套给它。具体锁范围还与索引、查询条件和隔离级别有关。</p>
+      </details>
+    </article>
+    <article id="cpp-epoll" class="card">
+      <h3>Linux 下有很多长连接，select 和 epoll 的差别在哪里？</h3>
+      <p class="plain"><strong>先理解</strong>　可以想成同时等很多文件描述符。多数连接一时没有数据，关键是怎样拿到这一批就绪连接。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>select 每次把感兴趣的描述符集合交给内核，返回后应用通常还要扫描这个集合。epoll 可以提前登记描述符，后面等待内核返回一批已经就绪的事件，适合连接多但一时活跃的较少的场景。事件循环里还要避免一个慢任务长时间占着线程，否则即使用 epoll，其他连接也会被拖慢。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　边缘触发只读了一半就退出，可能发生什么？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>剩余数据已经在缓冲区里，可能没有新的就绪变化来提醒你。常见做法是用非阻塞描述符，每次尝试读到 EAGAIN，再等下一次通知。实际实现还要考虑处理预算，避免单连接长期占据事件循环。</p>
+      </details>
+    </article>
+    <article id="bd5" class="card">
+      <h3>用 TCP、HTTP 和 SSE 实现模型边生成边显示，它们各管什么？</h3>
+      <p class="plain"><strong>先理解</strong>　以 HTTP/1.1 或 HTTP/2 为例，TCP 提供有序字节流，HTTP 传请求和响应，SSE 在一次响应里分批送文本事件。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>客户端先发 HTTP 请求，服务端保持响应打开，用 SSE 事件陆续送草稿和进度。以基于 TCP 的 HTTP 连接为例，TCP 按序交付字节，应用根据 SSE 格式识别每条事件的边界。显示层可以收到第一段就先展示。服务端还要定义完成、失败和取消时的行为。记录性能时，我会把首个有内容的事件与最终完成分开计时。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　本机流式很快，经过代理后变成一次性返回，你会检查哪里？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>沿服务进程、反向代理和浏览器分别看事件到达时间。我会检查服务端是否及时写出事件，代理是否缓冲响应，以及前端是否等待读完全文才更新界面。</p>
+      </details>
+    </article>
+    <article id="bd6" class="card">
+      <h3>按企业查询最近完成的文档任务，索引和分页怎么设计？</h3>
+      <p class="plain"><strong>先理解</strong>　复合索引会先按前面的列分组，再按后面的列排序。把常见过滤列放在前面，可以更快定位查询范围。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>假设查询固定企业和任务状态，再按完成时间倒序，我会考虑按 tenant_id、status、finished_at、id 建联合索引。时间相同的任务再用 id 排序，让翻页顺序确定。翻到下一页时，可以传上一页末尾的时间和 id，从那个位置接着查。具体还要用执行计划确认扫描行数和排序情况，并看这个索引给写入带来的成本。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　为什么翻到很后面的 OFFSET 可能慢，游标分页能解决什么？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>OFFSET 很大时，数据库往往要先走过并丢弃前面很多结果。游标分页能从有索引的排序位置继续读。若要求翻页期间结果不发生变化，还需要明确数据快照或查询时间范围。</p>
+      </details>
+    </article>
+    <article id="bd7" class="card">
+      <h3>两个人同时修改同一份共享文档，数据库怎么避免后一次写入悄悄覆盖前一次？</h3>
+      <p class="plain"><strong>先理解</strong>　给每份文档保存一个版本号。每次修改都说清楚自己基于哪个版本读取到的内容。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会用带版本号的条件更新。用户读取文档和版本，提交时把读到的版本一起带上。服务只在数据库中版本仍然匹配时更新内容并将版本加一。如果没更新到记录，要区分文档不存在和版本冲突，再引导用户重新读或合并更改。需要同时保证更新和审计记录时，可以把它们放进同一个数据库事务。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　两条提交都基于版本 7，发生冲突后能直接用版本 8 重试吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>要先读取版本 8 的内容重新计算变更。比如用户确认的是对某段具体内容的修改，自动换版本重试可能覆盖刚刚新增的内容。我会按操作类型判断能否自动合并，涉及用户确认的修改就让用户确认新的差异。</p>
+      </details>
+    </article>
+    <article id="bd8" class="card">
+      <h3>文档索引或摘要的读取用了 Redis，修改后怎么避免读到旧值？</h3>
+      <p class="plain"><strong>先理解</strong>　数据库保存正式状态，缓存保存便于快速读取的副本。副本要在正式状态变化后及时失效。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会让读请求先查缓存，没命中再读库。写请求先提交数据库，再让旧缓存失效。如果缓存删除失败，可以记录并重试，配合合理的过期时间缩短旧值存在的窗口。缓存回填也要考虑并发，比如旧查询比新写入更晚回填，可以按当前版本读取对应的缓存键，旧请求回填旧版本的键也不会覆盖新版本。权限检查和最终写入仍按权威状态执行。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　摘要是热点，缓存失效时所有人一起打数据库怎么办？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>可以对同一个缓存键合并回源，让一个请求去加载，其余请求共享结果或在限定时间内等待。大量缓存同时过期时，可以给过期时间加随机偏移，避免回源流量集中。</p>
+      </details>
+    </article>
+
+    <p class="references"><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">WHATWG · 服务端发送事件</a> · <a href="https://man7.org/linux/man-pages/man7/epoll.7.html">Linux epoll 手册</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html">MySQL · 联合索引</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">MySQL · 事务隔离级别</a></p>
+  </section>
+  <section id="req5" aria-labelledby="req5-title">
+    <div class="section-heading">
+      <h2 id="req5-title">要求 5 · 逻辑清晰，能独立分析并解决复杂技术问题</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">遇到复杂问题时，能把现象拆开分析，独立排查并找到解决办法。</p>
+    <article id="rl-garbled" class="card">
+      <h3>你排查过的最难问题是什么？怎么证明是框架或算子造成的？</h3>
+      <p class="plain"><strong>先理解</strong>　先报看到的异常，再报走到了哪一步。把可疑方向明确说成待验证假设。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我在对比两套强化学习训练框架的复现任务里遇到测试结果乱码。我提交过阶段性排查结果，当时怀疑过框架的数据处理和底层算子。交接时根因还没验证。现在如果继续查，我会先固定能复现的样本、检查点和分词配置，比较原始文本、输入 token ID、输出 token ID 和解码结果，找两边第一次出现异常的位置。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　按你说的思路，两个框架生成 token 不同，就算定位成功了吗？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>要先看比较条件。采样、模型状态、分词器和输入模板都可能造成差异。固定这些条件后如果某一步稳定出现异常，再把该步缩成更小的输入对照。若只在终端显示乱码，我会先查编码和日志链路。</p>
+      </details>
+    </article>
+
+    <p class="references"><a href="腾讯企业微信_1120动机离职与排障面试朗读笔记.html#debugging">11 月 20 日强化学习排障朗读</a></p>
+  </section>
+  <section id="req6" aria-labelledby="req6-title">
+    <div class="section-heading">
+      <h2 id="req6-title">要求 6 · 沟通协作好，能跨团队推进项目</h2>
+      <a href="#jd">返回岗位清单</a>
+    </div>
+    <p class="jd-text">和相关团队对齐需求与交付，遇到涉及多方的问题时，能够推动处理进度。</p>
+    <article id="delivery-blocked" class="card">
+      <h3>客户要求越来越紧，问题还没解，你怎么跨团队推进交付？</h3>
+      <p class="plain"><strong>先理解</strong>　负责人需要及时知道影响范围、已查证的证据、需要谁协助，以及下一次更新的时间。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会先确认客户需要的是复现错误、定位根因，还是修复并重新验收，然后和负责人同步差距。把一条可复现样例、实际输出、环境版本和已经排除的方向写在记录里。发现需要框架同事协助时，我会明确请对方看哪一步，并约定下一次反馈时间。任务移交后，同事能根据同一份记录继续查。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　任务完成时间说不准，和客户怎么沟通？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>我会给出当前能确认的内容和下一个可交付的验证结果。例如今天先交稳定复现记录，下一次更新反馈是否定位到分词或生成链路。修复时间要根据第一轮定位结果再估。</p>
+      </details>
+    </article>
+    <article id="ownership" class="card">
+      <h3>模型团队说是接口问题，后台团队说是模型问题，你怎么推动？</h3>
+      <p class="plain"><strong>先理解</strong>　给两边一份相同的请求证据，先画清请求到底在哪个交界处变了。</p>
+      <details class="answer">
+        <summary>展开口述回答</summary>
+        <p>我会拿一条可复现的任务，固定输入和版本，让双方看到同一个任务编号、模型实际收到的输入和后台返回的结果。先对照双方约定的输入输出格式与错误信息，确认第一个偏离预期的步骤。能拆成最小样例的话，分别直调模型和后台接口定位。把需要谁核对哪一步和预计反馈时间明确下来。</p>
+      </details>
+      <p class="follow"><strong>面试官继续问</strong>　两边都说没法复现，你下一步拿什么？</p>
+      <details class="follow-answer">
+        <summary>展开追问回答</summary>
+        <p>我会先把真实发生时的配置、时间与必要的脱敏日志对齐，排查是不是只有某种输入、权限状态或版本组合会触发。能用保留的样例在测试环境重放最好。现场原始信息缺失时，先把必要的可观察信息补齐。</p>
+      </details>
+    </article>
+
+  </section>
+  <section id="practice">
+    <h2>练一轮连续追问</h2>
+    <ol>
+      <li><strong>项目开场</strong>　先答<a href="#own-ascend">昇腾项目亲手做过什么</a>。再接<a href="#qwen-throughput">并发越高为什么首段越慢</a>。听一下自己有没有混用客户测试和本机复测的数据。</li>
+      <li><strong>C++ 连续问</strong>　从<a href="#cb1">vector 扩容</a>问到<a href="#ca4">为什么移动构造常有 noexcept</a>。再接<a href="#ca3">shared_ptr 在多线程里保护了什么</a>，每题举一个会出错的小例子。</li>
+      <li><strong>后台场景</strong>　先讲<a href="#agent-flow">周报汇总并写回的完整流程</a>。面试官打断问“回包超时怎么办”时，接到<a href="#bd2">重复提交和幂等</a>，从用户能看到的结果开始讲。</li>
+    </ol>
+    <p>年限相关问题按你真实的后台开发经历回答。C++ 用过什么就拿一段能解释给人听的代码，设计题则说明你准备怎么实现和验证。</p>
+  </section>
+  <footer>
+    <a href="腾讯企业微信_1121面试反问练习.html">你问面试官的版本</a> ·
+    <a href="腾讯牛客面经_逐题朗读与复述.html">牛客面经逐题朗读</a> ·
+    <a href="腾讯企业微信_1127面试实战手册.html">11 月 27 日面试实战手册</a>
+  </footer>
+</main>
+<script>
+  const actions = document.querySelector('.actions');
+  actions.hidden = false;
+  actions.addEventListener('click', (event) => {
+    const state = event.target.closest('button')?.dataset.state;
+    if (state === 'open') {
+      document.querySelectorAll('details.answer').forEach((answer) => { answer.open = true; });
+    } else if (state === 'close') {
+      document.querySelectorAll('details').forEach((answer) => { answer.open = false; });
+    }
+  });
+
+  function openTargetQuestion() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.classList.contains('card')) return;
+    target.querySelector('.answer').open = true;
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openTargetQuestion);
+  openTargetQuestion();
+</script>
+</body>
+</html>

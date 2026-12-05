@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业微信 AI 应用后台 · RAG 与 Agent 技术总结</title>
+<style>
+:root{color-scheme:light;--ink:#182b30;--muted:#425b60;--teal:#086052;--teal-dark:#13453d;--paper:#fff;--canvas:#f1f5f2;--line:#c8d9d2;--soft:#e7f3ed;--blue:#eaf2f8;--blue-ink:#254961;--amber:#fff5dd;--amber-ink:#65430c}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.75 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+a{color:#075b62;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1f7262;outline-offset:3px}
+.wrap{max-width:1170px;margin:auto;padding-inline:clamp(14px,3.5vw,44px)}
+.hero{background:#113d36;color:#eef8f2;border-bottom:5px solid #74ad9b;padding-block:42px 34px}
+.hero h1{margin:.18em 0 .38em;color:#fff;font-size:clamp(29px,5vw,48px);line-height:1.25;letter-spacing:-.03em}
+.hero p{max-width:52em;margin:0;color:#e1f2e9}
+.eyebrow{font-size:.87rem;letter-spacing:.08em;font-weight:700}
+.layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding-block:28px 48px;align-items:start}
+nav{position:sticky;top:1rem;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px}
+nav p{margin:0 0 .35em;font-size:.86em;color:var(--muted);font-weight:700}
+nav ul{margin:0;padding:0;list-style:none}
+nav a{display:block;padding:5px 0;font-size:.92rem}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.65vw,28px);margin-bottom:18px}
+h2,h3,h4{line-height:1.42;color:var(--teal-dark)}
+h2{font-size:clamp(23px,3.5vw,31px);margin:0 0 .65em;padding-bottom:.42em;border-bottom:1px solid var(--line)}
+h3{font-size:1.19rem;margin:1.35em 0 .4em}
+h4{font-size:1rem;margin:0 0 .32em}
+p{margin:.55em 0 .85em}
+ul,ol{padding-left:1.45em;margin:.6em 0 .9em}
+li+li{margin-top:.35em}
+strong{font-weight:720}
+code{background:#eaf1ee;color:#153f37;border-radius:4px;padding:.1em .3em;overflow-wrap:anywhere;font:.91em/1.5 ui-monospace,Consolas,monospace}
+pre{margin:.7em 0;background:#17362f;color:#f0f9f5;padding:12px 15px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.89rem;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.note{padding:10px 13px;background:var(--soft);border-left:4px solid #468775;border-radius:4px;margin:.9em 0}
+.note p:last-child,.card p:last-child{margin-bottom:0}
+.limit{background:var(--amber);border-color:#b28635;color:var(--amber-ink)}
+.source{font-size:.89rem;color:var(--muted)}
+.table-wrap{margin:.65em 0 1em;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.55}
+th,td{padding:9px 10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+th{background:var(--soft);color:var(--teal-dark)}
+tbody th{background:#f6faf7;min-width:6.1em}
+caption{text-align:left;font-weight:700;padding:0 0 .5em;color:var(--teal-dark)}
+figure{margin:.7em 0 1em}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.6em}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:21px;padding:0;margin:0;list-style:none}
+.flow li,.card{position:relative;padding:.6em .67em;border:1px solid #aecbc0;border-radius:8px;background:#f2f8f5;min-width:0}
+.flow li{margin:0;line-height:1.43}
+.flow li+li::before{content:"→";display:block;position:absolute;left:-21px;top:calc(50% - .7em);width:20px;text-align:center;color:#286c5c;font-size:1.02rem;font-weight:800}
+.flow small,.card small{display:block;color:var(--muted);font-size:.82rem;margin-top:.25em}
+.flow strong{display:block;font-size:.97rem}
+.diagram{padding:12px;background:#f9fbfa;border:1px solid var(--line);border-radius:10px}
+.diagram .flow+.flow{margin-top:1em}
+.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{padding:.65em .8em;font-size:.91rem;line-height:1.55}
+.card p{margin:.25em 0}
+.card.alt{background:var(--blue);border-color:#b8cddd;color:var(--blue-ink)}
+.down{display:block;text-align:center;color:var(--teal);font-weight:750;line-height:1.7;font-size:.88rem}
+details{margin:.8em 0;border:1px solid var(--line);border-radius:8px;padding:.55em .8em;background:#f8fbf9}
+summary{cursor:pointer;font-weight:720;color:var(--teal-dark)}
+fieldset{border:0;padding:0;margin:0 0 .65em;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:.3em}
+.k-choice{display:inline-block;padding:.15em .65em;margin:0 .35em .25em 0;border:1px solid #aac7bc;border-radius:7px;background:#fff;cursor:pointer}
+.k-choice input{accent-color:var(--teal)}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.compare .card ol{margin:.4em 0 0}
+.compare .card li{font-size:.9rem}
+.match{color:#075647;font-weight:740}
+[hidden]{display:none!important}
+@media(max-width:940px){.layout{display:block}nav{position:static;margin-bottom:16px}nav li{display:inline-block;margin:0 .9em 0 0}}
+@media(max-width:640px){.hero{padding-block:25px}.flow{grid-auto-flow:row;gap:19px}.flow li+li::before{content:"↓";left:calc(50% - 10px);top:-20px}.compare{grid-template-columns:1fr}.rail{grid-template-columns:1fr}th,td{padding:6px 7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{body{font-size:10pt;background:#fff}.hero{background:#fff;color:#172e28;border-color:#8ba89b;padding-block:12px}.hero h1,.hero p{color:#172e28}nav{display:none}.layout,.wrap{display:block;max-width:none;padding:0}section{border:none;padding:5px 0;margin:0 0 10px}h2,h3{break-after:avoid}figure,details,tr,pre,.note{break-inside:avoid}pre{color:#182b30;background:#eaf1ee}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">企业微信 AI 应用后台 · 岗位要求第 3 条</p>
+    <h1>从 RAG 检索到 Agent 协作</h1>
+    <p>用银行制度问答讲清三件事：系统怎样找到有效证据，检索效果怎样验证，工具与多个 Agent 怎样交给后台调度。</p>
+  </div>
+</header>
+<div class="wrap layout">
+<nav aria-label="文档目录">
+  <p>阅读路线</p>
+  <ul>
+    <li><a href="#role">岗位考察什么</a></li>
+    <li><a href="#rag">RAG 全链路</a></li>
+    <li><a href="#index">向量检索与重排</a></li>
+    <li><a href="#evaluation">评测和调优</a></li>
+    <li><a href="#agent">Agent 工具调用</a></li>
+    <li><a href="#multi">多 Agent 协作</a></li>
+    <li><a href="#interview">面试表达与练习</a></li>
+    <li><a href="#references">源码和参考资料</a></li>
+  </ul>
+</nav>
+<main>
+<section id="role">
+  <h2>岗位考察什么</h2>
+  <p>用一个贯穿案例理解这条要求。深圳柜员查「分期手续费和撤销分期有什么要求？」。后台先确定柜员有权看的制度和业务日期，再找齐手续费与撤销两条证据，最后返回可复核的原文。把场景迁到企业微信文档后，还可以加上「比较两版制度，生成一份带引用的变更摘要」。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">岗位要求</th><th scope="col">面试官想听到的判断</th><th scope="col">你目前可以用的材料</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RAG 全链路和调优</th><td>能指出证据在哪个环节丢失，并用对照实验验证改动。</td><td>本地银行制度 RAG 的数据、代码和逐题结果。</td></tr>
+      <tr><th scope="row">索引、召回与重排</th><td>能解释向量如何存、如何查、为何能加速，以及如何量化漏召回和排序变化。</td><td>项目的精确扫描可作基线。HNSW、IVF 和独立重排器用于扩容设计与实验方案。</td></tr>
+      <tr><th scope="row">Agent 核心模块</th><td>能追一遍模型提议、后台执行、返回结果和失败处理。</td><td>项目的编号选择和校验可作类比。文档对比与工具调度作为扩展方案。</td></tr>
+      <tr><th scope="row">多 Agent 协作</th><td>能说清何时值得拆分、谁能访问什么、并行结果如何汇总。</td><td>以版本对比任务给出角色、依赖、超时和验收设计。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note limit">这是本地演练项目，使用虚构语料，实现与已有验收主要由 Codex 协助。岗位提到一年以上经验，面试时如实说明自己的参与范围；能复现和解释的细节可以用源码与评测结果佐证。</p>
+</section>
+
+<section id="rag">
+  <h2>RAG 全链路</h2>
+  <p>先把责任分开。<strong>BGE-M3 负责文本的向量表示，Python 负责给候选条款打分和排序，SQLite 负责存储和限定可见范围，Qwen 负责从给到的条款里选编号。</strong> 检索增强的作用是把与本次请求有关的制度证据交给回答环节。</p>
+  <h3>离线建库</h3>
+  <figure>
+    <ol class="flow diagram" aria-label="离线建库从左到右">
+      <li><strong>登记制度</strong><small>Markdown 原文 + JSON 清单<br>记录租户、网点、角色、版本和日期</small></li>
+      <li><strong>按条款切片</strong><small>按 Markdown 二级标题切分<br>用文档版本 ID 和主题键定位条款</small></li>
+      <li><strong>编码与归一化</strong><small>BGE-M3 编码制度编号、标题、条款正文等字段<br>得到 1,024 维向量</small></li>
+      <li><strong>写入 SQLite</strong><small>制度表、角色表、切片表<br>向量存为 float32 二进制，保留索引指纹</small></li>
+    </ol>
+    <figcaption>输入是原文与 metadata，输出是可查询的索引快照。同名制度的历史版本有各自的文档 ID。<a href="../Project_02_银行制度RAG/data/corpus.json">语料清单</a> · <a href="../Project_02_银行制度RAG/app/index.py#L197">建库源码</a></figcaption>
+  </figure>
+  <p>切片要保留一个可引用的业务单位。例如「申请后 24 小时内可撤销」和「超过窗口登记为例外工单」放在同一条款，后面就能同时看到规则与例外。实际遇到 PDF 或 Word，可以按标题层级、段落、表格和来源位置解析，再评估切片大小、上下文是否丢失、引用能否定位。项目当前输入是整理好的 Markdown。</p>
+  <h3>在线问答与引用</h3>
+  <figure class="diagram" aria-labelledby="online-caption">
+    <ol class="flow" aria-label="问答入口和范围筛选">
+      <li><strong>接到请求</strong><small>FastAPI <code>POST /api/ask</code><br>从会话得出租户、网点、角色，接收问题与业务日期</small></li>
+      <li><strong>识别要回答的主题</strong><small>主题词表 + 规则匹配<br>如「分期费」和「分期撤销」</small></li>
+      <li><strong>先筛可见条款</strong><small>SQLite 参数化 SQL<br>合并权限和有效区间</small></li>
+    </ol>
+    <div class="down">↓ 合格条款分别送入两路打分</div>
+    <div class="rail">
+      <div class="card"><h4>词法检索</h4><p>Python 分词并用 BM25 打分。准确的编号和术语能直接匹配。词频、词的稀有程度、文本长度都会影响得分。</p></div>
+      <div class="card alt"><h4>向量检索</h4><p>BGE-M3 生成查询向量。Python 对筛出的条款逐一计算余弦相似度，可匹配语义接近的改写。</p></div>
+    </div>
+    <div class="down">↓ 两路有序列表交给融合与回答逻辑</div>
+    <ol class="flow" aria-label="从融合到交付答案">
+      <li><strong>融合候选</strong><small>RRF 合并两路排名<br>在线最多取 30 个候选</small></li>
+      <li><strong>按主题选证据</strong><small>优先同网点；每个主题最多给 Qwen 两条<br>Qwen2.5-1.5B-Instruct 回传编号</small></li>
+      <li><strong>校验并回传</strong><small>程序检查编号与主题覆盖，从原文拼答案并返回引用<br>查看引用时再次校验权限与日期</small></li>
+    </ol>
+    <figcaption id="online-caption">线上先决定在什么范围找，再决定找到了什么，最后决定引用什么。<a href="../Project_02_银行制度RAG/app/main.py#L146">API 源码</a> · <a href="../Project_02_银行制度RAG/app/answering.py#L74">回答源码</a></figcaption>
+  </figure>
+  <p><strong>版本切换。</strong> SQL 使用 <code>valid_from ≤ as_of &lt; valid_until</code>，无截止日时只检查起始日。2026 年 5 月 31 日查每期 7 演练点，6 月 1 日查每期 4 演练点。先取全库 Top 5 再过滤时，旧版或其他租户的条款可能占满名额，导致本来可用的第 6 条被漏掉。<a href="../Project_02_银行制度RAG/app/index.py#L50">范围条件</a> · <a href="../Project_02_银行制度RAG/data/README.md">语料与版本规则</a></p>
+  <p><strong>拒答和降级。</strong> 必答主题缺证据时拒答。Embedding 不可用时走 BM25，Qwen 不可用或编号校验失败时使用按主题挑出的原文。降级能保住一部分常规问题，改写问法可能答不出来。<a href="../Project_02_银行制度RAG/results/acceptance.json">模型中断与恢复记录</a></p>
+</section>
+
+<section id="index">
+  <h2>向量检索与重排</h2>
+  <h3>向量模型、距离和索引各负责什么</h3>
+  <p>BGE-M3 决定原文和问题在向量空间里的表示。项目对两边做 L2 归一化，余弦相似度就等于向量点积 <code>q · d</code>。相似度衡量给定向量的接近程度，有效期、权限和业务适用条件仍由后台规则判断。索引决定查找向量时如何访问数据、需要比较多少次，以及是否可能漏掉精确近邻。<a href="../Project_02_银行制度RAG/app/index.py#L316">项目余弦打分</a> · <a href="https://arxiv.org/abs/2402.03216">BGE-M3 论文</a></p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">方法</th><th scope="col">内部怎么找</th><th scope="col">怎么调，代价是什么</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">精确扫描<br>Flat 思路</th><td>对每个符合条件的向量计算距离，再取 Top K。若符合条件的有 <var>N</var> 条，向量维度为 <var>d</var>，打分需要约 <var>N × d</var> 的计算。</td><td>银行项目用 Python 扫描已获准的少量条款。用同一批向量和同一距离函数建立精确排名基线。</td></tr>
+      <tr><th scope="row">HNSW<br>多层近邻图</th><td>向量为图节点，边连接近邻。从稀疏上层快速接近查询区域，再到密集底层扩展候选。</td><td><code>M</code> 影响邻接规模和内存；<code>efConstruction</code> 影响构图搜索；查询 <code>ef</code> 扩大时一般会查得更充分，同时增加搜索工作量。<a href="https://milvus.io/docs/hnsw.md">参数文档</a></td></tr>
+      <tr><th scope="row">IVF_FLAT<br>聚类倒排</th><td>建库时将向量聚类到 <code>nlist</code> 个桶。查询先找接近的中心，扫描其中 <code>nprobe</code> 个桶里的原向量。</td><td>提高 <code>nprobe</code> 会搜索更多桶；桶内是精确打分，漏召回通常来自没扫到的桶。<code>nlist</code> 要结合规模与数据分布评测。<a href="https://milvus.io/docs/ivf-flat.md">参数文档</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>HNSW 和 IVF 属于常见的近似最近邻检索（ANN）。举例说，若 IVF 把向量分成 100 个桶，查询只扫最近的 4 个桶，落在第 5 个桶里的真正近邻就可能被漏掉。扩容实验时固定<strong>语料快照、查询向量、权限和日期范围、距离函数、K</strong>。对比 ANN Top K 和精确 Top K 的重合率 <code>|ANN K ∩ Flat K| ÷ |Flat K|</code>，同时测标准条款 Recall@K、P95 延迟和索引内存。Flat 已漏标准条款时，查切片、可见范围或文本表示；Flat 能召回、ANN 漏掉时，检查 ANN 搜索参数和过滤策略。企业版要按可见候选大小分组测，避免某一种权限范围掩盖差异。</p>
+  <h3>融合、重排和证据选择</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">环节</th><th scope="col">输入 → 输出</th><th scope="col">银行项目与扩展示例</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">多路召回</th><td>问题 + 合格条款 → BM25 和语义相似度的两份排名</td><td>项目里两路均在 Python 执行。若启用 Milvus 内置 BM25，可由 Milvus 做全文检索，语义那一路仍需要查询向量。<a href="https://milvus.io/docs/full-text-search.md">Milvus 全文检索</a></td></tr>
+      <tr><th scope="row">RRF 融合</th><td>两份排名 → 合并后的候选列表；<code>score(d) = Σ 1/(c + rank(d))</code></td><td>项目 <code>c = 60</code>，名次从 1 开始，未入该路列表贡献 0。只用名次，省去直接比较 BM25 分值和余弦分值。</td></tr>
+      <tr><th scope="row">独立重排器</th><td>问题与每个候选组成一对 → Cross-Encoder 给更细的相关性分数</td><td>扩展方案。先用召回缩小范围，再为 Top N 逐对推理，可批处理。若后面只送前 K 条给模型，重排会影响进入上下文的候选；候选池外的条款需要调整召回才能补上。<a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">检索与重排文档</a></td></tr>
+      <tr><th scope="row">选证据与回答</th><td>候选 + 必答主题 → 可引用条款 ID → 原文答案</td><td>项目按主题和网点收拢候选，用 Qwen 选编号，再用代码保证覆盖。在评测中分别检查进入候选的条款、送给模型的条款、最终引用的条款。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="source"><a href="../Project_02_银行制度RAG/app/index.py#L336">本地检索与融合源码</a> · <a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">RRF 论文</a> · <a href="https://arxiv.org/abs/1603.09320">HNSW 论文</a></p>
+</section>
+
+<section id="evaluation">
+  <h2>评测和调优</h2>
+  <p>先给每道题标注<strong>身份、业务日期、标准证据和预期行为</strong>，再分别量检索、排序和最终回答。以实际回归题 E05 为例，标准证据是「分期服务费标准」与「撤销分期受理」两条，一个决定每期 4 演练点，一个决定申请提交后 24 小时内可撤销。<a href="../Project_02_银行制度RAG/data/eval.jsonl">回归题及标注</a> · <a href="../Project_02_银行制度RAG/data/documents/installment-2026.md">制度原文</a></p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">指标</th><th scope="col">回答什么问题</th><th scope="col">用 E05 做计算（假设场景）</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Recall@5<br>召回率</th><td>前 5 条找回了多少标准证据？命中数 ÷ 标准证据总数。</td><td>仅命中手续费，<code>1 ÷ 2 = 50%</code>。项目对 24 道可答题逐题算，再取平均。</td></tr>
+      <tr><th scope="row">Precision@5<br>查准率</th><td>前 5 个名额里有多少是相关的？此处用固定分母 5，约定不足 5 条时空位无命中。</td><td>前 5 只命中手续费，<code>1 ÷ 5 = 20%</code>。与 Recall 的分母不同。实际做标签时要补标可接受的等效证据。</td></tr>
+      <tr><th scope="row">MRR@5<br>首个命中的排名</th><td>每题取首个命中名次的倒数，前 5 无命中记 0，再逐题平均。衡量第一个好结果出现得多早。</td><td>手续费排第 1、撤销没有找到，这题倒数排名还是 <code>1</code>，所以多证据任务还要看召回和覆盖。</td></tr>
+      <tr><th scope="row">nDCG@K<br>分级排序质量</th><td>给条款标相关等级（如 0、1、2），靠前位置权重更高，再与理想排序比较。</td><td>两条直接回答业务的证据应排在一条仅有背景信息的制度前。用于验证未来重排器的排序效果。</td></tr>
+      <tr><th scope="row">端到端验收</th><td>预期回答或拒答、引用是否完整、关键条款是否覆盖、无权限直链是否被拦住。</td><td>同时验证手续费和撤销条件。两条都在候选里时，仍要核对最终响应的引用与正文。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="source">当前回归报告包含 Recall@5、MRR@5 和端到端验收。Precision 与 nDCG 是后续实验可加入的指标。<a href="../Project_02_银行制度RAG/app/evaluate.py#L125">指标实现</a></p>
+  <h3>拿真实结果看 K 的作用</h3>
+  <div class="diagram" id="rank-demo">
+    <p><strong>回归题 E03</strong>「到了版本切换那天，分期扣几个点？」。身份为深圳柜员，业务日期为 2026 年 6 月 1 日，标准证据为新版的分期服务费条款。三路实际记录里它都排第 3。</p>
+    <fieldset>
+      <legend>比较召回窗口</legend>
+      <label class="k-choice"><input type="radio" name="rank-k" value="1"> 前 1 条</label>
+      <label class="k-choice"><input type="radio" name="rank-k" value="3"> 前 3 条</label>
+      <label class="k-choice"><input type="radio" name="rank-k" value="5" checked> 前 5 条</label>
+    </fieldset>
+    <div class="compare">
+      <div class="card"><h4>BM25</h4><ol><li>发布冻结观察期</li><li>撤销分期受理</li><li class="match">分期服务费标准（命中）</li><li>分期计划期数</li><li>训练积分有效期</li></ol></div>
+      <div class="card"><h4>向量检索</h4><ol><li>分期计划期数</li><li>撤销分期受理</li><li class="match">分期服务费标准（命中）</li><li>训练积分有效期</li><li>训练积分赠送额度</li></ol></div>
+      <div class="card alt"><h4>混合检索</h4><ol><li>撤销分期受理</li><li>分期计划期数</li><li class="match">分期服务费标准（命中）</li><li>发布冻结观察期</li><li>训练积分有效期</li></ol></div>
+    </div>
+    <p id="rank-score" role="status" aria-live="polite">在前 5 条里，三路均命中唯一标准条款。Recall@5 均为 100%，这题的倒数排名均为 1/3。</p>
+    <noscript><p>当前显示固定回归结果的前 5 条。对照名次可知，只取第 1 条时均未命中，取前 3 条时均命中。</p></noscript>
+    <p class="source">此处用已保存的结果演示截断。<a href="../Project_02_银行制度RAG/results/evaluation.json">查看完整排名与条款 ID</a></p>
+  </div>
+  <h3>项目已经测到了什么</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">范围</th><th scope="col">已保存的结果</th><th scope="col">解读</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">检索比较</th><td>24 道可答题的宏平均 Recall@5：BM25 <strong>95.83%</strong>，向量 <strong>100%</strong>，混合 <strong>100%</strong>。MRR@5 分别为 0.9306、0.9514、0.9514。</td><td>E21 问「月付附加费」，BM25 无候选，向量和混合把正确条款排第 1，端到端回答依据为 13 演练点。在这批题上，混合没有比向量提高这两个汇总指标。逐题候选和排序仍可能不同。</td></tr>
+      <tr><th scope="row">回答及权限</th><td>19 份虚构制度、44 个条款。32 道固定问答全部通过，含 8 道正确拒答。25 次不合范围的证据直链验证通过。</td><td>验证了当前语料和案例给出的边界。扩语料时增加陌生问法、同名不同租户、历史版本和多主题题。</td></tr>
+      <tr><th scope="row">延迟</th><td>本地单机的 32 次串行问答 HTTP 延迟，P50 119.73 ms，P95 167.09 ms，包含拒答案例。</td><td>可作本地基线。并发能力需要单独压测，定位时区分检索、模型和服务排队的耗时。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="source"><a href="../Project_02_银行制度RAG/results/evaluation.json">评测原始记录</a> · <a href="../Project_02_银行制度RAG/results/acceptance.json">模型中断与恢复验收</a></p>
+  <h3>按证据在哪一步丢失来调</h3>
+  <figure>
+    <ol class="flow diagram" aria-label="排查时沿链路逐步核对同一个证据 ID">
+      <li><strong>先看范围</strong><small>主题路由、索引快照、租户和日期<br>该条款应不应该出现？</small></li>
+      <li><strong>再看召回</strong><small>检查 BM25、向量和融合的候选 ID<br>哪一路找到了，排第几？</small></li>
+      <li><strong>查模型输入</strong><small>检查主题分组、截断及可选编号<br>合格条款有没有被送进去？</small></li>
+      <li><strong>查最终输出</strong><small>比较模型回传编号、校验、降级和响应引用<br>是选择还是拼装环节丢了？</small></li>
+    </ol>
+    <figcaption>用同一条款 ID 对齐每一步。响应顶层提供请求 ID，trace 提供有效检索方式、候选总数、前 8 条候选、耗时和降级原因。完整 30 条候选和实际的模型输入映射，可在本地调试时增加临时观测。<a href="../Project_02_银行制度RAG/app/answering.py#L74">问答 trace</a></figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">症状</th><th scope="col">优先做的对照实验</th><th scope="col">验收</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">标准条款进不了候选</th><td>用同一账号、日期和标准 ID 检查可见性。对比原问法与同义改写，跑词法、向量、混合三种基线。需要时才改切片、分词、Embedding 或召回池大小。</td><td>按精确编号、改写、多知识点分组看 Recall@K，保留权限与日期用例。</td></tr>
+      <tr><th scope="row">候选有证据，排名靠后</th><td>固定召回池，比较保序、RRF 调整与独立重排的 Top K。召回池没变时，前 K 的命中率仍可能随排序变化。</td><td>一起看 Recall@K、MRR 或 nDCG，以及额外 P95 延迟。</td></tr>
+      <tr><th scope="row">证据齐全，答案漏一条</th><td>从同一个请求取得模型输入候选、输出编号和最终引用。查看主题是否识别齐、模型是否选齐、校验和降级是否执行。</td><td>以 E05 这类多证据问题验收引用完整性；保留缺证据拒答。</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="agent">
+  <h2>Agent 工具调用</h2>
+  <p>面对「比较 5 月 31 日和 6 月 1 日的分期规则，并给出出处」，模型要决定查哪两天，后台要执行查询并把证据带回模型。银行 RAG 当前是固定流程，Qwen 返回候选编号。下面的 Tool Calling 是把检索和证据复核封装成工具后的扩展设计。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">概念</th><th scope="col">负责什么</th><th scope="col">放进制度对比任务会怎样</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Chain-of-Thought<br>逐步推理的提示方式</th><td>通过中间步骤示例帮助模型分解任务。应用侧可把任务约束、可见计划和验收条件明确写出。</td><td>可见计划是「确认两个日期 → 分别取证 → 按主题对比 → 给出引用」。可审计的数据是计划摘要、工具调用、证据和结果。<a href="https://arxiv.org/abs/2201.11903">CoT 论文</a></td></tr>
+      <tr><th scope="row">ReAct<br>推理与行动交替</th><td>根据已有观察决定下一步行动，通过工具获取新信息，再决定继续还是结束。</td><td>查旧版后得到手续费条款，接着查新版。如果结果缺少可用日期或证据，回到明确的澄清或缺证据分支。<a href="https://arxiv.org/abs/2210.03629">ReAct 论文</a></td></tr>
+      <tr><th scope="row">Tool Calling<br>结构化工具调用</th><td>模型按声明的 schema 生成调用请求，应用校验并执行工具，再把对应的结果交还模型。</td><td><code>search_policy</code> 取得证据 ID，<code>get_evidence</code> 复核并取回原文。工具标识、参数和调用 ID 可做校验及关联。<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">工具调用官方文档</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>一次工具调用从哪里来，到哪里去</h3>
+  <figure>
+    <ol class="flow diagram" aria-label="工具调用流程">
+      <li><strong>声明工具</strong><small>工具注册表 + JSON Schema<br>描述输入、输出和副作用</small></li>
+      <li><strong>生成调用意图</strong><small>模型返回工具名、参数、调用 ID<br>或直接给出最终答复</small></li>
+      <li><strong>校验并执行</strong><small>后端解析、校验参数与权限<br>调用制度检索或原文 API</small></li>
+      <li><strong>回传结果</strong><small>用调用 ID 对应 tool result<br>附上证据 ID、日期和状态</small></li>
+      <li><strong>循环或结束</strong><small>运行状态、轮次与超时控制<br>证据齐全后组装结论</small></li>
+    </ol>
+    <figcaption>结果回传后可以回到「生成调用意图」继续。模型负责提议，服务端负责校验、授权和执行。银行项目可作为工具服务的检索和取证基础。<a href="../Project_02_银行制度RAG/app/main.py#L168">本地取证接口</a></figcaption>
+  </figure>
+  <p>下面划出一次调用的边界。调用示例采用统一的应用事件格式。模型只提供问题和日期，网点、角色和租户从经过认证的请求上下文注入。返回给模型的内容按工具结果处理，文档内的文字作为待分析的数据。</p>
+  <pre><code>提议  {"call_id":"c1","name":"search_policy","arguments":{"question":"分期手续费","as_of":"2026-05-31"}}
+结果  {"call_id":"c1","status":"ok","evidence_ids":["installment-2025:installment_fee"]}
+下一步  对 2026-06-01 发起同类查询，按日期复核证据，再输出版本差异。</code></pre>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">后台模块</th><th scope="col">落地要点</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">工具接口与权限</th><td>使用允许的工具列表和参数 schema。工具端独立校验身份、数据范围和动作权限。保留调用 ID 与结果来源，凭据由执行端保管。</td></tr>
+      <tr><th scope="row">运行状态</th><td>跟踪请求 ID、工具调用 ID、阶段、结果和截止时间。给每次调用和整个请求设预算。用户取消时停止派发，尽力中断进行中的工作，忽略取消后返回的过时结果。</td></tr>
+      <tr><th scope="row">失败和副作用</th><td>可重试的只读超时在期限内有限重试；无权限、参数错误与空结果走各自分支。有写入时，由服务端校验用户授权、控制幂等。遇到写入超时，先查操作状态再决定重试。</td></tr>
+      <tr><th scope="row">观测与评测</th><td>记录工具名、阶段、耗时、结果状态和证据 ID。用工具选择正确性、参数正确性、引用完整性、成功率与端到端延迟判断效果。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="source">可观测链路参考。<a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry Trace 与 Span</a></p>
+</section>
+
+<section id="multi">
+  <h2>多 Agent 协作</h2>
+  <p>这道银行问题如果只查两天，用单 Agent 调用两个只读工具就能作为基线，也可以用固定工作流并发查两天。业务要同时比对多个日期、版本和主题，且每一侧都需要自己决定是否追查附录或补证据时，可以把两个取证任务交给各自的 Agent，再由协调器收口。</p>
+  <figure class="diagram" aria-labelledby="multi-caption">
+    <ol class="flow" aria-label="协调器建立任务和权限范围">
+      <li><strong>收到版本对比请求</strong><small>用户认证 + 文档权限</small></li>
+      <li><strong>协调器拆任务</strong><small>带上 run ID、主题、日期、索引快照与截止时间</small></li>
+    </ol>
+    <div class="down">↓ 并行派发两项独立的只读取证任务</div>
+    <div class="rail">
+      <div class="card"><h4>旧版取证 Agent</h4><p>查询 2026-05-31，按工具观察决定是否补查。交付条款 ID、版本、日期、摘录和状态。</p></div>
+      <div class="card alt"><h4>新版取证 Agent</h4><p>查询 2026-06-01。使用同一请求的授权范围，按相同的数据合同交付。</p></div>
+    </div>
+    <div class="down">↓ 等待两边结果或到达截止时间</div>
+    <ol class="flow" aria-label="汇总、复核和输出">
+      <li><strong>归并证据</strong><small>按主题对齐、按 ID 去重<br>校验任务归属和版本边界</small></li>
+      <li><strong>形成对比</strong><small>对同主题条款做差异摘要<br>复核引用与权限，缺边则说明</small></li>
+      <li><strong>交付结果</strong><small>返回结论、两侧出处、运行状态<br>如需写文档，走独立动作权限</small></li>
+    </ol>
+    <figcaption id="multi-caption">取证发生在两个可并行的分支，归并和差异生成依赖两个分支的可用结果。这是岗位场景的设计方案。</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">调度设计</th><th scope="col">怎么落地</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">任务依赖</th><td>用有向无环图表示「拆分 → 两路取证 → 合并 → 输出」。小规模可以在请求内有上限地并发；跨请求或长任务可用任务队列和持久化状态。</td></tr>
+      <tr><th scope="row">共享数据合同</th><td>协调器下发 <code>run_id</code>、<code>task_id</code>、主题、业务时间、可信授权上下文引用和索引快照。分支返回 <code>status</code>、证据 ID、版本及可复核摘录。用同一个快照避免比较过程中一边读到更新后的语料；返回前按当前授权复核证据。</td></tr>
+      <tr><th scope="row">并发、取消与重试</th><td>设置并发上限、超时和全局调用次数预算。用任务 ID 和尝试号识别重试与迟到结果。请求取消后停止派发，汇总只接收当前运行的有效结果。</td></tr>
+      <tr><th scope="row">局部失败</th><td>旧版查到了、新版超时时，返回「旧版证据已确认，新版暂未验证」，保留有效引用。只有双方证据都确认时才给变更结论。多个结果冲突时，优先复核版本、授权和来源，无法消解时标明缺口。</td></tr>
+      <tr><th scope="row">评估是否值得拆</th><td>在同一批对比题上比较固定工作流、单 Agent 和多 Agent 的证据覆盖、正确率、P95、模型调用数与失败恢复。为并发节省的时间和多次模型调用的成本分别计账。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">两次固定查询能直接用程序并行。每个分支需要根据新证据独立选择下一步工具时，才体现 Agent 自主决策的价值。授权、合并规则、重试和终止条件仍由调度器按规则执行。</p>
+</section>
+
+<section id="interview">
+  <h2>面试表达与练习</h2>
+  <p><strong>项目介绍可以这么讲。</strong>「我练的是银行内部制度问答。用户查同一个业务，答案会因身份和业务日期而变。项目先用 SQLite 按租户、网点、角色和有效期筛证据，再用 BM25 与 BGE-M3 向量混合检索。Qwen 只选候选编号，代码校验后拼原文和引用。固定评测是 19 份虚构制度、32 道题。实现主要由 Codex 辅助，我会结合源码和逐题结果解释权限、版本与调优怎么验证。」请把最后一句按自己已亲手复现的范围调整。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">练习题</th><th scope="col">考察意图</th><th scope="col">可以从哪里想</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">检索找齐了，回答漏了一条，怎么定位？</th><td>看你能否沿链路定位环节。</td><td>用同一个条款 ID，依次看召回、模型输入、模型编号和最终引用。</td></tr>
+      <tr><th scope="row">上 HNSW 后标准证据漏了，怎么查？</th><td>看你能否区分向量表示和近似搜索。</td><td>用保持其他变量一致的精确扫描作为对照，再查看搜索范围。</td></tr>
+      <tr><th scope="row">工具回传「无权限」后，Agent 怎么办？</th><td>看你是否理解模型提议与后台执行分工。</td><td>从可信身份、工具结果状态和终止条件讲。</td></tr>
+      <tr><th scope="row">两个取证任务一快一慢，怎么给用户交付？</th><td>看你会不会定义依赖、截止时间和部分结果。</td><td>区分已确认事实和依赖两侧证据的对比结论。</td></tr>
+    </tbody>
+  </table></div>
+  <p>每题先给判断，再解释依据和验证方式。优先说你在哪个环节看到了什么，再说用哪个指标或反例验证。</p>
+</section>
+
+<section id="references">
+  <h2>源码和参考资料</h2>
+  <ul>
+    <li>项目入口与部署。<a href="../Project_02_银行制度RAG/README.md">银行制度 RAG README</a> · <a href="Project_02_银行制度RAG_从零到一技术交付.html">项目技术交付文档</a></li>
+    <li>主要源码。<a href="../Project_02_银行制度RAG/app/index.py">index.py（切片、筛选、检索）</a> · <a href="../Project_02_银行制度RAG/app/answering.py">answering.py（主题、编号、引用）</a> · <a href="../Project_02_银行制度RAG/app/main.py">main.py（API 和授权复核）</a> · <a href="../Project_02_银行制度RAG/app/model_server.py">model_server.py（Embedding、模型服务）</a> · <a href="../Project_02_银行制度RAG/app/evaluate.py">evaluate.py（评测）</a></li>
+    <li>项目证据。<a href="../Project_02_银行制度RAG/data/eval.jsonl">固定题及标注</a> · <a href="../Project_02_银行制度RAG/results/evaluation.json">逐题检索和回答</a> · <a href="../Project_02_银行制度RAG/results/acceptance.json">降级验收</a></li>
+    <li>检索资料。<a href="https://arxiv.org/abs/2402.03216">BGE-M3</a> · <a href="https://arxiv.org/abs/1603.09320">HNSW</a> · <a href="https://milvus.io/docs/ivf-flat.md">Milvus IVF_FLAT</a> · <a href="https://milvus.io/docs/full-text-search.md">Milvus 全文检索</a> · <a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">RRF</a> · <a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">Cross-Encoder 检索与重排</a></li>
+    <li>Agent 资料。<a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought</a> · <a href="https://arxiv.org/abs/2210.03629">ReAct</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Tool Calling</a> · <a href="https://opentelemetry.io/docs/concepts/signals/traces/">分布式 Trace</a></li>
+  </ul>
+</section>
+</main>
+</div>
+<script>
+  const demo = document.getElementById('rank-demo');
+  const score = document.getElementById('rank-score');
+  const choices = demo.querySelectorAll('input[name="rank-k"]');
+  const resultLists = demo.querySelectorAll('.compare ol');
+
+  function showCutoff(cutoff) {
+    for (const list of resultLists) {
+      Array.from(list.children).forEach((row, index) => {
+        row.hidden = index >= cutoff;
+      });
+    }
+
+    if (cutoff < 3) {
+      score.textContent = `在前 ${cutoff} 条里，三路均未命中。Recall@${cutoff} 均为 0%，这题的倒数排名均为 0。`;
+    } else {
+      score.textContent = `在前 ${cutoff} 条里，三路均命中唯一标准条款。Recall@${cutoff} 均为 100%，这题的倒数排名均为 1/3。`;
+    }
+  }
+
+  for (const choice of choices) {
+    choice.addEventListener('change', () => showCutoff(Number(choice.value)));
+  }
+  showCutoff(Number(demo.querySelector('input:checked').value));
+</script>
+</body>
+</html>

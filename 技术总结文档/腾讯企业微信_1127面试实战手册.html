@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>腾讯企业微信 AI 应用后台 · 11 月 27 日面试实战手册</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #182e41; background: #edf3f7; font: 17px/1.75 system-ui, sans-serif; }
+    main { max-width: 1080px; margin: auto; padding: 24px 18px; }
+    header, section { padding: 28px 36px; margin: 0 0 20px; background: #fff; border: 1px solid #bdcfdd; border-radius: 12px; }
+    h1, h2, h3 { color: #103c61; line-height: 1.35; }
+    h1 { font-size: clamp(26px, 4vw, 37px); margin: 4px 0 14px; }
+    h2 { margin: 0 0 17px; font-size: 25px; border-bottom: 2px solid #d3e3ef; padding-bottom: 10px; }
+    h3 { font-size: 20px; margin: 23px 0 8px; }
+    p { margin: 9px 0; }
+    a { color: #055a94; text-underline-offset: 3px; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; }
+    .split { display: grid; grid-template-columns: 6fr 3fr 1fr; height: 10px; overflow: hidden; border-radius: 8px; margin: 18px 0 8px; }
+    .split span:nth-child(1) { background: #17678d; }
+    .split span:nth-child(2) { background: #2c7855; }
+    .split span:nth-child(3) { background: #a76322; }
+    .key { margin: 12px 0; padding: 10px 16px; background: #e9f4fa; border-left: 4px solid #17678d; }
+    .span { color: #39566e; font-size: .92em; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th, td { vertical-align: top; text-align: left; border: 1px solid #c7d8e4; padding: 8px 10px; }
+    th { background: #e1eef6; }
+    details { border: 1px solid #c7d8e4; border-radius: 8px; padding: 10px 14px; margin: 9px 0; }
+    summary { font-weight: 650; color: #123e62; cursor: pointer; }
+    details p { margin-bottom: 4px; }
+    code { color: #172c42; background: #e7f0f6; padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+    li { margin: 5px 0; }
+    :focus-visible { outline: 3px solid #17678d; outline-offset: 3px; }
+    @media (max-width: 650px) {
+      main { padding: 12px; }
+      header, section { padding: 17px; }
+      th, td { min-width: 100px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="span">2026 年 11 月 27 日 · 广州 WXG · 企业微信文档 AI 应用后台</p>
+    <h1>腾讯企业微信面试实战手册</h1>
+    <p>一面前用三个成果验收：讲透一次真实交付、画出一个可执行的文档 Agent、限时写出一道 Hot 100 中等题并应对变体。</p>
+    <div class="split" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p><strong>备考时间分配：</strong>项目 60% · 八股 30% · 手撕算法 10%。每投入 10 小时，就用 6、3、1 小时分别训练。实际面试顺序和题量由当场安排。</p>
+    <nav aria-label="目录"><a href="#projects">项目追问</a><a href="#design">文档 Agent 系统设计</a><a href="#backend">八股与工程基础</a><a href="#coding">Hot 100</a><a href="#schedule">11 月 27 日倒排</a><a href="#mock">模拟面试</a><a href="#sources">面经与资料</a></nav>
+  </header>
+
+  <section id="projects">
+    <h2>项目 60% · 三条经历怎么讲</h2>
+    <p>自我介绍控制在 60–90 秒。先讲真实的昇腾部署与测试交付，再衔接本地复现实验如何帮助你理解服务验证和排障。最后用文档 Agent 说明你想做的后台工作。项目题按<strong>目标 → 个人职责 → 技术决策 → 证据 → 局限</strong>顺序答。</p>
+    <div class="key">
+      <strong>开场可以这样说</strong>
+      <p>“我最近做过昇腾服务器上的 Qwen 部署和推理测试交付。客户提供测试目标，我负责在服务器上执行测试、收集数据和日志、记录异常并整理交付。后续我用本机 Qwen 测试项目继续学习如何设计基线、处理流式请求、复核 TTFT 和吞吐。企业微信这边吸引我的是文档 AI 后台，我希望把服务验证和排障经验用到 Agent 工具调用、文档权限和性能上。”</p>
+    </div>
+
+    <h3>主讲 · 昇腾 Qwen 客户交付</h3>
+    <details open>
+      <summary>按客户方案跑测试，你自己的贡献是什么？</summary>
+      <p>把客户给定的目标与测量口径、AI 辅助生成的命令，以及你自己执行和核对的步骤讲清。备好一份无客户敏感信息的记录：模型与环境、输入长度、并发和请求数、执行结果、交付物，以及你实际跟进的一次问题。记不准的版本和数值用可复核资料确认。</p>
+    </details>
+    <details>
+      <summary>从原始结果到交付数据，中间怎么做核对？</summary>
+      <p>按你实际做过的步骤回答，再说明你会怎样补齐。把成功、超时和其他失败分开统计。先核对服务是否返回预期模型和结束标志，再比较测量点、实际输入输出 token 数、总耗时和有效请求数。把环境、原始日志和汇总通过一次 run ID 串起来，方便对方追查某一行。</p>
+    </details>
+    <details>
+      <summary>TTFT、TPOT、E2E、吞吐怎么区分？</summary>
+      <p>TTFT 衡量从发请求到收到首个输出的等待。TPOT 是每个请求首个 token 之后的平均生成时间，常按 <code>(E2E − TTFT)/(输出 token 数 − 1)</code> 计算，样本需有至少两个输出 token。E2E 是完整请求耗时。输出吞吐是有效输出 token 总数除以压测窗口时长。工具的流式事件可能包含多个 token，先说明计时点和聚合口径。<a href="https://docs.vllm.ai/en/latest/benchmarking/cli/">vLLM 压测指标说明</a>。</p>
+    </details>
+    <details>
+      <summary>并发升高后吞吐涨了，TTFT 为什么也涨？如何证明瓶颈？</summary>
+      <p>更多请求同时处理可能提高设备利用率和总输出量。部分请求也可能等待调度，或和其他请求争抢计算资源，所以首字等待变长。先固定模型、采样参数、输入输出长度和预热条件，再对比队列、prefill、decode、KV Cache 使用情况与逐请求耗时。如果只拿到客户端汇总，应把瓶颈描述为待验证的假设。</p>
+    </details>
+    <details>
+      <summary>如果模型健康检查通过，生成却报错，你怎么查？</summary>
+      <p>先验证服务是否就绪、模型 ID 和请求参数是否正确，用最小生成请求复现。按时间和请求 ID 对照服务日志，区分接口校验、依赖、设备和模型运行。修复后复跑同一请求，再跑普通、流式与异常请求用例。客户场景请换成你实际经历，下面的本机案例可用来练排障表达。</p>
+    </details>
+
+    <h3>证据备份 · 本机 Qwen 测试项目</h3>
+    <p>Codex 协助实现并执行了这个练习。实验是单张 RTX 3090 启动 Qwen2.5-1.5B-Instruct，以并发 1、2、4 各跑三轮，每轮 24 请求，正式复测共 216 请求。每轮可查 <code>requests.jsonl</code>、<code>summary.json</code> 与 <code>gpu.csv</code>。适合拿来练「怎样审查脚本、读原始数据、复现结论」。说明你自己实际参与的部分。<a href="../Project_01_LLM推理部署与测试/docs/测试报告.md">测试报告</a> · <a href="../Project_01_LLM推理部署与测试/scripts/benchmark.py">压测脚本</a>。</p>
+    <details>
+      <summary>复测结果如何解释？拿哪个数据支撑？</summary>
+      <p>并发 1 到 4，三轮平均输出吞吐从 87.54 到 332.70 token/s，平均首个可见文本块等待从 14.82 到 26.20 ms。实验用短输入、48 token 输出上限和闭环并发。每轮 24 个请求，尾延迟容易受个别样本影响。要定位原因，还需要服务器阶段计时和更丰富的工作负载。脚本以首个可见文本块估计 TTFT，TPOT 也受流式分块和结束信号影响。</p>
+    </details>
+    <details>
+      <summary>健康 OK、生成 500 的本机证据是什么？</summary>
+      <p>日志显示 guided decoding 的 <code>outlines</code> 路径无法导入 <code>pyairports</code>。在现有开发环境里切换到可导入的后端后，普通和流式在内的六项真实 API 用例通过。能确认的是这次生成失败的链路和回归范围。模块缺失的起因、其他版本和结构化生成能力仍待验证。<a href="../Project_01_LLM推理部署与测试/docs/问题排查记录.md">排查记录</a>。</p>
+    </details>
+
+    <h3>被问到时 · 银行 RAG 与多 Agent 方案</h3>
+    <details open>
+      <summary>银行 RAG 做到多少文档？指标是谁评的？</summary>
+      <p>建议先更正简历表述。可以说：“银行制度 RAG 是学习案例，文档量和原先列出的评测数字来自案例或规划。我能展开讲检索、引用和评测设计。实际验证来自另一个设备知识库参考项目，范围包括 CSV 入库与一条本地问答。”随后按自己核对过的内容展开。<a href="银行制度RAG_项目面试理解与追问.html">银行 RAG 专题</a>。</p>
+    </details>
+    <details>
+      <summary>混合检索到底做了什么？哪部分提升了 Recall？</summary>
+      <p>先用可信身份和文档元数据限制授权及有效版本。BM25 负责词项匹配，向量检索补同义表述，RRF 用各路排名合并，重排再对少量候选打分。举例用制度文号和口语问法各出一道题。正式评测先固定语料版本和标注，分别对比 BM25、向量、融合、融合加重排，记录候选召回、最终上下文证据与答案质量三处变化。</p>
+    </details>
+    <details>
+      <summary>Recall@5 提高了，回答仍答错，如何归因？</summary>
+      <p>先定义按题命中还是按证据条目计召回。一题需要两条证据时，命中一条与全部找齐应分开计。逐题检查原文解析、候选排序、上下文入选、引用是否支持结论。评测题和参考答案保存在独立评测集，知识库使用业务材料。抽样人工复核漏召回、误引、拒答和越权场景。</p>
+    </details>
+    <details>
+      <summary>算力多 Agent 为何要拆三个？怎样验证有价值？</summary>
+      <p>从需求、供给、运营三个职责说明方案边界。先把有确定规则的容量计算和约束留给程序，模型负责解读需求或解释结果。需要清楚谁拥有状态、哪个动作要确认、失败如何恢复。可用固定工作流做基线，比较决策质量、计算成本、耗时和失败率。只有保存实测和对照，才报告利用率或节能收益。</p>
+    </details>
+
+    <h3>离开资料前，自己写出三条事实</h3>
+    <ol>
+      <li>一条亲手执行的真实交付动作及相应产物。</li>
+      <li>一条真实异常、你看见的证据及如何反馈或复查。</li>
+      <li>一条你现在会补做的对照实验，以及预期能排除哪种解释。</li>
+    </ol>
+  </section>
+
+  <section id="design">
+    <h2>项目 60% · 用一题练出企业文档后台</h2>
+    <div class="key"><strong>模拟场景</strong>。员工从企业微信或 CLI 要求「读取三份周报，合并项目风险，确认后追加到共享文档」。两人并发编辑，模型输出走流式，用户可能中途取消。</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">怎么讲</th><th scope="col">面试官会往哪追</th></tr></thead>
+      <tbody>
+        <tr><td>入口确定租户与调用身份，接收目标文档 ID，建立任务和 trace ID。读前做文档级权限检查，搜索候选也要限制授权范围。</td><td>机器人凭证和用户权限怎么对应？成员刚被撤权，旧检索结果和缓存怎么办？读前与写前分别复核身份和授权。</td></tr>
+        <tr><td>读取证据与版本，汇总时引用周报出处。明确步骤可以用工作流编排，有选择空间的步骤才让模型在受控工具中决定。工具参数由后端校验。</td><td>工具失败可以只返回部分材料吗？如何标记缺失来源？给模型状态和预算，长循环有终止条件，撤销和超时可传递。</td></tr>
+        <tr><td>流式发草稿或进度。确认记录绑定目标、变更内容和预期版本。写前检查权限，以版本条件提交。</td><td>若别人已经编辑过，返回版本冲突，重新生成差异再确认。连接断开时根据任务状态取消或允许查询，明确写入的取消边界。</td></tr>
+        <tr><td>同一写入意图使用稳定幂等键。若修改服务支持幂等键和结果查询，超时后先查处理结果，再按同一键重试。</td><td>如果下游缺幂等和可靠查询，落处理状态也无法保证恰好一次。需要评估业务去重、可观测的操作标识、对账或人工确认。</td></tr>
+        <tr><td>按模型、检索、文档工具分配超时与并发限额。看端到端 P95、首字、队列、工具错误率和写入成功率。</td><td>若读流量激增，限流落在哪层？优先考虑租户公平性、有界队列和下游成本。用同一负载做改动前后对比。</td></tr>
+      </tbody>
+    </table></div>
+    <details>
+      <summary>对外 CLI 开放会遇到哪些接口问题？</summary>
+      <p>公开 CLI 命令参考展示了服务发现、工具 schema、凭证配置及错误格式。面试可从客户端命令参数与稳定输出讲到后台身份验证、租户隔离、文档权限、频控和审计。若工具 schema 更新，保留兼容字段和明确版本，失败返回可识别错误码与请求 ID。这是按岗位提出的方案。<a href="https://github.com/WecomTeam/wecom-cli/blob/main/docs/cli-reference.md">企业微信官方 CLI 命令参考</a>。</p>
+    </details>
+    <details>
+      <summary>产品想减少确认步骤，算法团队想扩大尝试范围，你怎么推进？</summary>
+      <p>先按读操作和写操作约定风险、成功定义与验收样本。只读能力可先灰度，写能力保留预览、确认和审计。联合看任务完成率、错误率、用户取消与耗时，按结果调整流程。指标下降时能回滚到上一个可用版本。</p>
+    </details>
+    <details>
+      <summary>能力上线前怎么估算并发和做验收？</summary>
+      <p>假设稳定到达 20 请求/秒，每个模型调用平均占用 3 秒，只考虑每请求一次模型调用，稳态平均约有 60 个进行中的模型调用。若每次任务有多步调用，再按每步占用时间和扇出估依赖负载。用突发流量、长文档和慢依赖分别压测，记录租户间排队、P95、超时与成功率。功能验收至少覆盖只读、撤权、版本冲突、取消和重复提交。</p>
+    </details>
+  </section>
+
+  <section id="backend">
+    <h2>八股 30% · 每题准备「原理 → 后果 → 怎么查」</h2>
+    <p>你已有 C++ 基础，可以从容器选型、对象生命周期、并发与一次编译链接故障讲起。用文档服务场景练网络、数据库和缓存，语言层细节先讲到能解释实际 bug 的深度。</p>
+
+    <h3>C++ 和 Linux</h3>
+    <details>
+      <summary>面试官问你是否从零开发过 C++ 后台服务，怎么答？</summary>
+      <p>可以说：“我用 C++ 写过数据结构和算法练习，具备容器、指针和基本并发知识。工作中更熟悉推理部署与测试交付，我还没有从零负责过 C++ 后台服务。”接下来用自己能解释的代码展示能力，比如拿 LRU 讲 <code>list::splice</code>、迭代器生命周期、共享缓存的锁，以及何时需要测量竞争。</p>
+    </details>
+    <details>
+      <summary>什么时候选 map、unordered_map 或 vector？</summary>
+      <p>有序遍历或范围查找选 <code>map</code>，查改约 O(log n)。按 key 查且无需顺序时可用 <code>unordered_map</code>，平均 O(1)，碰撞严重会退化，rehash 会使迭代器失效。连续遍历或随机下标访问常用 <code>vector</code>，扩容后原迭代器、指针和引用会失效。在 <code>vector</code> 中间删元素时，还要考虑移动成本及失效范围。</p>
+    </details>
+    <details>
+      <summary>异步回调怎么处理对象生命周期？</summary>
+      <p>用 RAII 把文件、锁等资源绑定到对象生命周期。独占所有权用 <code>unique_ptr</code>，确需共享才用 <code>shared_ptr</code>。捕获裸 <code>this</code> 或局部引用可能悬空。回调可持有 <code>weak_ptr</code>，执行时 <code>lock()</code> 检查对象是否仍在。共享所有权也需要同步对象本身的读写。</p>
+    </details>
+    <details>
+      <summary>线程池满了怎么办？mutex、atomic 各用在哪里？</summary>
+      <p>用有界队列，明确拒绝、降级或等待的策略，避免请求压满内存。单一计数或标志可考虑原子操作，跨多个字段的一致修改通常需要互斥或其他明确同步。取出任务后释放队列锁，再执行慢 RPC。复习条件变量为什么需要谓词检查，以及 shutdown 时如何唤醒并退出。</p>
+    </details>
+    <details>
+      <summary>知道函数声明，为什么报 undefined reference？服务 CPU 或内存高怎么查？</summary>
+      <p>链接器要找到引用符号的定义。核对实现是否加入目标、签名是否一致和库链接方式。排障先缩小到进程及时间窗，<code>top -H</code> 看线程，<code>ps</code> 或 <code>/proc</code> 查看状态，<code>ss</code> 看连接。需要更深时，按 CPU 热点、阻塞还是内存增长选采样工具。</p>
+    </details>
+
+    <h3>网络与 I/O</h3>
+    <details>
+      <summary>从浏览器打开 HTTPS 文档开始，直到收到第一段 SSE 文本，发生什么？</summary>
+      <p>以新建 HTTP/2 连接为例，从 DNS、TCP、TLS 证书验证与密钥协商说到 HTTP 请求、网关鉴权、模型调用和流式响应。HTTP/3 依赖 QUIC。代理缓冲、上游排队和网络都可能延迟首段可见数据。TCP 可靠地传输字节流，应用层需要自行处理消息边界。</p>
+    </details>
+    <details>
+      <summary>TCP 流控与拥塞控制各解决什么？TIME_WAIT 为什么存在？</summary>
+      <p>接收窗口约束发送方，以匹配对端接收能力。拥塞窗口根据网络状况控制在途数据。TIME_WAIT 通常由主动关闭一方进入，以应对最后 ACK 丢失后的重传，并让旧连接的数据包自然消失。复习三次握手、半关闭和连接状态。</p>
+    </details>
+    <details>
+      <summary>为什么 epoll 适合很多连接？ET 模式容易犯什么错？</summary>
+      <p>用 <code>epoll_ctl</code> 管理关注集合，<code>epoll_wait</code> 获取就绪事件。事件表示可以尝试 I/O。边缘触发常配合非阻塞 fd，将当前可读或可写数据处理到 <code>EAGAIN</code>。只读一小段就返回，剩余数据可能等不到下一次通知。就绪线程仍要避免执行长时间任务。</p>
+    </details>
+
+    <h3>MySQL、Redis、微服务</h3>
+    <details>
+      <summary>为什么用 B+ 树？什么是回表和 Buffer Pool？</summary>
+      <p>页内能放很多键，树高相对低，适合点查和范围查询。InnoDB 二级索引叶子存主键，需要其他字段时按主键查聚簇索引，覆盖索引可省去这一步。Buffer Pool 缓存数据页与索引页。遇到慢查询，先看执行计划、选择性、扫描行数、回表和 I/O，再决定是否改索引。</p>
+    </details>
+    <details>
+      <summary>READ COMMITTED 与 REPEATABLE READ 的快照有什么区别？</summary>
+      <p>以 InnoDB 普通一致性读为例，RC 每次建立新快照，RR 通常重复使用事务中首次一致性读建立的快照。加锁读如 <code>SELECT ... FOR UPDATE</code> 要按具体查询、索引和隔离级别谈锁。用两个事务在不同时间提交的例子口述一遍。<a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html">MySQL 官方文档</a>。</p>
+    </details>
+    <details>
+      <summary>Redis 过期和淘汰有什么区别？写库删缓存还有竞态吗？</summary>
+      <p>过期由 key 的 TTL 决定。达到配置的内存上限时才根据淘汰策略处理。一种竞态是读方缓存未命中后读到旧值，写方提交并删除缓存，读方随后又回填旧值。根据一致性要求选择短 TTL、可靠失效消息、版本检查或绕过缓存。权限撤回等强约束需要及时验证权威数据。</p>
+    </details>
+    <details>
+      <summary>消息重复或超时后结果未知，怎么处理？</summary>
+      <p>为操作定义唯一键，持久化处理结果，尽量把业务写入和去重记录放入同一事务。消费端成功提交以后再确认消息。仅对允许重试的错误做有界退避。故障时用 trace 查看调用和排队时间，防止大量重试形成放大。</p>
+    </details>
+    <p class="span">时间充足时再加练 TCP 拥塞控制细节、Redis RDB/AOF 与故障切换、联合索引和长事务。先把上面每题的应用场景讲清。</p>
+  </section>
+
+  <section id="coding">
+    <h2>手撕 10% · 直接在你的 C++ Hot 100 里练</h2>
+    <p>第一遍关掉题解，用 20–25 分钟完整写并运行。第二遍用 5 分钟解释不变量、复杂度和边界，再接受一个变体。表里题号链接指向你机器上的代码。只熟悉函数模式时，选一题自行加 <code>main</code> 走一次 ACM 输入输出。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">优先级</th><th scope="col">本地题目</th><th scope="col">写完再回答</th></tr></thead>
+      <tbody>
+        <tr><td>必练</td><td><a href="../../Data-Structures/C++/Hot_100/0146.LRU缓存.cpp">146 LRU 缓存</a></td><td>链表和哈希表如何保持同步？先练 <code>list::splice</code>，再试不用 STL 链表的版本。容量边界与更新已有 key 怎么测？</td></tr>
+        <tr><td>必练</td><td><a href="../../Data-Structures/C++/Hot_100/0215.数组中的第K个最大元素.cpp">215 第 K 大元素</a></td><td>本地题解用 <code>nth_element</code>。面试中加练手写最小堆或随机快选。数据来自流时用大小为 K 的堆，时间 O(n log K)（K≥2），空间 O(K)。</td></tr>
+        <tr><td>必练</td><td><a href="../../Data-Structures/C++/Hot_100/0003.无重复字符的最长子串.cpp">3 无重复字符的最长子串</a></td><td>先说窗口约束，再改成「至多 K 种字符的最长子串」，维护字符计数和种类数。边界用 K=0、全重复、从窗口中删掉最后一次出现的字符。</td></tr>
+        <tr><td>进阶</td><td><a href="../../Data-Structures/C++/Hot_100/0023.合并K个升序链表.cpp">23 合并 K 个升序链表</a></td><td>堆里只留每条链表的当前候选。补后继时如何处理空链表、重复值和指针归属？再说明分治两两合并的空间和时间。</td></tr>
+        <tr><td>进阶</td><td><a href="../../Data-Structures/C++/Hot_100/0239.滑动窗口最大值.cpp">239 滑动窗口最大值</a></td><td>双端队列为何存下标？解释过期与淘汰的顺序，证明均摊 O(n)。测相等元素、单调序列与 k=1。</td></tr>
+        <tr><td>替换题</td><td><a href="../../Data-Structures/C++/Hot_100/0560.和为K的子数组.cpp">560 和为 K 的子数组</a> · <a href="../../Data-Structures/C++/Hot_100/0207.课程表.cpp">207 课程表</a></td><td>前缀和统计为什么先查再写，为什么初始化前缀和 0 出现一次？课程表用拓扑排序判断环，追问如何输出可行顺序。</td></tr>
+        <tr><td>同类变体</td><td><a href="../../Data-Structures/C++/Hot_100/0160.相交链表.cpp">160 相交链表</a> · <a href="../../Data-Structures/C++/Hot_100/0142.环形链表II.cpp">142 环形链表 II</a></td><td>两个链表可能有环时，按一条有环、两条同一入环点、不同入环点三种情况讨论。入环点不同但共享同一环时，先澄清返回点的约定。</td></tr>
+      </tbody>
+    </table></div>
+    <p>卡住时可以先给可运行方案，再说明瓶颈和改进。练习中全程自测标准是「代码能跑、能解释为什么对、能处理一个变化」。</p>
+  </section>
+
+  <section id="schedule">
+    <h2>11 月 27 日倒排练习</h2>
+    <p>每天按可用时间增减。两小时的基准是 72 分钟项目、36 分钟八股、12 分钟算法。把相邻两天的算法时段合到一起，可以做一题约 24 分钟的限时手写。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">日期</th><th scope="col">练习</th><th scope="col">当日交付</th></tr></thead>
+      <tbody>
+        <tr><td>11/19–20</td><td>核对 Qwen 客户经历和本机压测报告，练 TTFT、TPOT 和吞吐。复习 C++ 生命周期与容器，手写 146。</td><td>一页真实项目记录和一段三分钟录音，清楚交代个人贡献。</td></tr>
+        <tr><td>11/21–22</td><td>练银行 RAG 事实澄清、Recall@5 归因和评测设计。过 MySQL、Redis，手写 215 与滑窗变体。</td><td>能现场用一组假设数据解释指标分母和错误归因。</td></tr>
+        <tr><td>11/23–24</td><td>画文档 Agent 与 CLI，练授权、取消、版本冲突、写入幂等。过 TCP、TLS、epoll，手写 23 或 239。</td><td>能用白板讲完整链路，接受三个故障场景的追问。</td></tr>
+        <tr><td>11/25</td><td>跑一次计时模拟，录音和保留代码。看答题过程中哪一步最容易断。</td><td>最多选三处缺口，每处用一题或一份证据补齐。</td></tr>
+        <tr><td>11/26</td><td>重答三处缺口，检查简历事实、会议环境、共享屏幕与本地编译。重练一道近期答得不稳的题。</td><td>90 秒开场、三分钟项目陈述、两道反问都能脱稿。</td></tr>
+        <tr><td>11/27</td><td>用十几分钟复述项目、看自己的易错点，然后进入面试。</td><td>先确认题意与可用工具，按真实证据和推理过程作答。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="mock">
+    <h2>60 分钟模拟</h2>
+    <p>模拟时间给手写题留 15 分钟起步，真实面试可能先编程。平时仍按 6∶3∶1 分配总复习时间。</p>
+    <ol>
+      <li><strong>0–30 分钟，项目。</strong>自我介绍。讲 Qwen 交付，解释一个真实异常。给定吞吐上升、TTFT 上升，设计下一次对照。接着做文档 Agent 设计，追问撤权、版本变化和未知写入结果。</li>
+      <li><strong>30–45 分钟，八股。</strong>从 SSE 的网络链路追到 epoll。再问缓存回填竞态、文档保存事务和回调的对象生命周期。</li>
+      <li><strong>45–60 分钟，手写。</strong>抽 146、215 或滑窗变体。15 分钟写不完就标出卡点，再留 10 分钟补跑和复盘。</li>
+    </ol>
+    <p><strong>复盘记录</strong>。项目有没有证据，八股能否说明实际后果，算法是否能运行并应对变体。每项记下最需要修正的一点。</p>
+    <p><strong>反问</strong>。可以问文档 AI 当前主要优化工具执行、检索体验、权限还是延迟，以及这个岗位入职后会先负责哪一段后台链路。</p>
+  </section>
+
+  <section id="sources">
+    <h2>选题依据</h2>
+    <p>岗位依据是你提供的 JD。它列出了文档 AI、Agent 工程、对外 CLI，以及 C++ 或 Go、分布式和服务性能。下列是相近岗位的候选人自述，岗位类型与团队有差异，未找到可确认是这一个社招岗位的原帖。</p>
+    <ul>
+      <li>同产品、后端一面。滑窗变体、TCP、HTTPS、InnoDB 页与 Redis 过期淘汰。<a href="https://www.nowcoder.com/feed/main/detail/bbdf0bac81a847a6b6b763a054530d5b?sourceSSR=users">企业微信后端一面</a>。</li>
+      <li>同公司、AI 后台一面。Agent 和 RAG 评估，MySQL 与 Redis、epoll、Top K 和 LRU。<a href="https://www.nowcoder.com/feed/main/detail/13f3cca1224240faac3c531085564128">腾讯 AI 后台一面</a>。</li>
+      <li>同产品、测开一面。项目真实性与评测覆盖，合并 K 个升序链表及 ACM 输入输出。<a href="https://www.nowcoder.com/feed/main/detail/8171618f020b40f5b88b59e15c22615e">企业微信日常测开一面</a>。</li>
+      <li>同事业群、后端秋招。C++ 容器、进程线程、链表相交变体及编译链接。<a href="https://www.nowcoder.com/feed/main/detail/594d782ab0654bc0a7f1b03b510f6027">腾讯 WXG 后端面经</a>。</li>
+    </ul>
+    <p>更多问答可回看 <a href="腾讯企业微信_AI应用后台开发_面试准备.html">原面试准备文档</a>，推理项目可结合 <a href="Project_01技术总结_推理部署与测试交付.html">项目 01 技术总结</a>。</p>
+  </section>
+</main>
+</body>
+</html>

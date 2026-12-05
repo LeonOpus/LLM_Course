@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业微信 AI 应用后台 · 岗位要求与面试反问</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #edf2f3;
+      --paper: #fff;
+      --ink: #183239;
+      --muted: #46606a;
+      --line: #c8d9dc;
+      --accent: #075b53;
+      --tint: #e9f5f2;
+      --link: #144c76;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font: 17px/1.8 system-ui, "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(920px, calc(100% - 36px)); margin: 28px auto 48px; }
+    header, section, footer {
+      margin-bottom: 18px;
+      padding: clamp(18px, 4.5vw, 34px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    header { border-top: 6px solid var(--accent); }
+    h1, h2, h3 { line-height: 1.42; margin: 0 0 .6em; }
+    h1 { font-size: clamp(28px, 5vw, 39px); }
+    h2 { font-size: clamp(22px, 4vw, 28px); }
+    h3 { font-size: 20px; }
+    p { margin: .6em 0; }
+    .date { color: var(--accent); font-weight: 700; margin: 0 0 9px; }
+    footer { color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: .35em 1.2em; margin-top: 1em; }
+    a { color: var(--link); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid #9c4d0c; outline-offset: 3px; }
+    article { padding-block: 18px 11px; margin-top: 12px; border-top: 1px solid var(--line); }
+    blockquote {
+      margin: .55em 0 .8em;
+      padding: 11px 15px;
+      background: var(--tint);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-weight: 560;
+    }
+    .quick { list-style: none; padding: 0; margin: 1em 0; }
+    .quick li { margin-bottom: 11px; padding: 8px 14px; background: #f2f6f7; border-radius: 6px; }
+    details { margin: .7em 0; }
+    summary { cursor: pointer; color: var(--accent); font-weight: 680; width: fit-content; }
+    details p { margin-left: 1.1em; }
+    li + li { margin-top: .45em; }
+    .jd-list { padding-left: 1.4em; }
+    .jd-list a { font-weight: 680; }
+    .jd-list li { padding-block: .25em; }
+    .source { font-size: .9em; color: var(--muted); }
+    .question-label { margin: .75em 0 0; font-weight: 700; }
+    .speaker { color: var(--accent); font-weight: 700; }
+    footer { font-size: .92em; }
+    @media (max-width: 560px) {
+      main { width: calc(100% - 20px); margin-top: 10px; }
+      body { font-size: 16px; }
+    }
+    @media print {
+      main { width: auto; margin: 0; }
+      body { background: white; }
+      nav { display: none; }
+      article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <header>
+    <p class="date">2026 年 11 月 21 日 · 11 月 27 日面试准备 · 广州 WXG</p>
+    <h1>企业微信 AI 应用后台 · 岗位要求与反问</h1>
+    <p>先看招聘正文里的 4 条岗位职责和 6 条任职要求，再按编号练你可以问面试官的话。</p>
+    <nav aria-label="文档目录">
+      <a href="#jd">岗位逐条清单</a>
+      <a href="#duties">按岗位职责反问</a>
+      <a href="#requirements">按任职要求反问</a>
+      <a href="#shortlist">现场只选两题</a>
+    </nav>
+  </header>
+
+  <section id="jd">
+    <h2>一、岗位逐条清单</h2>
+    <h3>岗位职责</h3>
+    <ol class="jd-list">
+      <li><a href="#duty-1">开发文档 AI 功能，涵盖 Agent 工程和对外 CLI 开放</a>。设计和开发企业微信的文档 AI 模块，涉及 Agent 工程以及通过命令行（CLI）开放能力。</li>
+      <li><a href="#duty-2">与产品、算法合作，把 AI 用到文档协作中</a>。和产品经理、算法团队合作，让 AI 功能用于日常文档协作，改善使用体验和效率。</li>
+      <li><a href="#duty-3">参与后台架构设计，优化并发能力和响应速度</a>。参与 AI 后台架构设计，让服务能处理大量同时到来的请求，并控制响应延迟。</li>
+      <li><a href="#duty-4">维护服务表现，保证稳定性和可维护性</a>。持续维护服务性能，确保系统运行稳定，并且出现问题时容易定位、修改和验证。</li>
+    </ol>
+    <h3>任职要求</h3>
+    <ol class="jd-list">
+      <li><a href="#requirement-1">计算机相关本科及以上，有后台开发经验，做过 AI 应用优先</a>。计算机相关专业本科及以上。正文要求两年以上后台开发经验，有 AI 应用开发经验优先。招聘页顶部另标“三年以上工作经验”。</li>
+      <li><a href="#requirement-2">熟练使用 C++、Go 等至少一种后端语言，熟悉数据结构与算法</a>。能用 C++、Go 等语言中的至少一种做后台开发，掌握常见的数据结构和算法。</li>
+      <li><a href="#requirement-3">熟悉分布式和微服务，有大规模、高并发服务开发经验</a>。熟悉分布式系统和微服务架构，并有高并发、大规模服务的开发经历。</li>
+      <li><a href="#requirement-4">计算机基础扎实，熟悉网络协议、数据库和缓存</a>。具备计算机基础，熟悉网络协议以及数据库、缓存相关技术。</li>
+      <li><a href="#requirement-5">逻辑清晰，能独立分析并解决复杂技术问题</a>。遇到复杂问题时，能把现象拆开分析，独立排查并找到解决办法。</li>
+      <li><a href="#requirement-6">沟通协作好，能跨团队推进项目</a>。和相关团队对齐需求与交付，遇到涉及多方的问题时，能够推动处理进度。</li>
+    </ol>
+    <p class="source">以腾讯招聘 11 月 17 日更新的广州 WXG 岗位正文为依据，逐条用自己的话整理。<a href="https://careers.tencent.com/jobdesc.html?postId=2089728223888977920">腾讯招聘岗位全文</a></p>
+  </section>
+  <section id="duties">
+    <h2>二、按岗位职责反问</h2>
+    <article id="duty-1">
+      <h3>职责 1 · 开发文档 AI 功能，涵盖 Agent 工程和对外 CLI 开放</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>方便举一个典型的文档 AI 场景吗？这份岗位在这个场景里主要负责哪一步？</blockquote>
+      <p><strong>你在了解什么</strong>　比如用户想汇总三份周报。后台可能负责找资料、组织模型调用，也可能负责用户确认后的写回。听清负责哪一步，你就知道这个岗每天在做什么。</p>
+      <p><strong>听完可以接一句</strong>　如果提到读写文档，可以接「用户通常拿到草稿就够了，还是会确认后直接写回？如果要写回，您最关注哪种失败场景？」</p>
+      <details>
+        <summary>如果对方提到 CLI</summary>
+        <p>可以问「对外开放的命令主要给谁用？如果脚本用 CLI 追加文档遇到超时，调用方怎么知道该重试还是先查结果？」CLI 就是通过终端调用能力。公开工具有文档读取和追加功能，岗位会负责哪部分由面试官说明。</p>
+        <p><a href="https://github.com/WecomTeam/wecom-cli">企业微信公开 CLI</a></p>
+      </details>
+    </article>
+    <article id="duty-2">
+      <h3>职责 2 · 与产品、算法合作，把 AI 用到文档协作中</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>能举一个文档 AI 功能的例子吗？试用时，团队怎么判断它真的帮用户省了时间？</blockquote>
+      <p><strong>你在了解什么</strong>　能生成草稿只是第一步。用户要是花很多时间修正，最终可能并没有省时间。这个问题可以让对方讲衡量效果的方法和后台需要提供的数据。</p>
+      <p><strong>听完可以接一句</strong>　如果对方说看草稿采纳率，可以接「如果用户生成了草稿却没用，团队会怎么区分内容不合适和等得太久？」</p>
+    </article>
+    <article id="duty-3">
+      <h3>职责 3 · 参与后台架构设计，优化并发能力和响应速度</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>本机 Qwen 复测里分别记录了首段等待和完整耗时。到了文档 Agent 场景，用户说‘太慢’时，团队通常先看哪个时间？</blockquote>
+      <p><strong>你在了解什么</strong>　第一个字出现得快，整份任务也可能还要等很久。用户如果要汇总多份文档，慢还可能出在取资料或执行工具的步骤。用你测过的指标开场，自然地问到这个岗位如何定位问题。</p>
+      <p><strong>听完可以接一句</strong>　如果对方说主要看整件事多久完成，可以接「会把读取文档、模型生成和写回的时间拆开看吗？在哪一段最容易出现少量特别慢的请求？」</p>
+    </article>
+    <article id="duty-4">
+      <h3>职责 4 · 维护服务表现，保证稳定性和可维护性</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>本机 Qwen 复测里有过健康检查正常、实际生成却报错的情况。文档 Agent 改完上线之前，你们有哪一类完整任务是一定要跑通的？</blockquote>
+      <p><strong>你在了解什么</strong>　探活成功只能说明健康接口能正常响应。文档任务还得真的读到资料、执行需要的动作、返回可用结果。这个提问能接住你做测试交付的经验，也能听到工程师日常怎么验收和维护服务。</p>
+      <p><strong>听完可以接一句</strong>　如果对方提到写入，可以接「比如第一次已经写成功，只是回包超时，重试后怎样验证文档只被追加了一次？」</p>
+      <details>
+        <summary>面试官反问“你会先测哪些”</summary>
+        <p>可以说「我先做一条能跑通的任务，再做一条没有编辑权限的任务和一条写回超时后重试的任务。检查的是文档最终的状态，比如无权限时没有产生写入，同一次操作重试后只追加一次。」</p>
+      </details>
+    </article>
+  </section>
+  <section id="requirements">
+    <h2>三、按任职要求反问</h2>
+    <article id="requirement-1">
+      <h3>要求 1 · 计算机相关本科及以上，有后台开发经验，做过 AI 应用优先</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>如果我加入，团队希望我前一两个月先把哪类任务做起来？能举个新人最先接到的例子吗？</blockquote>
+      <p><strong>你在了解什么</strong>　这条涉及后台经验和 AI 应用经验。通过第一项交付能听出团队当下更需要写服务接口、接 Agent 工具，还是做性能和稳定性工作。</p>
+      <p><strong>听完可以接一句</strong>　如果对方说先接一个工具，可以接「这类任务通常需要从接口实现做到验收吗？您会怎么判断新人已经能自己接下类似需求？」</p>
+      <details>
+        <summary>年限口径什么时候问</summary>
+        <p>页头的整体工作年限和正文的后台开发年限可以分别向招聘对接人确认。技术面留给角色职责与实际任务。</p>
+      </details>
+    </article>
+    <article id="requirement-2">
+      <h3>要求 2 · 熟练使用 C++、Go 等至少一种后端语言，熟悉数据结构与算法</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>刚才介绍的那个模块，日常主要用 C++ 还是 Go？这个岗位会参与其中哪块代码？</blockquote>
+      <p><strong>你在了解什么</strong>　先问语言用在什么模块，听到的才是入职后的具体工作。题目里的数据结构也可落到场景，比如任务队列、最近访问缓存或者给一批任务排优先级。</p>
+      <p><strong>听完可以接一句</strong>　如果对方已经说了用 Go，可以接「初期一般从业务接口或工具接入开始，还是需要改底层调度？哪部分是我要优先熟悉的？」</p>
+    </article>
+    <article id="requirement-3">
+      <h3>要求 3 · 熟悉分布式和微服务，有大规模、高并发服务开发经验</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>如果 Agent 要读三份文档，其中一份一直读不到，用户最后会看到什么？</blockquote>
+      <p><strong>你在了解什么</strong>　多个服务协作时，其中一个出问题不一定所有环节都失败。面试里可以讨论是返回已有结果、让用户等，还是结束并提示重试。你在问服务之间的分工和失败边界。</p>
+      <p><strong>听完可以接一句</strong>　如果对方说允许返回部分结果，可以接「用户在哪里能看到哪些资料没读到？后续再试时，已经处理过的材料通常会复用吗？」</p>
+    </article>
+    <article id="requirement-4">
+      <h3>要求 4 · 计算机基础扎实，熟悉网络协议、数据库和缓存</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>如果文档任务还没结束，用户中间关掉页面，重新打开时还能看到进度吗？后台一般怎么让他接着看？</blockquote>
+      <p><strong>你在了解什么</strong>　这个例子能把连接、数据存储和缓存串起来。连接关闭后，用户能否继续查看取决于任务是否还运行，以及后台是否保存了可恢复的状态。</p>
+      <p><strong>听完可以接一句</strong>　如果对方说会保留任务状态，可以接「哪些信息要存下来保证能找回，哪些只需要暂时缓存来加快读取？」</p>
+    </article>
+    <article id="requirement-5">
+      <h3>要求 5 · 逻辑清晰，能独立分析并解决复杂技术问题</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>能分享一个适合公开讲的排障例子吗？比如用户只说‘AI 没完成文档任务’，工程师最先看什么来缩小范围？</blockquote>
+      <p><strong>你在了解什么</strong>　你以前从部署测试的输入、结果和日志入手。这里问的是，线上怎样沿着一次任务区分是模型没给出合适结果，还是工具没有执行成功。</p>
+      <p><strong>听完可以接一句</strong>　如果对方提到任务编号，可以接「拿到这个编号后，团队一般能看到哪一步失败吗，比如读文档、模型调用，还是写回？」</p>
+    </article>
+    <article id="requirement-6">
+      <h3>要求 6 · 沟通协作好，能跨团队推进项目</h3>
+      <p class="question-label">你可以这样问</p>
+      <blockquote>如果一个文档功能同时要改模型效果和后台接口，团队一般怎么先定好各自负责的范围和验收标准？</blockquote>
+      <p><strong>你在了解什么</strong>　这条问的是事情具体怎样推进。比如模型团队提供评估结果，后台团队提供执行记录，产品确认用户看到什么。你能听到他们如何共同处理跨团队问题。</p>
+      <p><strong>听完可以接一句</strong>　如果对方提到要多方一起评审，可以接「如果试用发现效果不够，后台工程师通常要补哪些证据，帮助几边尽快判断该改哪一段？」</p>
+    </article>
+  </section>
+  <section id="shortlist">
+    <h2>四、现场只选两题</h2>
+    <ul class="quick">
+      <li><strong>面试里聊过你的 Qwen 测试</strong>　优先问<a href="#duty-4">职责 4 · 上线前有哪些必测任务</a>。如果对方说起性能，就换成<a href="#duty-3">职责 3 · 用户觉得慢时先看哪个指标</a>。</li>
+      <li><strong>收尾时想确认你能做什么</strong>　问<a href="#requirement-1">要求 1 · 新人前一两个月先交付什么</a>。面试官如果已经介绍了新人任务，就接着问做到什么算完成。</li>
+    </ul>
+    <p>练口述时，先用一句话接住刚聊过的内容，再读问题。听到回答后，从对方提到的场景里只挑一个细节追问。</p>
+    <p><span class="speaker">你</span>　「刚才您提到 Agent 会写回文档，我想了解一下，写回这一步上线前，你们会把什么情况列成必测用例？」</p>
+    <p><span class="speaker">面试官（模拟）</span>　「会重点看写入失败和客户端重试。」</p>
+    <p><span class="speaker">你</span>　「明白。比如第一次其实已经写成功，只是客户端没收到结果，测试里会专门检查重试后文档有没有多出一段吗？」</p>
+  </section>
+
+  <footer>
+    <p>追问中的周报、写回与异常情形是练习例子。现场沿用面试官实际介绍的场景。</p>
+    <p><a href="腾讯企业微信_1127面试实战手册.html">11 月 27 日面试实战手册</a> · <a href="腾讯企业微信_1119项目面试朗读笔记.html#incident">本机 Qwen 生成故障与复测</a></p>
+  </footer>
+</main>
+</body>
+</html>

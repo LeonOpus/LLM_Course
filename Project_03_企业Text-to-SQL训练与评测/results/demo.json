@@ -1,0 +1,29 @@
+{
+  "status": "executed",
+  "schema": "service",
+  "fixture_seed": 121,
+  "sql": "SELECT center,COUNT(*) FROM support_requests GROUP BY center HAVING COUNT(*)>=4 ORDER BY center",
+  "columns": 2,
+  "rows": [
+    [
+      "NE",
+      18
+    ],
+    [
+      "NW",
+      12
+    ],
+    [
+      "SE",
+      10
+    ],
+    [
+      "SW",
+      11
+    ],
+    [
+      "WC",
+      9
+    ]
+  ]
+}

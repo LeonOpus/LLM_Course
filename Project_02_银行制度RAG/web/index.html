@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>银行制度知识库 · 星舟模拟银行</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#question">跳到问题输入</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="工作区">
+      <a class="brand" href="#workspace">
+        <span class="brand-mark" aria-hidden="true">舟</span>
+        <span class="brand-text">
+          <strong>星舟模拟银行</strong>
+          <small>制度知识库</small>
+        </span>
+      </a>
+      <nav aria-label="工作区导航">
+        <a href="#workspace" aria-current="location">
+          <span class="nav-icon nav-search" aria-hidden="true"></span>
+          制度问答
+        </a>
+        <a href="#audit-section">
+          <span class="nav-icon nav-list" aria-hidden="true"></span>
+          我的审计
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="service-state" class="service-state" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="service-label">正在连接</span>
+        </div>
+        <p id="service-details"></p>
+        <button id="retry-services" class="quiet-button" type="button" hidden>重新连接</button>
+      </div>
+    </aside>
+
+    <main class="main-area" id="workspace">
+      <div class="topbar">
+        <div class="workspace-label"><span class="area-mark" aria-hidden="true"></span>制度查询工作台</div>
+        <div class="identity">
+          <label for="account">测试身份</label>
+          <select id="account">
+            <option value="sz_staff">深圳 · 普通员工</option>
+            <option value="gz_staff">广州 · 普通员工</option>
+            <option value="risk_officer">深圳 · 风险专员</option>
+            <option value="partner_staff">合作机构 · 普通员工</option>
+            <option value="maintainer">深圳 · 知识库管理员</option>
+          </select>
+        </div>
+      </div>
+
+      <header class="page-intro">
+        <h1>银行制度问答</h1>
+        <p>按业务日期查找适用条款。回答附制度版本和原文，供你逐条核对。</p>
+        <p class="context" id="identity-context" aria-live="polite">正在初始化测试身份</p>
+      </header>
+
+      <div class="workspace-grid">
+        <div class="main-column">
+          <section class="panel query-panel" aria-labelledby="question-title">
+            <div class="panel-heading">
+              <h2 id="question-title">发起查询</h2>
+              <span class="dataset-note">虚构制度与测试账号</span>
+            </div>
+            <form id="ask-form">
+              <label class="field-label" for="question">你的问题</label>
+              <textarea id="question" name="question" rows="3" maxlength="300" required placeholder="例如，分期手续费是多少？"></textarea>
+              <div class="query-controls">
+                <div class="field">
+                  <label class="field-label" for="as-of">业务日期</label>
+                  <input type="date" id="as-of" name="as_of" value="2026-11-23" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="method">检索方式</label>
+                  <select id="method" name="method">
+                    <option value="hybrid">混合检索</option>
+                    <option value="lexical">关键词 · BM25</option>
+                    <option value="vector">向量检索</option>
+                  </select>
+                </div>
+                <button id="ask-button" type="submit" disabled>查询制度</button>
+              </div>
+            </form>
+            <p id="request-error" class="feedback error" role="alert" hidden></p>
+            <div class="examples">
+              <span class="examples-label">试问</span>
+              <button type="button" data-question="分期手续费是多少？" data-date="2026-11-23">现行分期费率</button>
+              <button type="button" data-question="分期手续费是多少？" data-date="2026-05-31">历史分期费率</button>
+              <button type="button" data-question="工单多久受理？" data-date="2026-11-23">工单受理时限</button>
+              <button type="button" data-question="红灯复核需要谁确认？" data-date="2026-11-23">风险复核权限</button>
+            </div>
+          </section>
+
+          <section id="answer-panel" class="panel answer-panel" aria-labelledby="answer-title" aria-busy="false">
+            <div class="panel-heading">
+              <h2 id="answer-title">回答</h2>
+              <span id="answer-status" class="answer-status" hidden></span>
+            </div>
+            <div id="answer-content" class="answer-content empty" aria-live="polite">提交问题后，回答和检索结果将显示在这里。</div>
+            <div id="answer-context" class="answer-context" hidden></div>
+            <details id="trace" class="trace" hidden>
+              <summary>检索与生成详情</summary>
+              <div class="trace-body">
+                <dl id="trace-metrics" class="trace-metrics"></dl>
+                <ol id="trace-candidates" class="trace-candidates"></ol>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <aside id="evidence-panel" class="panel evidence-panel" aria-labelledby="evidence-title" aria-busy="false">
+          <div class="panel-heading">
+            <h2 id="evidence-title">引用来源</h2>
+            <span id="evidence-count" class="count" hidden></span>
+          </div>
+          <p id="evidence-empty" class="empty">回答引用的制度会出现在这里。</p>
+          <ul id="citation-list" class="citation-list"></ul>
+          <div id="excerpt" class="excerpt" aria-live="polite" hidden></div>
+        </aside>
+      </div>
+
+      <section id="audit-section" class="panel audit-panel" aria-labelledby="audit-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="audit-title">我的审计记录</h2>
+            <p>按当前测试身份查看最近查询。</p>
+          </div>
+          <button type="button" id="refresh-audit" class="secondary-button" disabled>刷新记录</button>
+        </div>
+        <p class="feedback" id="audit-state" role="status">连接后加载记录。</p>
+        <div id="audit-table" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">请求编号</th>
+                <th scope="col">请求时间</th>
+                <th scope="col">业务日期</th>
+                <th scope="col">检索方式</th>
+                <th scope="col">结果</th>
+                <th scope="col">耗时</th>
+              </tr>
+            </thead>
+            <tbody id="audit-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>星舟模拟银行 · 制度内容仅用于项目演示。</footer>
+    </main>
+  </div>
+</body>
+</html>

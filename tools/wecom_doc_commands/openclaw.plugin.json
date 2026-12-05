@@ -1,0 +1,12 @@
+{
+  "id": "wecom-doc-commands",
+  "name": "企微文档指令",
+  "description": "在已授权的企微私聊中追加在线 Word 文档正文。",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

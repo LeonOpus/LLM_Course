@@ -1,0 +1,7 @@
+.venv/
+.runtime/
+runs/
+__pycache__/
+*.pyc
+*.sqlite3
+*.safetensors

@@ -1,0 +1,84 @@
+{
+  "verified_at": "2026-11-23T12:42:10.667719+08:00",
+  "before_outage": {
+    "request_id": "948ba0cfb92d41b6a9719c21f3fa3f24",
+    "status": "answered",
+    "citations": [
+      "partner-installment:installment_fee"
+    ],
+    "method": "hybrid",
+    "model": "Qwen2.5-1.5B-Instruct",
+    "fallback": null
+  },
+  "offline_health": {
+    "status": "ready",
+    "corpus": {
+      "documents": 19,
+      "chunks": 44,
+      "vector_dimensions": 1024,
+      "fingerprint": "93620da786556f2bc53d72da460afdb71f848734eaf1b289c5d35bd9475d07bd"
+    },
+    "methods": [
+      "lexical"
+    ],
+    "generator": "extractive",
+    "embedder": null
+  },
+  "offline_standard_question": {
+    "request_id": "7238651b5295400db34356eb485b8824",
+    "status": "answered",
+    "citations": [
+      "installment-2026:installment_fee"
+    ],
+    "method": "lexical",
+    "model": "extractive",
+    "fallback": "generator_unavailable"
+  },
+  "offline_paraphrase": {
+    "request_id": "c289d1892db24f8f8481b24a9faae4d4",
+    "status": "refused",
+    "citations": [],
+    "method": "lexical",
+    "model": "extractive",
+    "fallback": "embedding_unavailable"
+  },
+  "restored_health": {
+    "status": "ready",
+    "corpus": {
+      "documents": 19,
+      "chunks": 44,
+      "vector_dimensions": 1024,
+      "fingerprint": "93620da786556f2bc53d72da460afdb71f848734eaf1b289c5d35bd9475d07bd"
+    },
+    "methods": [
+      "lexical",
+      "vector",
+      "hybrid"
+    ],
+    "generator": "Qwen2.5-1.5B-Instruct",
+    "embedder": "bge-m3"
+  },
+  "after_model_recovery": {
+    "request_id": "adf2352cbb84412184b797c2d985f216",
+    "status": "answered",
+    "citations": [
+      "partner-installment:installment_fee"
+    ],
+    "method": "hybrid",
+    "model": "Qwen2.5-1.5B-Instruct",
+    "fallback": null
+  },
+  "expired_on_restart_http_status": 401,
+  "audit_survived_restart": true,
+  "index_survived_restart": true,
+  "after_container_restart": {
+    "request_id": "c680727f3d2a453890294f81d7939a22",
+    "status": "answered",
+    "citations": [
+      "partner-installment:installment_fee"
+    ],
+    "method": "hybrid",
+    "model": "Qwen2.5-1.5B-Instruct",
+    "fallback": null
+  }
+}

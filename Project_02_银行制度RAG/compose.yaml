@@ -1,0 +1,18 @@
+name: bank-policy-rag
+services:
+  api:
+    build: .
+    network_mode: host
+    environment:
+      BANK_MODEL_URL: ${BANK_MODEL_URL:-}
+    command: ["sh", "-c", "python -m app.manage ensure && exec python -m uvicorn app.main:app --host 127.0.0.1 --port 18202"]
+    volumes:
+      - index:/var/lib/bank-rag
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:18202/api/health', timeout=4).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+volumes:
+  index:

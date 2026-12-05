@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简历技术全景 · 语音模拟面试复盘与口述手册</title>
+<style>
+:root{color-scheme:light;--ink:#192e39;--dim:#435965;--accent:#125b61;--border:#cedbdd;--paper:#fff;--base:#f2f5f4;--soft:#e9f3ee;--mark:#fbf1d9;font-family:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:1.4rem}body{margin:0;color:var(--ink);background:var(--base);font-size:16px;line-height:1.73}button,input{font:inherit}a{color:#075e70;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid #086b72;outline-offset:3px}p{margin:.5em 0 .9em}
+.frame{max-width:1350px;margin:auto;padding-inline:clamp(14px,4vw,56px)}header{background:#13373c;color:white;border-bottom:5px solid #adc7a9;padding:30px 0 26px}header p{color:#deebea;max-width:60em;margin:0}header h1{font-family:"Noto Serif CJK SC",serif;font-size:clamp(31px,4.2vw,52px);line-height:1.25;margin:.1em 0 .28em;font-weight:750}.sub{letter-spacing:.04em;font-size:.9rem;color:#c3e2db}.grid{display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px;align-items:start;padding-block:24px 40px}main{min-width:0}
+nav,section,.lookup{background:var(--paper);border:1px solid var(--border);border-radius:12px}nav{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:13px 16px}nav strong{font-size:.85rem;color:var(--dim)}nav ol{padding:0;margin:.4em 0 0;list-style:none}nav li+li{border-top:1px solid #edf2f1}nav a{display:block;padding:.28em 0;font-size:.88rem;text-decoration:none}nav a:hover{text-decoration:underline}.lookup,section{padding:clamp(16px,2.5vw,30px);margin-bottom:17px}
+h2,h3{line-height:1.42;color:#183f46}h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 .65em;padding-bottom:.35em;border-bottom:1px solid var(--border)}h3{margin:1.25em 0 .45em;font-size:1.17rem}
+.tablebox{margin:.75em 0 1.1em}table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.94rem;line-height:1.65}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:anywhere}thead th{background:#e4efec;color:#224b49}thead th:first-child{width:24%;border-top-left-radius:6px}thead th:last-child{border-top-right-radius:6px}tbody th{font-weight:700;color:#20474d;background:#f6f9f8}tbody td{background:white}tr:target>*{background:var(--mark)}h3:target,h2:target{background:var(--mark)}
+blockquote,.note,pre,figure{margin:.8em 0 1em;padding:12px 16px;border-radius:6px}blockquote{background:#e6f2ec;border-left:4px solid #33705d}blockquote strong,.note strong,figcaption{font-size:.83rem;color:#31544c}blockquote p,.note p{margin:.25em 0 0}.note{background:#faf4e6;border-left:4px solid #a98748}.note strong{color:#6a4a18}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#f1faf8;background:#203e44;line-height:1.65}code{font-family:ui-monospace,"Noto Sans Mono CJK SC",monospace;font-size:.91rem}figure{border:1px solid var(--border);background:#f7faf9}figcaption{font-weight:700;margin-bottom:.45em}.flow{list-style:none;display:flex;gap:24px;padding:0;margin:0;align-items:stretch}.flow li{flex:1;min-width:0;position:relative;border:1px solid #c4d9cd;background:var(--soft);border-radius:6px;padding:7px 8px;font-size:.86rem;line-height:1.5;align-content:center;overflow-wrap:anywhere}.flow li+li:before{content:'→';position:absolute;left:-24px;width:24px;top:50%;transform:translateY(-50%);text-align:center;color:#386859}
+.refs{font-size:.86rem;color:var(--dim);line-height:1.95}.refs span{padding:0 .18em}.lookup label{display:block;font-weight:750;margin-bottom:.3em}.lookup input{width:100%;border:1px solid #8ba9a7;border-radius:6px;padding:.5em .7em;color:var(--ink);background:#fbfdfc}.lookup p{margin:.4em 0 0;font-size:.87rem;color:var(--dim)}.lookup ul{margin:.5em 0 0;padding-left:1.4em}.lookup small{color:var(--dim)}[hidden]{display:none!important}
+@media(max-width:920px){.grid{display:block}nav{position:static;max-height:none;padding:14px;margin-bottom:14px}nav ol{display:flex;flex-wrap:wrap;gap:2px 14px}nav li+li{border:0}nav a{font-size:.84rem}}
+@media(max-width:670px){.flow{flex-direction:column;gap:17px}.flow li+li:before{content:'↓';width:100%;left:0;top:-18px;transform:none}header{padding:21px 0}.grid{padding-top:14px}.tablebox table,.tablebox tbody,.tablebox tr,.tablebox tbody th,.tablebox td{display:block;width:100%}.tablebox thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tablebox tr{margin:10px 0;border:1px solid var(--border);border-radius:7px;overflow:hidden}.tablebox td{border-bottom:0;padding:7px 10px}.tablebox td:last-child{padding-bottom:11px}.tablebox td::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;color:var(--dim)}.tablebox tbody th{padding:8px 10px}.lookup input{font-size:16px}}
+@media print{body{font-size:10pt;background:white}.frame,.grid{max-width:none;padding:0;display:block}header{background:white;color:#182e32;padding:0 0 8px}header p,.sub{color:#334}header h1{font-size:25pt}nav,.lookup{display:none}section{border:0;margin:0;padding:6px 0}h2,h3,thead{break-after:avoid}h2{font-size:16pt}table{font-size:9pt}tr,figure,blockquote,pre,.note{break-inside:avoid}.refs a{color:#244}pre{color:#183739;background:#eff4f2}}
+</style>
+</head>
+<body>
+<header><div class="frame"><p class="sub">LLM 后端工程师 · 2026 年 11 月 26 日</p><h1>简历技术全景</h1><p>语音模拟面试复盘与口述手册。先练三道现场追问，再按简历查技术原理、算例和项目证据。</p></div></header>
+<div class="frame grid"><nav aria-label="章节目录"><strong>阅读目录</strong><ol><li><a href="#review">先复盘这次语音面试</a></li><li><a href="#evidence">把三段项目经历讲准</a></li><li><a href="#models">模型、注意力与多模态</a></li><li><a href="#serving">推理引擎、调度与显存</a></li><li><a href="#ascend">GPU、昇腾 NPU 与兼容性排查</a></li><li><a href="#bench">性能、精度与测试开发</a></li><li><a href="#training">LoRA、强化学习与偏好对齐</a></li><li><a href="#rag">银行制度 RAG 从原件到引用</a></li><li><a href="#agents">智算运维、多 Agent 与容量公式</a></li><li><a href="#algos">C++、Python、数据结构与算法</a></li><li><a href="#systems">Linux、网络、并发与工程工具</a></li><li><a href="#storage">关系数据库、缓存与分布式应用</a></li><li><a href="#stats">统计学、工业视觉与指标解释</a></li><li><a href="#guide">面试时怎么选内容</a></li></ol></nav><main>
+<div class="lookup" id="lookup" hidden><label for="term">查找概念或原题</label><input type="search" id="term" placeholder="例如：alpha、PagedAttention、跨页表格、滑动窗口" autocomplete="off"><p id="matches" role="status" aria-live="polite">输入简历中的技术词，选择结果即可跳到对应解释。</p><ul id="hits" hidden></ul></div>
+<section id="review"><h2>先复盘这次语音面试</h2>
+<p>四张图记录了一次模拟面试的自动点评。最有价值的线索是这三次卡住的地方：用什么把 PDF 变成条款，LoRA 的两个参数各改变什么，122B 模型怎样核算显存和测试吞吐。下面先练原题，再按两页简历逐项查词。</p>
+<div class="tablebox"><table><thead><tr><th scope="col">点评来源</th><th scope="col">暴露出来的问题</th><th scope="col">下一次可以做的动作</th></tr></thead><tbody>
+<tr id="review-1" data-term="图 1 · 技术深度与表达"><th scope="row">图 1 · 技术深度与表达</th><td data-label="暴露出来的问题">能描述缓存分散在显存里，但讲不清缓存存什么、靠什么找到。把 DPO 和候选个数联系在一起。</td><td data-label="下一次可以做的动作">用一句话定义对象，再给一个小例子：KV 存历史 token 的键和值；DPO 的基本样本是同题的一对偏好答案。</td></tr>
+<tr id="review-2" data-term="图 2 · 项目理解与应变"><th scope="row">图 2 · 项目理解与应变</th><td data-label="暴露出来的问题">回答“我执行客户命令”后就停下了；简历里“负责优化”的范围又比口头描述宽。</td><td data-label="下一次可以做的动作">继续说命令验证什么、固定了哪些条件、留下哪份原始记录、哪个结论由客户确认。说得出证据就有内容可讲。</td></tr>
+<tr id="review-3" data-term="图 3 · 离线解析与微调"><th scope="row">图 3 · 离线解析与微调</th><td data-label="暴露出来的问题">切片、BGE 编码、跨页合表混在一起；rank 和 alpha 没有落到公式。</td><td data-label="下一次可以做的动作">能画出 PDF→条款树→切片→向量；能在纸上算出 r、α 与新增参数量。见下方原题 1、2。</td></tr>
+<tr id="review-4" data-term="图 4 · 推理部署与压测"><th scope="row">图 4 · 推理部署与压测</th><td data-label="暴露出来的问题">八卡容量心算、单卡分片和静态基线不清楚。图片底部的吞吐说明已截断。</td><td data-label="下一次可以做的动作">先报单位和理论下界，再说明运行时预算和实验条件。没有原始结果时，只给测法。见原题 3。</td></tr>
+</tbody></table></div>
+<h3 data-term="原题 1　PDF 的跨页表格和条款层级怎么恢复？" id="review-5">原题 1　PDF 的跨页表格和条款层级怎么恢复？</h3>
+<blockquote><strong>口述示例</strong><p>“我先看输入格式。本地银行项目是整理过的 Markdown，我能展示的是按二级标题切成条款，保留版本和条款 ID，再交给 BGE-M3 编码。如果输入换成原始 PDF，我会先用版面工具提取文本、坐标和表格。只有页底和次页页首的表头、列位置、单位和上下文都对得上时，才按规则拼接，并保留两页的来源。”</p></blockquote>
+<aside class="note"><strong>为什么这样回答</strong><p>扫描页要先 OCR；“第 X 章／节／条”的编号和缩进可用来维护标题栈。手工标一批跨页、重复表头、闭合后另起新表的样本，检查单元格对应、层级和页码。表格边线在页底中断，单独这一条线索不足以判定续表。</p></aside>
+<h3 data-term="原题 2　LoRA 的 rank 和 alpha 怎么设？" id="review-6">原题 2　LoRA 的 rank 和 alpha 怎么设？</h3>
+<blockquote><strong>口述示例</strong><p>“标准 LoRA 冻结原权重，在目标线性层旁边学两个低秩矩阵。r 决定矩阵宽度，也决定新增参数量；alpha 调节这条更新分支的比例，标准缩放是 alpha 除以 r。我能核对的课程配置是 Qwen2.5-1.5B 的 q_proj 和 v_proj，r 取 8，alpha 取 16，所以缩放是 2。”</p></blockquote>
+<aside class="note"><strong>怎样接住“效果提升多少”</strong><p>固定数据切分、目标层、训练步数、批大小和优化器配置。先让 r 从 8 变 16 并保持 α/r 相同，再单独改变 α。记录峰值显存、验证集任务指标、耗时和多次运行的波动。点评示范里的“多约 1.5 GB、涨约 2%”缺少对应实验记录。</p></aside>
+<h3 data-term="原题 3　122B 到底多大？TP 用几张卡？连续批处理涨了多少？" id="review-7">原题 3　122B 到底多大？TP 用几张卡？连续批处理涨了多少？</h3>
+<blockquote><strong>口述示例</strong><p>“先估权重下界。122B 是约 1220 亿个参数，FP16 每个参数两个字节，裸权重约 244 GB。如果按 TP=8 理想均分，每卡约 30.5 GB 权重。实际还要为 KV Cache、运行时工作区、通信和部分复制的参数留空间。客户那次的 TP 和量化配置要看启动命令及日志。连续批处理的收益，要有同样负载下的静态基线才能报百分比。”</p></blockquote>
+<aside class="note"><strong>点评中一个值得纠正的推断</strong><p>按十进制标称，8 × 64 GB = 512 GB。若厂商标的是 GiB，应统一单位再算。仅凭“122B、8 张 64G”得不出 FP16 必然 OOM，也推不出实际用过 W8A8。分片约束和每卡峰值决定能否运行。图 4 没有给出可验证的吞吐提升率。</p></aside>
+<h3 data-term="表达练习：当面试官问到还没量过的数字" id="review-8">表达练习：当面试官问到还没量过的数字</h3>
+<blockquote><strong>口述示例</strong><p>“这一项我手头能确认的是……，依据是……。要得到您问的那个数字，我会固定……，对比……，看……。”例如，把“我不知道提了多少”具体化为“我做过并发 1、2、4 的本地对照。要报告连续批处理本身的收益，还需要在相同请求到达序列上补一组静态调度的实验。”</p></blockquote>
+</section>
+<section id="evidence"><h2>把三段项目经历讲准</h2>
+<div class="tablebox"><table><thead><tr><th scope="col">简历项目</th><th scope="col">你能讲的职责或实现</th><th scope="col">证据与结论的范围</th></tr></thead><tbody>
+<tr id="evidence-1" data-term="昇腾模型部署与评测"><th scope="row">昇腾模型部署与评测</th><td data-label="你能讲的职责或实现">客户给定目标和方案，你执行测试、核实环境、收集数据与日志、整理异常并交付。简历列出 27B、35B、122B 的 V1 引擎对齐。</td><td data-label="证据与结论的范围">具体模型修订版、卡型、卡数、TP、量化、吞吐和是否修改过底层代码，各自需要当次启动命令、配置或报告。27B 等数字表示规模，单凭规模无法确定型号和架构。</td></tr>
+<tr id="evidence-2" data-term="智算运维平台多 Agent 协同方案"><th scope="row">智算运维平台多 Agent 协同方案</th><td data-label="你能讲的职责或实现">需求侧预测负载，供给侧核算实例与卡数，运营侧根据监控触发重估。</td><td data-label="证据与结论的范围">面试可讲设计和约束。利用率提高、电耗和运维成本下降是目标或简历表述；给出实绩需同等服务量、SLO、时间窗、功率或账单对照。</td></tr>
+<tr id="evidence-3" data-term="银行制度与业务知识库 RAG"><th scope="row">银行制度与业务知识库 RAG</th><td data-label="你能讲的职责或实现">简历写到制度文件、信用卡客服 Agent、解析到评测的全链路。本地演练面向内部柜员等角色，使用虚构制度，由 Codex 协助实现和验收。</td><td data-label="证据与结论的范围">本地有 19 份制度、44 个条款、32 道回归题，其中 8 道应拒答；25 次证据直链边界检查通过。它可以演示权限、日期、检索和引用。生产语料与规模需另有依据。</td></tr>
+</tbody></table></div>
+<aside class="note"><strong>简历里出现的 RAG 数字</strong><p>2,000 余份制度、Recall@5 从 60% 到 92%、回答准确率 91%、废止制度误引用率低于 0.5%、无依据内容占比低于 2%、越权返回为 0，属于简历陈述。交接信息将规模和提升标为课程案例或规划数据。其余数字同样需要题集、分母、标注和原始记录。本地报告应采用自己的样本和指标。</p></aside>
+<p>本地推理证据来自 RTX 3090 与 Qwen2.5-1.5B-Instruct。举例用确认实验第一轮的原始文件，并发 1 和 4 的输出吞吐分别为 86.89 和 322.36 token/s，对应首包 P95 为 16.34 和 33.80 ms。每组正式请求 24 个，短问题、闭环并发、该轮输出均为 48 tokens。这个例子说明并发上升时吞吐和尾延迟可以同时上升。它测的是并发变化，不能用来推断昇腾 122B 上两种调度器的差异。</p>
+<p class="refs"><a href="../Project_01_LLM推理部署与测试/results/20261116_confirm_c1_r1/summary.json">并发 1 原始结果</a> <span aria-hidden="true">·</span> <a href="../Project_01_LLM推理部署与测试/results/20261116_confirm_c4_r1/summary.json">并发 4 原始结果</a> <span aria-hidden="true">·</span> <a href="../Project_02_银行制度RAG/results/evaluation.json">RAG 逐题结果</a> <span aria-hidden="true">·</span> <a href="../Lesson_08_大模型微调/train_sft/output_lora/adapter_config.json">LoRA 课程配置</a></p>
+</section>
+<section id="models"><h2>模型、注意力与多模态</h2>
+<figure><figcaption>技术链路</figcaption><ol class="flow"><li>模型配置与 tokenizer</li><li>输入 token</li><li>Transformer 前向计算</li><li>输出概率</li><li>选下一个 token</li></ol></figure>
+<div class="tablebox"><table><thead><tr><th scope="col">技术名词</th><th scope="col">机制与用途</th><th scope="col">能开口讲的例子或边界</th></tr></thead><tbody>
+<tr id="models-1" data-term="LLM / 大语言模型 / AI 应用开发"><th scope="row">LLM / 大语言模型 / AI 应用开发</th><td data-label="机制与用途">语言模型学习给定上下文的下一个 token 分布。应用后台把模型、检索、工具、鉴权和错误处理组合成可用服务。</td><td data-label="能开口讲的例子或边界">用户问制度，模型提供语言理解或选证据能力；应用负责决定给它看哪些资料、怎样返回可信引用。</td></tr>
+<tr id="models-2" data-term="AI Infra / 大模型部署与测试开发"><th scope="row">AI Infra / 大模型部署与测试开发</th><td data-label="机制与用途">基础设施承担硬件适配、推理服务、调度、观测与性能评测。部署需要权重、配置、tokenizer、运行时和对外接口。</td><td data-label="能开口讲的例子或边界">把“跑通模型”展开为加载成功、固定请求正确、压力下延迟与资源可接受、异常能复现。</td></tr>
+<tr id="models-3" data-term="Token / Tokenizer / 自回归推理"><th scope="row">Token / Tokenizer / 自回归推理</th><td data-label="机制与用途">分词器把文本编码为词元 ID，模型迭代预测下一个 ID。一个汉字、一段流式文本与一个 token 的数量可能不同。</td><td data-label="能开口讲的例子或边界">同一模型性能对比要固定分词器、聊天模板和输入输出 token 长度。</td></tr>
+<tr id="models-4" data-term="Transformer / 自注意力 / Softmax"><th scope="row">Transformer / 自注意力 / Softmax</th><td data-label="机制与用途">每个位置产生 Q、K、V。Q 与允许看到的 K 点积并除以 √dₖ，再用 softmax 归一化，加权求和 V。因果掩码屏蔽未来位置，此外还有前馈层、残差和归一化。</td><td data-label="能开口讲的例子或边界">Q 表示当前位置想找什么，K 表示历史位置可匹配的特征，V 是取回的信息。多头让模型同时关注不同关系。</td></tr>
+<tr id="models-5" data-term="Transformers（Hugging Face 库）"><th scope="row">Transformers（Hugging Face 库）</th><td data-label="机制与用途">提供模型配置、分词器和模型加载与生成接口。与名为 Transformer 的网络架构处在不同层次。</td><td data-label="能开口讲的例子或边界">配置类型识别失败，先核对模型目录、config、tokenizer 和库版本；记录模型修订版和权重分片是否完整。</td></tr>
+<tr id="models-6" data-term="Qwen / 通义千问"><th scope="row">Qwen / 通义千问</th><td data-label="机制与用途">模型家族，同一名称下可有不同规模、结构与训练阶段。Instruct 表示做过指令适配。</td><td data-label="能开口讲的例子或边界">本地可确认版本为 Qwen2.5-1.5B-Instruct。27B、35B、122B 客户任务应按原始配置说明，不能用本地模型的参数替代。</td></tr>
+<tr id="models-7" data-term="DeepSeek"><th scope="row">DeepSeek</th><td data-label="机制与用途">模型家族。例如 DeepSeek-V3 使用 MoE，其不同版本在权重、路由和运行要求上可有区别。</td><td data-label="能开口讲的例子或边界">面试先说具体版本、模型卡、部署还是接口调用，再说自己测了什么。</td></tr>
+<tr id="models-8" data-term="GLM"><th scope="row">GLM</th><td data-label="机制与用途">智谱系语言模型家族。具体检查点决定架构、上下文限制、分词器与多模态能力。</td><td data-label="能开口讲的例子或边界">测试对比要记录模型名和 tokenizer 修订版，避免把输入模板差异记成精度回归。</td></tr>
+<tr id="models-9" data-term="Claude / GPT"><th scope="row">Claude / GPT</th><td data-label="机制与用途">Claude 是 Anthropic 的模型家族，GPT 是 OpenAI 的模型家族。调用模型、评测输出、使用开放权重本地部署是不同的实践。</td><td data-label="能开口讲的例子或边界">只说自己实际使用的模型或接口以及用例。相同问题要固定采样参数、输入和评分方法，才能比较。</td></tr>
+<tr id="models-10" data-term="MoE / 混合专家 / 路由器"><th scope="row">MoE / 混合专家 / 路由器</th><td data-label="机制与用途">部分前馈层有多个专家子网络，路由器为每个 token 选择少数专家并加权合并。总参数是模型存量，每 token 激活参数更接近一次前向涉及的计算量。</td><td data-label="能开口讲的例子或边界">存储权重看需驻留的总参数和分片策略；速度还受通信、专家负载不均和批大小影响。先查配置再判断某个 Qwen 是否为 MoE。</td></tr>
+<tr id="models-11" data-term="多模态模型 / 视觉语言模型"><th scope="row">多模态模型 / 视觉语言模型</th><td data-label="机制与用途">将图像等模态编码成特征，经投影或跨模态注意力与语言表示结合，用于看图问答或文档理解。</td><td data-label="能开口讲的例子或边界">读表格时既要识别字符，也要保留行列位置；拿人工标注检查跨行、单位和对应关系。</td></tr>
+</tbody></table></div>
+<p class="refs"><a href="https://arxiv.org/abs/1706.03762">Transformer 原论文</a> <span aria-hidden="true">·</span> <a href="https://huggingface.co/docs/transformers/main_classes/model">Transformers 官方接口</a> <span aria-hidden="true">·</span> <a href="https://huggingface.co/Qwen">Qwen 模型卡</a> <span aria-hidden="true">·</span> <a href="https://github.com/deepseek-ai/DeepSeek-V3">DeepSeek-V3</a> <span aria-hidden="true">·</span> <a href="https://github.com/zai-org/GLM-4">GLM-4</a></p>
+</section>
+<section id="serving"><h2>推理引擎、调度与显存</h2>
+<figure><figcaption>技术链路</figcaption><ol class="flow"><li>请求到达</li><li>排队与调度</li><li>Prefill 建立 KV</li><li>逐步 Decode</li><li>流式返回</li><li>释放缓存块</li></ol></figure>
+<div class="tablebox"><table><thead><tr><th scope="col">技术名词</th><th scope="col">原理</th><th scope="col">怎么验证或推导</th></tr></thead><tbody>
+<tr id="serving-1" data-term="vLLM / V1 引擎 / 引擎对齐"><th scope="row">vLLM / V1 引擎 / 引擎对齐</th><td data-label="原理">vLLM 提供大模型推理服务，调度器组批、执行端跑模型并管理 KV。V1 是引擎架构代际；对齐测试要先定义对照版本与通过标准。</td><td data-label="怎么验证或推导">固定模型与权重、tokenizer、提示词、dtype、采样配置、硬件和负载。先查功能输出和精度容差，再查延迟与吞吐；数值运算差异可能导致后续生成分叉。</td></tr>
+<tr id="serving-2" data-term="Prefill / Decode"><th scope="row">Prefill / Decode</th><td data-label="原理">Prefill 处理提示 token 并建立各层 KV；Decode 利用历史 KV 逐步生成新 token。长提示增加首 token 前的计算，长输出拉长缓存驻留时间。</td><td data-label="怎么验证或推导">首字慢优先分解排队与 prefill；后续字间隔慢，再查每步执行、KV 读写、批大小与通信。</td></tr>
+<tr id="serving-3" data-term="KV Cache"><th scope="row">KV Cache</th><td data-label="原理">在常规解码器注意力中，缓存每层历史 token 的 K、V，后续计算新 token 的 Q、K、V 并读取历史缓存。节省重算，换来随长度和并发增长的显存。</td><td data-label="怎么验证或推导">标准注意力近似字节数 = 2 × 层数 × KV 头数 × 头维度 × 所有活跃序列缓存的 token 数之和 × 每元素字节。不同注意力结构、共享前缀、分片和填充会改口径。</td></tr>
+<tr id="serving-4" data-term="PagedAttention / 块表 / 显存碎片"><th scope="row">PagedAttention / 块表 / 显存碎片</th><td data-label="原理">把每条序列的 KV 拆成固定 token 数的逻辑块，块表把逻辑块映射到可不连续的物理块。按需分配和回收，可减少预留与外部碎片。</td><td data-label="怎么验证或推导">示意：每块 16 tokens，长度 33 的序列用 3 块，最后一块用了 1 个位置。物理块可以是 9、2、14；通过块表按逻辑顺序访问。末块仍可能有空位。</td></tr>
+<tr id="serving-5" data-term="Continuous Batching / 静态 batching"><th scope="row">Continuous Batching / 静态 batching</th><td data-label="原理">静态批通常以整批为进入和结束单位；连续批处理在迭代边界重新调度，完成的请求退出，有资源时新请求加入，减少长短混合负载里的空等。</td><td data-label="怎么验证或推导">按给定到达序列回放相同长短请求，保持模型、精度、设备、输出预算与并发限制一致。先明确静态基线如何实现，再比较吞吐、P95 和错误率。</td></tr>
+<tr id="serving-6" data-term="Tensor Parallel（TP）/ 张量并行"><th scope="row">Tensor Parallel（TP）/ 张量并行</th><td data-label="原理">把单层矩阵沿行或列拆到同组设备，每卡算一部分，通过集合通信合并。TP=8 指一个实例的张量并行组规模为 8。</td><td data-label="怎么验证或推导">八张卡还可能跑多个副本。要查 tensor_parallel_size、启动拓扑和每卡峰值；部分权重、缓存、通信缓冲不会严格八等分。</td></tr>
+<tr id="serving-7" data-term="FP16 / BF16 / FP32"><th scope="row">FP16 / BF16 / FP32</th><td data-label="原理">FP16 与 BF16 通常占 2 字节，FP32 占 4 字节。BF16 的指数范围接近 FP32，FP16 的尾数位更多。推理和训练可以对不同算子使用不同精度。</td><td data-label="怎么验证或推导">同一权重元素数下，两种 16 位格式的裸存储相同。比较任务精度要用同一数据、配置和可接受误差。</td></tr>
+<tr id="serving-8" data-term="W8A8 / 量化 / OOM"><th scope="row">W8A8 / 量化 / OOM</th><td data-label="原理">W8A8 表示目标计算中的权重与激活采用 8 位表示；量化引入尺度与舍入误差。OOM 是某次内存分配无法满足。</td><td data-label="怎么验证或推导">122B 权重若全部按 1 字节计，裸量约 122 GB；实际含尺度、保留高精度的层等。KV 数据类型另配。是否溢出需看峰值和具体分配阶段。</td></tr>
+</tbody></table></div>
+<h3 data-term="手算一遍，再回答“放不放得下”" id="serving-9">手算一遍，再回答“放不放得下”</h3>
+<pre><code>122 × 10⁹ × 2 B = 244 GB ≈ 227.24 GiB 裸权重。假设理想 TP=8，每卡 30.5 GB ≈ 28.41 GiB。总显存预算还包括 KV Cache + 临时激活和算子工作区 + 通信及运行时缓冲 + 余量。实际判断以最紧张的一张卡为准。</code></pre>
+<p>KV 算例（教学假设）：32 层、8 个 KV 头、每头 128 维、每元素 2 字节，每个缓存 token 约占 2 × 32 × 8 × 128 × 2 = 131,072 B，即 128 KiB。一条 4,096-token 序列约 512 MiB。该算例假设常规注意力、无共享、忽略分片和填充，不代表 122B 实际配置。</p>
+<p class="refs"><a href="https://arxiv.org/abs/2309.06180">PagedAttention 论文</a> <span aria-hidden="true">·</span> <a href="Lesson_12技术总结_推理优化与模型压缩.html">课程推理优化</a></p>
+</section>
+<section id="ascend"><h2>GPU、昇腾 NPU 与兼容性排查</h2>
+<figure><figcaption>技术链路</figcaption><ol class="flow"><li>模型目录及配置</li><li>推理框架与设备插件</li><li>算子及运行时</li><li>驱动和设备</li><li>多卡通信</li></ol></figure>
+<div class="tablebox"><table><thead><tr><th scope="col">组件</th><th scope="col">它在哪一层</th><th scope="col">可以检查什么</th></tr></thead><tbody>
+<tr id="ascend-1" data-term="英伟达 GPU / CUDA / 华为昇腾 NPU"><th scope="row">英伟达 GPU / CUDA / 华为昇腾 NPU</th><td data-label="它在哪一层">GPU 和 NPU 都能加速矩阵等运算。CUDA 是 NVIDIA 计算平台，昇腾设备有自己的运行时、算子和互联。</td><td data-label="可以检查什么">先识别卡型、可见设备、驱动与单卡可用内存，再选择对应软件栈。本地 RTX 3090 结果只在该环境成立。</td></tr>
+<tr id="ascend-2" data-term="vLLM-Ascend"><th scope="row">vLLM-Ascend</th><td data-label="它在哪一层">vLLM 的昇腾硬件插件，对接设备执行、受支持模型与算子路径。</td><td data-label="可以检查什么">按对应发布版本检查 vLLM 和插件的兼容组合。记录成功加载的模型、dtype、量化格式及 TP，先用一个简单请求验证。</td></tr>
+<tr id="ascend-3" data-term="昇腾 910B / 卡型与设备内存"><th scope="row">昇腾 910B / 卡型与设备内存</th><td data-label="它在哪一层">910B 是点评示例提到的昇腾处理器系列。核算资源时要核对具体设备型号、实际可用显存、卡数、节点拓扑和软件栈支持。</td><td data-label="可以检查什么">“客户跑过 122B”与“采用某款 910B、八卡 TP 和 W8A8”是不同事实。只有当次记录能把这些条件连在一起。</td></tr>
+<tr id="ascend-4" data-term="CANN"><th scope="row">CANN</th><td data-label="它在哪一层">昇腾异构计算软件栈，为设备计算提供编译、算子、运行时等能力；驱动、固件与用户态组件各自有版本。</td><td data-label="可以检查什么">容器有 Python 包但设备不可见时，检查宿主机设备和驱动、设备映射、容器内库与环境变量。</td></tr>
+<tr id="ascend-5" data-term="PyTorch / torch-npu（torch_npu）"><th scope="row">PyTorch / torch-npu（torch_npu）</th><td data-label="它在哪一层">PyTorch 提供张量运算，torch-npu 是昇腾后端适配插件，使 PyTorch 操作可以在 NPU 上执行。</td><td data-label="可以检查什么">用最小张量运算验证框架能用设备，再进模型；保存 Python、PyTorch、torch-npu、CANN 版本。</td></tr>
+<tr id="ascend-6" data-term="Triton-Ascend"><th scope="row">Triton-Ascend</th><td data-label="它在哪一层">面向昇腾 NPU 的 Triton 语言和编译器，服务于适配的自定义计算内核。</td><td data-label="可以检查什么">特定 shape 或 dtype 触发算子问题时，记录输入形状、精度和版本，缩成最小算子案例。</td></tr>
+<tr id="ascend-7" data-term="MindSpeed Ops"><th scope="row">MindSpeed Ops</th><td data-label="它在哪一层">昇腾 MindSpeed 项目中的优化算子或融合算子能力，可被训练等工作负载调用。</td><td data-label="可以检查什么">描述“接触过某组件”时，说明在哪个环境或日志中遇到，是否启用具体算子以实际配置为准。</td></tr>
+<tr id="ascend-8" data-term="HCCL / 集合通信"><th scope="row">HCCL / 集合通信</th><td data-label="它在哪一层">Huawei Collective Communication Library 提供多卡通信。AllReduce 把各卡数据做归约并给各卡结果；AllGather 收集各卡分片并分发完整集合。</td><td data-label="可以检查什么">单卡通过、多卡初始化或首次通信失败时，查 rank、组大小、设备映射、节点可达性及各 rank 第一条错误。增加 TP 后要评估通信开销。</td></tr>
+<tr id="ascend-9" data-term="模型路径 / NPU 资源配置 / 环境搭建"><th scope="row">模型路径 / NPU 资源配置 / 环境搭建</th><td data-label="它在哪一层">权重目录应包含匹配的配置、分词器、权重或分片索引。可见卡集合、TP 大小、内存与上下文限制需相互匹配。</td><td data-label="可以检查什么">按「宿主机设备可见 → 容器可见 → 单卡算子 → 单卡小模型 → 多卡通信 → 目标模型」缩小范围，目标模型单卡放不下时用小模型作分层验证。</td></tr>
+</tbody></table></div>
+<blockquote><strong>口述示例</strong><p>“客户确定测试方案后，我负责按方案执行、记录并反馈异常。定位时我会先确认失败发生在模型加载、设备初始化还是多卡通信，再附上版本、启动参数和各 rank 的首条异常，方便别人复现。”</p></blockquote>
+<p class="refs"><a href="https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/getting_started/installation.md">昇腾插件安装与依赖</a> <span aria-hidden="true">·</span> <a href="https://www.hiascend.com/cann">CANN</a> <span aria-hidden="true">·</span> <a href="https://github.com/Ascend/pytorch">torch-npu</a> <span aria-hidden="true">·</span> <a href="https://github.com/triton-lang/triton-ascend">Triton-Ascend</a> <span aria-hidden="true">·</span> <a href="https://github.com/Ascend/MindSpeed">MindSpeed</a> <span aria-hidden="true">·</span> <a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/800alpha002/devguide/hccl/hcclug_000010.html">HCCL 通信原语</a></p>
+</section>
+<section id="bench"><h2>性能、精度与测试开发</h2>
+<div class="tablebox"><table><thead><tr><th scope="col">名词</th><th scope="col">定义与单位</th><th scope="col">测试时怎样解释</th></tr></thead><tbody>
+<tr id="bench-1" data-term="vllm bench serve / 在线服务压测"><th scope="row">vllm bench serve / 在线服务压测</th><td data-label="定义与单位">客户端按给定数据和负载向服务端发请求，汇总请求成功、时延和吞吐。具体选项、默认值以安装版本的 --help 为准。</td><td data-label="测试时怎样解释">记录服务命令、客户端版本、模型、输入输出长度、到达率与并发、热身和正式时长；保存原始结果。Project 01 另有自己的流式基准脚本。</td></tr>
+<tr id="bench-2" data-term="TTFT / 首 token 延迟"><th scope="row">TTFT / 首 token 延迟</th><td data-label="定义与单位">客户端从发起请求到看到第一个生成 token 的时间，可能含排队、网络、prefill 和首步生成。</td><td data-label="测试时怎样解释">本地脚本观测首个非空文本块；流式事件可能带多个 token。两个测试比较时先统一测量点。</td></tr>
+<tr id="bench-3" data-term="TPOT / ITL / E2E"><th scope="row">TPOT / ITL / E2E</th><td data-label="定义与单位">E2E 是端到端完成时长。常见每请求 TPOT 为 (E2E−TTFT)/(输出 token 数−1)。ITL 记录相邻输出事件间隔。</td><td data-label="测试时怎样解释">输出 5 token，首 token 0.20 s，结束 0.60 s，则平均 TPOT 为 100 ms。输出 ≤1 token 时该公式无有效分母，报告时说明处理方式。</td></tr>
+<tr id="bench-4" data-term="吞吐量 / 并发 / 请求率"><th scope="row">吞吐量 / 并发 / 请求率</th><td data-label="定义与单位">请求吞吐为成功请求数/墙钟时间，输出吞吐为生成 token 总量/墙钟时间，输入加输出的总 token 吞吐是另一种口径。并发是同时在途数，请求率是单位时间到达数。</td><td data-label="测试时怎样解释">闭环测试让每个客户端完成一个再发下一个；开环按预设节奏发。相同并发数未必意味着相同到达率。</td></tr>
+<tr id="bench-5" data-term="P50 / P95 / 尾延迟 / SLO"><th scope="row">P50 / P95 / 尾延迟 / SLO</th><td data-label="定义与单位">P95 是样本延迟的 95 分位，反映慢请求。SLO 是服务目标，如某种负载下 P95 TTFT 的上限。</td><td data-label="测试时怎样解释">报告样本数、分位算法及失败数。只统计成功请求可能掩盖超时；固定 SLO 下可比较最大可持续吞吐。</td></tr>
+<tr id="bench-6" data-term="性能评测 / 精度评测 / V1 对齐"><th scope="row">性能评测 / 精度评测 / V1 对齐</th><td data-label="定义与单位">性能看时间与资源；精度看模型在固定任务上的正确性。对齐可比较生成结果、任务分数，或预设容差内的数值。</td><td data-label="测试时怎样解释">固定题集、标准答案、评分脚本、随机种子与采样条件，按类别查差例，记录对照引擎版本。任务准确率的“精度”和 FP16 的“数值精度”要分别说明。</td></tr>
+<tr id="bench-7" data-term="日志分析 / 对照实验 / 回归验证"><th scope="row">日志分析 / 对照实验 / 回归验证</th><td data-label="定义与单位">按请求 ID、时间戳和 rank 把异常与参数关联；基线与实验组只变待测因素；修复后复跑固定用例和相邻边界。</td><td data-label="测试时怎样解释">对照静态与连续批处理时必须有可比的两种调度实现。提升率=(新吞吐−基线吞吐)/基线吞吐；同时报 P95、错误率、多轮波动。</td></tr>
+</tbody></table></div>
+<aside class="note"><strong>可追溯交付</strong><p>保存硬件与软件版本、模型与数据哈希、启动命令、时间窗、原始逐请求结果、设备采样和异常复现步骤。测试执行、问题定位、修复代码分别说明参与者。</p></aside>
+<p class="refs"><a href="https://docs.vllm.ai/en/latest/benchmarking/cli/">vLLM 压测指标与边界</a> <span aria-hidden="true">·</span> <a href="../Project_01_LLM推理部署与测试/README.md">本地测试项目</a></p>
+</section>
+<section id="training"><h2>LoRA、强化学习与偏好对齐</h2>
+<div class="tablebox"><table><thead><tr><th scope="col">概念</th><th scope="col">对象、机制与代价</th><th scope="col">面试可解释到哪一步</th></tr></thead><tbody>
+<tr id="training-1" data-term="训练 / 微调 / 推理 / SFT"><th scope="row">训练 / 微调 / 推理 / SFT</th><td data-label="对象、机制与代价">预训练学习数据分布；微调在已有权重上适配任务；监督微调 SFT 通常用示范回答做下一 token 的交叉熵训练；推理使用已有参数生成。</td><td data-label="面试可解释到哪一步">给同一问题一个标准答案是 SFT 数据。要表达“答案甲比乙好”，可构造成偏好对。</td></tr>
+<tr id="training-2" data-term="PEFT / LoRA / adapter"><th scope="row">PEFT / LoRA / adapter</th><td data-label="对象、机制与代价">参数高效微调（PEFT）只训练少量参数。LoRA 在选中的线性层冻结 W，学习增量 ΔW=(α/r)BA。A 形状为 r×d_in，B 为 d_out×r。</td><td data-label="面试可解释到哪一步">低秩把可训练参数从 d_out×d_in 降为 r(d_in+d_out)。基座依然要驻留，反传仍可能保留激活；训练显存还含梯度和优化器状态。</td></tr>
+<tr id="training-3" data-term="rank / alpha / scaling factor"><th scope="row">rank / alpha / scaling factor</th><td data-label="对象、机制与代价">r 是低秩维数；α 是标准 LoRA 分支的缩放超参数。固定 r 改 α 不改变参数个数。增加 r 扩大能表示的增量范围，效果取决于数据和训练。</td><td data-label="面试可解释到哪一步">4096×4096 单层用 r=8 时新增 65,536 参数，r=16 时为 131,072。若 α/r 保持 2，α 分别取 16、32。课程实物配置只证明使用值，不能证明最优值。</td></tr>
+<tr id="training-4" data-term="强化学习 / 策略、奖励与价值"><th scope="row">强化学习 / 策略、奖励与价值</th><td data-label="对象、机制与代价">策略根据状态采样动作，学习目标是提升期望累计回报；价值函数估计未来回报。在语言模型里，状态含提示及已生成前缀，动作可以是下一个 token。</td><td data-label="面试可解释到哪一步">奖励可以来自人类偏好模型或可验证结果。设计奖励时应检查模型是否靠无关特征刷分。</td></tr>
+<tr id="training-5" data-term="RLHF / 奖励模型（RM）"><th scope="row">RLHF / 奖励模型（RM）</th><td data-label="对象、机制与代价">经典 RLHF 先用示范做 SFT，再用人工偏好对训练奖励模型，最后用策略优化提升奖励并约束模型偏离参考策略。</td><td data-label="面试可解释到哪一步">RM 输出偏好分数；用留出偏好对评估其排序能力，同时检查人评和实际任务指标。</td></tr>
+<tr id="training-6" data-term="PPO / 近端策略优化"><th scope="row">PPO / 近端策略优化</th><td data-label="对象、机制与代价">经典 PPO-RLHF 用当前策略采样回答，得到奖励、估计优势 A。新旧策略对采样动作的概率比 ρ 进入裁剪目标 min(ρA, clip(ρ,1−ε,1+ε)A)，限制更新激励。</td><td data-label="面试可解释到哪一步">clip 比较的是更新策略与采样时旧策略；RLHF 的 KL 约束通常另与参考模型比较。需要采样和反馈，常配价值模型。</td></tr>
+<tr id="training-7" data-term="DPO / 直接偏好优化"><th scope="row">DPO / 直接偏好优化</th><td data-label="对象、机制与代价">经典离线 DPO 读同一问题的 chosen 和 rejected，训练策略相对参考策略提高前者的对数概率优势；在这一优化目标中偏好反映为隐式奖励。</td><td data-label="面试可解释到哪一步">输入是一对带顺序的回答。无需单独训练奖励模型或在每次更新时在线采新回答。β 控制对数概率差在目标里的缩放。</td></tr>
+</tbody></table></div>
+<h3 data-term="用一个例子分清 PPO 和 DPO" id="training-8">用一个例子分清 PPO 和 DPO</h3>
+<p>问题是“手续费多少”。A 引用了有效制度，B 没有依据。DPO 的一条训练数据是（问题，A 优于 B），可写成 loss = −log σ(β · [(log π(A)−log πref(A))−(log π(B)−log πref(B))])，所有概率均以同一问题为条件。PPO 的一次更新先由当前策略生成回答，根据奖励和优势调整策略。每题采 8 个答案只是某种采样设置；仅凭数字 8 无法识别训练算法。</p>
+<blockquote><strong>口述示例</strong><p>“LoRA 讲的是训练哪些参数，PPO 和 DPO 讲的是用什么信号更新参数。完全可以用 LoRA 做 DPO，它们解决的是不同问题。”</p></blockquote>
+<p class="refs"><a href="https://arxiv.org/abs/2106.09685">LoRA 原论文</a> <span aria-hidden="true">·</span> <a href="https://huggingface.co/docs/peft/developer_guides/lora">Hugging Face PEFT</a> <span aria-hidden="true">·</span> <a href="https://arxiv.org/abs/1707.06347">PPO 原论文</a> <span aria-hidden="true">·</span> <a href="https://arxiv.org/abs/2305.18290">DPO 原论文</a> <span aria-hidden="true">·</span> <a href="Lesson_09技术总结_RLHF与PPO_GRPO_DPO.html">课程对齐实验与边界</a></p>
+</section>
+<section id="rag"><h2>银行制度 RAG 从原件到引用</h2>
+<figure><figcaption>离线</figcaption><ol class="flow"><li>原件与元数据</li><li>恢复结构</li><li>条款切片</li><li>Embedding 与索引</li></ol></figure>
+<figure><figcaption>在线</figcaption><ol class="flow"><li>识别身份、日期和主题</li><li>可见性过滤</li><li>两路召回</li><li>排名融合与选证据</li><li>原文、引用或拒答</li></ol></figure>
+<div class="tablebox"><table><thead><tr><th scope="col">技术名词</th><th scope="col">负责的输入和输出</th><th scope="col">银行例子与检查方法</th></tr></thead><tbody>
+<tr id="rag-1" data-term="业务知识库 / RAG / 信用卡客服 Agent"><th scope="row">业务知识库 / RAG / 信用卡客服 Agent</th><td data-label="负责的输入和输出">RAG 是检索增强生成。知识库提供可查询的业务条款，客服应用根据身份和问题取回证据，生成或摘录有依据的答案。</td><td data-label="银行例子与检查方法">客服查手续费时，金额或演练点数要附文号、版本、条款和适用条件。客户材料与本地虚构制度应分别介绍。</td></tr>
+<tr id="rag-2" data-term="文档解析 / OCR / pdfplumber"><th scope="row">文档解析 / OCR / pdfplumber</th><td data-label="负责的输入和输出">从原始电子文件提取文本、几何坐标、表格及顺序。pdfplumber 可处理带文本层的 PDF；扫描图像先做 OCR 并保留位置与置信信息。</td><td data-label="银行例子与检查方法">纸面表的“金额”在哪一列属于版面解析问题。原始页码、边界框可用于复核。演练语料从 Markdown 开始。</td></tr>
+<tr id="rag-3" data-term="信用卡平台开发 / 业务规则服务"><th scope="row">信用卡平台开发 / 业务规则服务</th><td data-label="负责的输入和输出">业务平台把客户身份、产品、交易或申请状态与规则关联，并处理查询、操作、异常和审计。知识库可为客服提供制度查询能力。</td><td data-label="银行例子与检查方法">谈个人经历时只描述真正参与的接口、测试或交付。制度问答取证与实际修改账户或业务状态属于不同权限。</td></tr>
+<tr id="rag-4" data-term="元数据 / 条款层级恢复 / 分块策略"><th scope="row">元数据 / 条款层级恢复 / 分块策略</th><td data-label="负责的输入和输出">元数据包括文号、机构、生效和失效日期、密级、版本和来源。按章节条维护父子关系，再按业务语义切成 chunk，带上父标题和可复核的 ID。</td><td data-label="银行例子与检查方法">过短会拆散规则与例外，过长会稀释检索信号。用“24 小时内可撤销”和超时处理检查二者能否一起找回。</td></tr>
+<tr id="rag-5" data-term="跨页表格 / 制度替代关系"><th scope="row">跨页表格 / 制度替代关系</th><td data-label="负责的输入和输出">续表可借表号、页邻接、列坐标、表头和单位判断，去重复表头并保留页映射。制度版本以文号、版本 ID、适用范围和有效区间组织，必要时明确替代边和部分替代的条款。</td><td data-label="银行例子与检查方法">旧版到 6 月 1 日失效，新版同日生效。左闭右开 [start,end) 能避免切换日同时命中两版；同日冲突需按业务规则复核。</td></tr>
+<tr id="rag-6" data-term="Embedding / BGE-M3 / 向量索引"><th scope="row">Embedding / BGE-M3 / 向量索引</th><td data-label="负责的输入和输出">编码器把查询和切片变成向量；归一化后点积等于余弦相似度。向量索引组织这些表示以便找近邻。</td><td data-label="银行例子与检查方法">本地用 BGE-M3 的 1,024 维向量，SQLite 存向量与原文，Python 对可见范围逐条计算。BGE-M3 接收切好的文本。</td></tr>
+<tr id="rag-7" data-term="Milvus / 向量数据库 / ANN"><th scope="row">Milvus / 向量数据库 / ANN</th><td data-label="负责的输入和输出">向量数据库存储向量及元数据，可用 Flat 精确扫描，或通过 HNSW 近邻图、IVF 聚类倒排缩小搜索范围。近似索引在速度、内存和漏检间取舍。</td><td data-label="银行例子与检查方法">固定查询向量和权限范围，对照精确 Top K 测近邻命中率，再对人工标准条款测业务 Recall@K。布尔过滤示例在下方。</td></tr>
+<tr id="rag-8" data-term="查询改写 / 主题路由"><th scope="row">查询改写 / 主题路由</th><td data-label="负责的输入和输出">改写把口语问法变成有助检索的查询，应保留否定、日期、产品和机构；路由识别要回答的业务主题。</td><td data-label="银行例子与检查方法">本地使用词表识别主题。“手续费和撤销”需识别两个主题。评测改写应保留原问题并检查是否更改业务语义。</td></tr>
+<tr id="rag-9" data-term="BM25 / 两路混合检索"><th scope="row">BM25 / 两路混合检索</th><td data-label="负责的输入和输出">BM25 根据查询词在条款中的频次、在语料中的稀有度及长度归一化打分。向量匹配补充同义改写。</td><td data-label="银行例子与检查方法">本项目用 Python 实现 BM25。E21 用“月付附加费”提问时词法无候选，向量找到相应条款，可用逐题结果验证。</td></tr>
+<tr id="rag-10" data-term="RRF 融合 / 重排 / 生成策略"><th scope="row">RRF 融合 / 重排 / 生成策略</th><td data-label="负责的输入和输出">RRF 用各路排名合并，score(d)=Σ 1/(c+rank)，本地 c=60。独立 Cross-Encoder 重排器会对查询和候选一起编码再打分。生成策略决定如何用证据作答。</td><td data-label="银行例子与检查方法">项目在线最多召回 30 条，按主题和网点选候选，Qwen 返回编号后由代码拼原文。独立模型重排是可比较的扩展；评测窗口 Top 5 与线上候选池分别定义。</td></tr>
+<tr id="rag-11" data-term="权限控制 / 机构、岗位及密级 / 前置过滤"><th scope="row">权限控制 / 机构、岗位及密级 / 前置过滤</th><td data-label="负责的输入和输出">按服务端可信身份限制租户、机构、角色、密级和可见版本，在准许的集合里查相似条款。查看原文的接口也要复查。</td><td data-label="银行例子与检查方法">本地已有租户、网点、角色和日期条件；密级属于简历方案，可用 clearance 与文档级别比较，验证继承与例外。先取全库 Top 5 再过滤可能误拒答。</td></tr>
+<tr id="rag-12" data-term="引用校验 / 数值校验 / 无依据内容"><th scope="row">引用校验 / 数值校验 / 无依据内容</th><td data-label="负责的输入和输出">带回文号、版本、条款 ID 与原文。验证引用属于可见候选、覆盖所问主题，并核对数值、单位、时效、例外和否定词。</td><td data-label="银行例子与检查方法">Qwen 选的编号非法时本地回退到按主题挑选的原文。主题证据不足时拒答。若自由生成结论，要逐断言查证。</td></tr>
+</tbody></table></div>
+<h3 data-term="Milvus 的布尔过滤表达式怎样拼？" id="rag-13">Milvus 的布尔过滤表达式怎样拼？</h3>
+<p>下面是教学用的 Milvus 标量过滤条件。假设索引中每行是一条可见角色记录，字段来自服务端配置，日期用 YYYYMMDD 整数存，0 表示无截止日，密级越高数值越大。实际建模若为角色数组，应使用对应数组过滤并在返回时按证据 ID 去重。</p>
+<pre><code>tenant == &quot;bank_a&quot; and branch in [&quot;all&quot;, &quot;sz&quot;] and role == &quot;staff&quot; and level &lt;= 2 and start_day &lt;= 20260601 and (end_day == 0 or end_day &gt; 20260601)</code></pre>
+<p>后台把这个范围作为标准向量搜索的 filter，用受控参数或 SDK 支持的过滤模板绑定值，再提供查询向量及 limit；用户输入的问题只用于检索。用旧版、别的网点、不同角色和更高密级作反例，并分别测试搜索和原文直链。本地 SQLite 用参数化 SQL 联结文档与受众表，遵守同样的范围约束。</p>
+<h3 data-term="评测中的分母必须说得出口" id="rag-14">评测中的分母必须说得出口</h3>
+<div class="tablebox"><table><thead><tr><th scope="col">指标</th><th scope="col">怎样算</th><th scope="col">例子或局限</th></tr></thead><tbody>
+<tr id="rag-15" data-term="Recall@5 / 检索召回率"><th scope="row">Recall@5 / 检索召回率</th><td data-label="怎样算">每题以前 5 中命中的标准证据个数除以该题标准证据总数；宏平均先逐题算再平均。</td><td data-label="例子或局限">应有 2 条、命中 1 条就是 50%。本地 24 道可答题的 BM25、向量、混合分别为 95.83%、100%、100%。</td></tr>
+<tr id="rag-16" data-term="Precision@K / MRR@K"><th scope="row">Precision@K / MRR@K</th><td data-label="怎样算">查准率用前 K 个位置的相关数除以 K（明确不足 K 的约定）；MRR 用首个命中名次的倒数，超出窗口记 0，再逐题平均。</td><td data-label="例子或局限">首位有手续费、撤销没找回，倒数排名仍是 1，召回率却只到一半。两者回答的问题不同。</td></tr>
+<tr id="rag-17" data-term="回答准确率 / 拒答"><th scope="row">回答准确率 / 拒答</th><td data-label="怎样算">按预定义标准判断回答正确的题数除以纳入题数；定义拒答是否计入，另报正确拒答与误拒答。</td><td data-label="例子或局限">本地 32/32 是固定题回归的综合通过数，含引用、关键片段等检查和 8 道拒答；简历写的 91% 需要原题集和标注。</td></tr>
+<tr id="rag-18" data-term="废止制度误引用率 / 无依据内容占比 / 越权返回"><th scope="row">废止制度误引用率 / 无依据内容占比 / 越权返回</th><td data-label="怎样算">示例口径：过期引用数/已检查引用数；无证据的可核验断言数/全部可核验断言数；越权命中或返回的次数与探测总数一起报。</td><td data-label="例子或局限">对业务日期判断废止，引文里提到历史版本和把旧标准当现行须分清。本地 25 次边界直链返回 404，只能说明这些用例通过。</td></tr>
+</tbody></table></div>
+<p class="refs"><a href="https://github.com/jsvine/pdfplumber">离线解析工具</a> <span aria-hidden="true">·</span> <a href="https://arxiv.org/abs/2402.03216">BGE-M3 论文</a> <span aria-hidden="true">·</span> <a href="https://milvus.io/docs/filtered-search.md">Milvus 过滤搜索</a> <span aria-hidden="true">·</span> <a href="https://milvus.io/docs/boolean.md">布尔表达式</a> <span aria-hidden="true">·</span> <a href="../Project_02_银行制度RAG/app/index.py">本地检索实现</a> <span aria-hidden="true">·</span> <a href="../Project_02_银行制度RAG/app/answering.py">回答与引用校验</a> <span aria-hidden="true">·</span> <a href="../Project_02_银行制度RAG/results/evaluation.json">回归结果</a></p>
+</section>
+<section id="agents"><h2>智算运维、多 Agent 与容量公式</h2>
+<figure><figcaption>技术链路</figcaption><ol class="flow"><li>需求侧给出负载与 SLO</li><li>供给侧枚举可用卡及 TP 组合</li><li>运营侧监控与反馈</li><li>触发重估</li></ol></figure>
+<div class="tablebox"><table><thead><tr><th scope="col">简历名词</th><th scope="col">机制、输入和输出</th><th scope="col">可以核对的设计细节</th></tr></thead><tbody>
+<tr id="agents-1" data-term="Agent / 多 Agent 协同"><th scope="row">Agent / 多 Agent 协同</th><td data-label="机制、输入和输出">Agent 根据目标、状态和上次工具结果决定下一步。多个 Agent 可分别跟踪负载、资源与告警，通过结构化任务和结果协作。</td><td data-label="可以核对的设计细节">定义每个角色能读写的字段、可调用工具、预算、截止和终止条件。确定的算术交给程序，模型可解释异常或处理非结构化输入。</td></tr>
+<tr id="agents-2" data-term="需求侧 / 供给侧 / 运营侧"><th scope="row">需求侧 / 供给侧 / 运营侧</th><td data-label="机制、输入和输出">需求侧读请求率、长度分布和延迟目标；供给侧读可用卡、拓扑、显存及实测实例能力；运营侧观测效果、告警并触发重估。</td><td data-label="可以核对的设计细节">每份建议记录观测时间、模型版本、实例规格与证据。依赖前一环节的任务串行，不相干的数据采集可以并行。</td></tr>
+<tr id="agents-3" data-term="算力服务器集群 / 资源调度 / 资源匹配"><th scope="row">算力服务器集群 / 资源调度 / 资源匹配</th><td data-label="机制、输入和输出">集群是多个设备和节点的资源池；调度要考虑分片可否放入同一通信域、已有任务占用、资源碎片和恢复空间。</td><td data-label="可以核对的设计细节">空闲卡数总和足够，也可能每个节点都凑不出一个 TP 组。检查拓扑约束和可部署实例数。</td></tr>
+<tr id="agents-4" data-term="容量约束模型 / 单卡供给能力 / 需求并发量"><th scope="row">容量约束模型 / 单卡供给能力 / 需求并发量</th><td data-label="机制、输入和输出">对给定 TP=t、模型及 SLO，测得一个实例可支持的并发 Cₜ。需要的实例数为 ceil(需求并发/Cₜ)。同构单资源池理想上界为 floor(可用卡数/t)。</td><td data-label="可以核对的设计细节">示意：需求 45 并发、TP=4 的一个实例实测能承受 18 并发，则需 3 实例、12 卡；10 卡最多 2 实例、36 并发。单卡测试能提供基准，Cₜ 不能直接用单卡数值乘 t。</td></tr>
+<tr id="agents-5" data-term="Little 定律 / 到达率与并发"><th scope="row">Little 定律 / 到达率与并发</th><td data-label="机制、输入和输出">在稳定且边界一致的系统，平均在途数 L=λW，λ 为平均到达率，W 为平均停留时间。</td><td data-label="可以核对的设计细节">20 请求/s、平均停留 0.5 s，对应平均在途约 10 个。P95 和峰值要另测，把 P95 代入平均关系不能推出峰值容量。</td></tr>
+<tr id="agents-6" data-term="触发式评估 / 监控反馈闭环"><th scope="row">触发式评估 / 监控反馈闭环</th><td data-label="机制、输入和输出">监控卡故障、负载、排队、延迟或功率；持续越界一段时间再触发重估。配置冷却、迟滞和最小调整步长，避免抖动。</td><td data-label="可以核对的设计细节">同一告警用事件 ID 去重。旧建议执行前重新确认资源。先用固定规则做基线，再比较 Agent 对异常解释或选择工具的实际贡献。</td></tr>
+<tr id="agents-7" data-term="利用率 / 能源消耗 / 运维成本"><th scope="row">利用率 / 能源消耗 / 运维成本</th><td data-label="机制、输入和输出">利用率要说明是卡忙时间、计算单元利用率还是显存占用率。功率单位 W，能耗 kWh=平均功率(kW)×时间(h)。服务效率可用 token/kWh 或每千次成功请求电耗。</td><td data-label="可以核对的设计细节">在请求分布、总服务量、精度、SLO 相同时比较方案，注明采样周期、电价和主机或整机房的计量边界。没有对照时讲设计目标即可。</td></tr>
+</tbody></table></div>
+<blockquote><strong>口述示例</strong><p>“我把容量问题写成有单位的约束。先问要顶住多少并发，在什么延迟目标下。再用同一模型和 TP 实例的实测能力算实例数，最后核对卡数和拓扑是否摆得下。负载或可用卡变化后重新评估。”</p></blockquote>
+<p class="refs"><a href="https://doi.org/10.1287/opre.9.3.383">Little 定律原论文</a> <span aria-hidden="true">·</span> <a href="企业微信_核心实战岗位要求_RAG与Agent技术总结.html">本地 Agent 工具调用与协作设计</a></p>
+</section>
+<section id="algos"><h2>C++、Python、数据结构与算法</h2>
+<p>用熟悉的 C++ 来讲复杂度。n 指输入规模，k 指窗口或候选数；平均、摊还、最坏三种口径需说清。LeetCode 是练习平台，面试通常要求说明数据结构、不变量、复杂度和边界测试。</p>
+<div class="tablebox"><table><thead><tr><th scope="col">数据结构或语言</th><th scope="col">基本性质与复杂度</th><th scope="col">一个落地例子</th></tr></thead><tbody>
+<tr id="algos-1" data-term="C++ / 开发与测试"><th scope="row">C++ / 开发与测试</th><td data-label="基本性质与复杂度">静态类型和显式对象生命周期。RAII 在对象析构时释放资源；智能指针表达所有权，容器与迭代器遵守失效规则。</td><td data-label="一个落地例子">用 std::vector 存候选，用 std::unordered_map 建 ID 表。测试空输入、重复值、容量极限和对象生命周期。</td></tr>
+<tr id="algos-2" data-term="Python / 开发与测试"><th scope="row">Python / 开发与测试</th><td data-label="基本性质与复杂度">动态类型，擅长 API、脚本、数据处理。list、dict、set、deque 对应不同访问模式；单测覆盖函数行为，集成测试覆盖接口、存储与权限。</td><td data-label="一个落地例子">本地 RAG 用 Python 清洗文本、打 BM25 分并测试拒答。让测试既有正常样本，也有跨租户和日期切换用例。</td></tr>
+<tr id="algos-3" data-term="数组 / 动态数组"><th scope="row">数组 / 动态数组</th><td data-label="基本性质与复杂度">连续存放，按下标 O(1)，中间插入删除通常 O(n)，动态数组尾部追加摊还 O(1)。</td><td data-label="一个落地例子">存已排序的延迟样本，按分位位置读取；注意越界与扩容后旧引用失效。</td></tr>
+<tr id="algos-4" data-term="哈希表"><th scope="row">哈希表</th><td data-label="基本性质与复杂度">用哈希定位桶并处理冲突，合理分布下查找、插入、删除平均 O(1)，最坏可 O(n)。</td><td data-label="一个落地例子">频次统计或缓存键到链表节点的映射。键比较和哈希函数必须一致。</td></tr>
+<tr id="algos-5" data-term="集合"><th scope="row">集合</th><td data-label="基本性质与复杂度">只保留不同元素。哈希集合平均查找 O(1)，有序树集合通常 O(log n)。</td><td data-label="一个落地例子">用证据 ID 集合去重，再和标准集合取交集算召回。</td></tr>
+<tr id="algos-6" data-term="字符串"><th scope="row">字符串</th><td data-label="基本性质与复杂度">字符或编码单元的序列，扫描一般 O(n)。UTF-8 的字节数、字符数和模型 token 数要分别计量。</td><td data-label="一个落地例子">问题规范化后再做词法匹配。C++ string 的索引通常落在字节位置，可能落在汉字编码中间。</td></tr>
+<tr id="algos-7" data-term="队列"><th scope="row">队列</th><td data-label="基本性质与复杂度">先进先出，合适的双端队列实现可 O(1) 入队出队。</td><td data-label="一个落地例子">用 BFS 按层遍历条款树，或将待测请求排队；有界队列需处理背压。</td></tr>
+<tr id="algos-8" data-term="栈"><th scope="row">栈</th><td data-label="基本性质与复杂度">后进先出，栈顶入栈出栈通常 O(1)。</td><td data-label="一个落地例子">解析“章、节、条”时维护父标题栈；遇同级标题先弹栈，再加入新标题。</td></tr>
+<tr id="algos-9" data-term="堆 / 优先队列"><th scope="row">堆 / 优先队列</th><td data-label="基本性质与复杂度">堆顶是当前最小或最大元素；查看堆顶 O(1)，插入和移除堆顶 O(log n)。</td><td data-label="一个落地例子">保留大小为 k 的小根堆取 Top K，扫描 n 个候选 O(n log k)。</td></tr>
+<tr id="algos-10" data-term="链表"><th scope="row">链表</th><td data-label="基本性质与复杂度">知道节点及需要的前驱时，改链接可 O(1)；按下标查找 O(n)。双向链表能用已知节点直接移除。</td><td data-label="一个落地例子">LRU 用哈希表找节点，用双向链表移到最近使用端，get/put 平均 O(1)。</td></tr>
+<tr id="algos-11" data-term="二叉树 / 二叉搜索树"><th scope="row">二叉树 / 二叉搜索树</th><td data-label="基本性质与复杂度">每个节点至多两个孩子。遍历 O(n)；搜索树若平衡查找 O(log n)，退化为链时 O(n)。</td><td data-label="一个落地例子">前序、后序用栈或递归，层序用队列。普通二叉树本身没有大小顺序承诺。</td></tr>
+</tbody></table></div>
+<div class="tablebox"><table><thead><tr><th scope="col">算法思想</th><th scope="col">维护什么或怎样证明</th><th scope="col">口述例子与边界</th></tr></thead><tbody>
+<tr id="algos-12" data-term="双指针"><th scope="row">双指针</th><td data-label="维护什么或怎样证明">让两个索引按单调规则移动，避免枚举所有下标对。</td><td data-label="口述例子与边界">有序数组两数和，和过小移动左端、过大移动右端，两端最多各走 n 步。</td></tr>
+<tr id="algos-13" data-term="滑动窗口"><th scope="row">滑动窗口</th><td data-label="维护什么或怎样证明">维护连续区间及其有效条件，扩右端、必要时缩左端；两个边界都只向前时常为线性。</td><td data-label="口述例子与边界">最长无重复子串用哈希维护出现位置。固定窗口最大值可用单调双端队列，每个下标最多入队出队各一次。</td></tr>
+<tr id="algos-14" data-term="贪心"><th scope="row">贪心</th><td data-label="维护什么或怎样证明">每步选局部最优，并用交换论证或不变量证明局部选择不会失去全局最优。</td><td data-label="口述例子与边界">求最多互不重叠区间，先选结束最早者；将最优解首个区间替换为它，后续可用空间不会变小。</td></tr>
+<tr id="algos-15" data-term="递归"><th scope="row">递归</th><td data-label="维护什么或怎样证明">把问题化为规模更小的同类问题，给出终止条件、返回值定义与合并步骤。</td><td data-label="口述例子与边界">树高等于 1 加两棵子树高度最大值。链状树可能造成 O(n) 调用栈深度。</td></tr>
+<tr id="algos-16" data-term="迭代"><th scope="row">迭代</th><td data-label="维护什么或怎样证明">用循环和显式状态推进，手动维护原先在调用栈中的信息。</td><td data-label="口述例子与边界">显式栈实现树的深度优先遍历，可控制栈的内存和退出条件。</td></tr>
+<tr id="algos-17" data-term="回溯"><th scope="row">回溯</th><td data-label="维护什么或怎样证明">维护当前选择，递归探索，返回时撤销。约束足以判定后续不可行时可以剪枝。</td><td data-label="口述例子与边界">枚举全排列，要标记已用元素，处理重复值。输出本身就可能有 n! 个结果。</td></tr>
+<tr id="algos-18" data-term="动态规划（DP）"><th scope="row">动态规划（DP）</th><td data-label="维护什么或怎样证明">定义状态、转移、初值和计算顺序。重叠子问题复用结果，最优子结构支持用子问题构成最优解。</td><td data-label="口述例子与边界">0/1 背包中 dp[j] 表示容量 j 的最优值，一维更新要逆序，避免同一件物品被用多次。</td></tr>
+</tbody></table></div>
+</section>
+<section id="systems"><h2>Linux、网络、并发与工程工具</h2>
+<div class="tablebox"><table><thead><tr><th scope="col">简历名词</th><th scope="col">原理与职责</th><th scope="col">面试可复现的检查或例子</th></tr></thead><tbody>
+<tr id="systems-1" data-term="操作系统 / Linux / 系统管理与运维"><th scope="row">操作系统 / Linux / 系统管理与运维</th><td data-label="原理与职责">内核管理进程调度、虚拟内存、文件和设备。运维先明确故障影响，再按 CPU、内存、磁盘、网络和加速卡定位。</td><td data-label="面试可复现的检查或例子">用 ps/top 看进程与 CPU，用 free 看 available、df 看磁盘、ss 看监听端口。用同一时间窗对齐指标和日志。</td></tr>
+<tr id="systems-2" data-term="Shell 脚本 / Bash / 环境搭建"><th scope="row">Shell 脚本 / Bash / 环境搭建</th><td data-label="原理与职责">Shell 组织命令、管道、退出状态与环境变量。自动化脚本应显式传入模型路径和测试参数，并保存退出码和日志。</td><td data-label="面试可复现的检查或例子">给路径加引号，管道需要识别前段失败时启用 pipefail。先验证环境和输入，再执行测量并保存元数据。</td></tr>
+<tr id="systems-3" data-term="进程管理 / 多线程编程"><th scope="row">进程管理 / 多线程编程</th><td data-label="原理与职责">进程有独立地址空间。一个进程内的线程共享堆、文件描述符等资源，各有栈与调度状态。并发更新需要互斥或原子操作。</td><td data-label="面试可复现的检查或例子">多线程计数要同步；生产者/消费者用队列与条件变量。阻塞 I/O 和 CPU 密集任务选择并发方式时考虑运行时及调度开销。</td></tr>
+<tr id="systems-4" data-term="Git / GitHub / 依赖管理"><th scope="row">Git / GitHub / 依赖管理</th><td data-label="原理与职责">Git 以提交记录快照，分支指向提交，GitHub 托管仓库。依赖管理记录软件版本、模型修订和镜像摘要，支持复现。</td><td data-label="面试可复现的检查或例子">用 git diff 看改动、git log 找版本。复跑记录中同时写 commit、包清单、模型和数据指纹。</td></tr>
+<tr id="systems-5" data-term="Docker / 镜像 / 容器构建"><th scope="row">Docker / 镜像 / 容器构建</th><td data-label="原理与职责">镜像提供分层的只读环境，容器是运行实例，复用宿主机内核。Dockerfile 描述构建步骤，卷保存持久数据。</td><td data-label="面试可复现的检查或例子">本地服务容器可以运行而宿主机模型进程未就绪。分别检查业务 HTTP、模型端点和卷，重启验证审计与索引保留。</td></tr>
+<tr id="systems-6" data-term="网络运维 / 网络设备维护 / 故障排查 / 系统监控"><th scope="row">网络运维 / 网络设备维护 / 故障排查 / 系统监控</th><td data-label="原理与职责">从链路、IP、路由、DNS、TCP 端口到应用响应逐层判断。监控观察趋势，日志解释具体事件。</td><td data-label="面试可复现的检查或例子">“服务访问慢”先分清连接耗时、首字延迟和生成耗时，再查主机负载、重传和服务队列。</td></tr>
+<tr id="systems-7" data-term="Cisco CCIE（R&amp;S）/ 路由与交换"><th scope="row">Cisco CCIE（R&amp;S）/ 路由与交换</th><td data-label="原理与职责">Routing &amp; Switching 是简历中的认证方向。二层交换根据 MAC 学习和转发；三层路由按目的 IP 最长前缀匹配选择下一跳。</td><td data-label="面试可复现的检查或例子">同 VLAN 看链路、MAC 表与地址解析；跨网段看网关、路由及回程。描述证书名称与实际维护过的设备和范围。</td></tr>
+<tr id="systems-8" data-term="TCP/IP / TCP / IP"><th scope="row">TCP/IP / TCP / IP</th><td data-label="原理与职责">IP 提供分组寻址与尽力转发；TCP 提供连接上的可靠、有序字节流，用序号、确认、重传、流量和拥塞控制调节传输。</td><td data-label="面试可复现的检查或例子">客户端 SYN、服务端 SYN-ACK、客户端 ACK 建连。流量控制保护接收端，拥塞控制根据网络状况调节发送。</td></tr>
+<tr id="systems-9" data-term="Socket / 套接字编程"><th scope="row">Socket / 套接字编程</th><td data-label="原理与职责">应用通过套接字使用传输服务。常见 TCP 服务端 bind、listen、accept 后读写，客户端 connect 建连。</td><td data-label="面试可复现的检查或例子">TCP 字节流没有业务消息边界，应用需长度前缀或分隔符；读写可能只完成一部分，需处理超时、半关闭与错误。</td></tr>
+</tbody></table></div>
+<p class="refs"><a href="https://www.rfc-editor.org/rfc/rfc9293">TCP 规范 RFC 9293</a> <span aria-hidden="true">·</span> <a href="https://docs.docker.com/get-started/docker-overview/">Docker 基础</a> <span aria-hidden="true">·</span> <a href="https://git-scm.com/book/zh/v2">Git 官方手册</a></p>
+</section>
+<section id="storage"><h2>关系数据库、缓存与分布式应用</h2>
+<div class="tablebox"><table><thead><tr><th scope="col">名词</th><th scope="col">原理</th><th scope="col">落地例子与权衡</th></tr></thead><tbody>
+<tr id="storage-1" data-term="MySQL / SQL Server"><th scope="row">MySQL / SQL Server</th><td data-label="原理">两者都是关系数据库系统，用表、键、索引、事务与 SQL 访问数据。MySQL 常用 InnoDB；SQL Server 采用 T-SQL 方言。</td><td data-label="落地例子与权衡">获取前几行时都应先指定稳定排序，MySQL 常用 LIMIT，SQL Server 可用 TOP。权限条件由后端组织并参数绑定。</td></tr>
+<tr id="storage-2" data-term="增删改查（CRUD）/ 联结 / 索引"><th scope="row">增删改查（CRUD）/ 联结 / 索引</th><td data-label="原理">INSERT 新增、DELETE 删除、UPDATE 修改、SELECT 查询。JOIN 按键关联表，索引用额外存储与写入开销缩短特定查询路径。</td><td data-label="落地例子与权衡">制度版本与条款用 doc_id 联结。先用 EXPLAIN 或执行计划看是否利用合适索引，再比较同一数据集耗时。</td></tr>
+<tr id="storage-3" data-term="事务 / ACID / 并发一致性"><th scope="row">事务 / ACID / 并发一致性</th><td data-label="原理">原子性保证一组更改共同成功或回滚，一致性依赖业务与数据库约束，隔离性控制并发可见性，持久性涉及已提交数据的恢复。</td><td data-label="落地例子与权衡">制度更新与有效期切换可放在一个事务中，配合唯一约束避免并发发布冲突。</td></tr>
+<tr id="storage-4" data-term="SQLite / WAL"><th scope="row">SQLite / WAL</th><td data-label="原理">SQLite 是嵌入式关系数据库，WAL 先记录修改到预写日志，便于读写并行，写事务仍要协调。</td><td data-label="落地例子与权衡">本地 RAG 用 SQLite 保存条款、范围、向量与审计；本地实现 BM25 的位置在 Python 检索代码。</td></tr>
+<tr id="storage-5" data-term="Redis / 缓存机制 / TTL"><th scope="row">Redis / 缓存机制 / TTL</th><td data-label="原理">Redis 是内存型数据存储，可设过期时间。旁路缓存常先读缓存，未命中才读主库并回填；需设计失效与版本更新。</td><td data-label="落地例子与权衡">制度缓存键包含租户、权限范围、业务日期及索引版本。只按问题字符串缓存会混淆不同柜员的可见答案。</td></tr>
+<tr id="storage-6" data-term="Redis 持久化 / RDB / AOF"><th scope="row">Redis 持久化 / RDB / AOF</th><td data-label="原理">RDB 定期保存快照，恢复点取决于快照时间；AOF 记录写操作，丢失窗口和开销受刷盘策略影响。</td><td data-label="落地例子与权衡">重启后恢复速度和可接受数据丢失量要一起评价。持久化、副本和独立备份各自承担不同故障场景。</td></tr>
+<tr id="storage-7" data-term="Redis 分布式应用 / 复制 / 哨兵 / Cluster"><th scope="row">Redis 分布式应用 / 复制 / 哨兵 / Cluster</th><td data-label="原理">主从复制提供副本，异步复制会出现滞后。Sentinel 监测并协调故障转移，Cluster 按哈希槽分片以分担数据。</td><td data-label="落地例子与权衡">读副本可能读到旧权限或旧版本。权限是强约束时回到权威来源检查；跨槽多键操作需考虑键分布。</td></tr>
+</tbody></table></div>
+<p class="refs"><a href="https://dev.mysql.com/doc/refman/8.4/en/">MySQL 手册</a> <span aria-hidden="true">·</span> <a href="https://learn.microsoft.com/en-us/sql/t-sql/queries/select-transact-sql">SQL Server 查询</a> <span aria-hidden="true">·</span> <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/">Redis 持久化</a></p>
+</section>
+<section id="stats"><h2>统计学、工业视觉与指标解释</h2>
+<p>简历写“统计学基础”，没有点名某个统计定理。这里补充能直接用于压测、精度评估和视觉测量的定义与适用条件。容量评估中的 Little 定律见“智算运维”。</p>
+<div class="tablebox"><table><thead><tr><th scope="col">概念或定理</th><th scope="col">含义与成立条件</th><th scope="col">在面试中怎样用</th></tr></thead><tbody>
+<tr id="stats-1" data-term="均值 / 方差 / 分位数"><th scope="row">均值 / 方差 / 分位数</th><td data-label="含义与成立条件">均值描述平均水平，方差衡量偏离均值的程度，分位数给出排序中的位置。均值相同的两组样本可能有不同尾部。</td><td data-label="在面试中怎样用">延迟既报中位数也报 P95，吞吐同时报失败、工作量与时长。连续时间窗可能彼此相关。</td></tr>
+<tr id="stats-2" data-term="条件概率 / 贝叶斯公式"><th scope="row">条件概率 / 贝叶斯公式</th><td data-label="含义与成立条件">P(A∣B)=P(B∣A)P(A)/P(B)，要求 P(B)&gt;0。基率会影响观察到阳性之后真实为阳性的概率。</td><td data-label="在面试中怎样用">教学例：缺陷率 1%，检测召回率 90%，误报率 5%。报警工件中真缺陷约占 0.009/(0.009+0.0495)=15.4%。</td></tr>
+<tr id="stats-3" data-term="大数定律 / 中心极限定理"><th scope="row">大数定律 / 中心极限定理</th><td data-label="含义与成立条件">例如独立同分布且期望存在时，样本均值随样本量增大收敛到期望。经典中心极限定理在独立同分布、有限非零方差等条件下，标准化样本均值渐近正态。</td><td data-label="在面试中怎样用">多次测量可减轻偶然波动。排队突发或重复同一批提示会产生相关性，要按轮或按业务样本分组评估。</td></tr>
+<tr id="stats-4" data-term="置信区间 / 假设检验 / 对照实验"><th scope="row">置信区间 / 假设检验 / 对照实验</th><td data-label="含义与成立条件">区间量化抽样不确定性；检验在零假设下评估观察到的数据及更极端结果。区分统计波动与业务上有意义的提升。</td><td data-label="在面试中怎样用">同一批问题比较两个检索器，保留逐题配对差；可在有代表性的样本上按题或分组重采样，而非只报两个百分数。</td></tr>
+<tr id="stats-5" data-term="混淆矩阵 / 准确率 / 查准率 / 召回率 / F1"><th scope="row">混淆矩阵 / 准确率 / 查准率 / 召回率 / F1</th><td data-label="含义与成立条件">TP、FP、TN、FN 分别是真阳、假阳、真阴、假阴。Accuracy=(TP+TN)/总数，Precision=TP/(TP+FP)，Recall=TP/(TP+FN)，F1 是后两者的调和平均。</td><td data-label="在面试中怎样用">极少数缺陷时总体准确率可能很高，同时漏检仍很多。这里 TP 指真阳性，在部署章节 TP 指张量并行。</td></tr>
+<tr id="stats-6" data-term="工业视觉 / 图像处理 / 工件测量"><th scope="row">工业视觉 / 图像处理 / 工件测量</th><td data-label="含义与成立条件">建立像素到物理几何的映射，做相机标定、畸变校正、特征或边缘定位，再换算长度并报告误差。</td><td data-label="在面试中怎样用">固定平面内可用已知尺寸标尺求比例；存在透视或高度变化需几何校正。用标准件评估偏差和重复测量波动。</td></tr>
+<tr id="stats-7" data-term="目标识别 / 目标检测 / 缺陷检测"><th scope="row">目标识别 / 目标检测 / 缺陷检测</th><td data-label="含义与成立条件">识别回答是什么，检测还要定位；缺陷检测识别不合格部位，可输出类别、框或分割区域。预处理、阈值与光照都会影响结果。</td><td data-label="在面试中怎样用">分类看混淆矩阵，定位可用 IoU（预测与真值交集面积/并集面积）。缺陷漏检与误报成本不同，按工件、批次和光照分组验证。</td></tr>
+</tbody></table></div>
+</section>
+<section id="guide"><h2>面试时怎么选内容</h2>
+<div class="tablebox"><table><thead><tr><th scope="col">从简历哪里被问起</th><th scope="col">先讲哪件事</th><th scope="col">追问时拿什么落地</th></tr></thead><tbody>
+<tr id="guide-1" data-term="第一页 · 技术方向与工作经历"><th scope="row">第一页 · 技术方向与工作经历</th><td data-label="先讲哪件事">AI Infra 与应用后台的区别；昇腾执行的测试、工业视觉测量、网络排障。</td><td data-label="追问时拿什么落地">模型与设备、输入与输出、用过的工具、留存的日志，分别见模型、昇腾、系统和工业视觉章节。</td></tr>
+<tr id="guide-2" data-term="第一页 · Qwen 项目"><th scope="row">第一页 · Qwen 项目</th><td data-label="先讲哪件事">客户方案中你执行和交付的具体步骤。</td><td data-label="追问时拿什么落地">TTFT、TPOT、吞吐的公式和单位；V1 对齐的控制变量；122B 显存下界与实际日志。</td></tr>
+<tr id="guide-3" data-term="跨页 · 智算运维项目"><th scope="row">跨页 · 智算运维项目</th><td data-label="先讲哪件事">从需求并发算能承受的实例和卡数。</td><td data-label="追问时拿什么落地">三个角色的数据合同、TP 实例实测容量、触发重估、节能验收条件。</td></tr>
+<tr id="guide-4" data-term="第二页 · 银行 RAG 项目"><th scope="row">第二页 · 银行 RAG 项目</th><td data-label="先讲哪件事">一次有版本、有权限、有引用的问答如何完成。</td><td data-label="追问时拿什么落地">从解析、检索、融合、筛选到证据 ID；本地回归数据、范围与适用条件。</td></tr>
+<tr id="guide-5" data-term="第二页 · 技能 1–3"><th scope="row">第二页 · 技能 1–3</th><td data-label="先讲哪件事">语言、算法和网络都用具体例子。</td><td data-label="追问时拿什么落地">C++ 对象生命周期、Python 基准脚本、LeetCode 滑动窗口、Cisco 路由与 TCP 连接。</td></tr>
+<tr id="guide-6" data-term="第二页 · 技能 4–5"><th scope="row">第二页 · 技能 4–5</th><td data-label="先讲哪件事">一次请求经过什么进程、连接、存储和缓存。</td><td data-label="追问时拿什么落地">Linux 与 Socket、线程同步、Git/Docker、SQL 的 CRUD、Redis 的缓存一致性与持久化。</td></tr>
+<tr id="guide-7" data-term="第二页 · 技能 6–8"><th scope="row">第二页 · 技能 6–8</th><td data-label="先讲哪件事">沿“推理服务、昇腾硬件、应用与模型训练”说明。</td><td data-label="追问时拿什么落地">批调度、KV、TP、LoRA、MoE、CANN 工具链、压测、RAG、Agent、Transformer、多模态和强化学习。</td></tr>
+</tbody></table></div>
+<h3 data-term="两段可以直接朗读的开场" id="guide-8">两段可以直接朗读的开场</h3>
+<blockquote><strong>口述示例</strong><p>“我在昇腾项目中承担的是模型部署与评测的执行和交付。客户给定测试目标，我按方案运行，记录硬件、框架版本、模型路径、性能和精度结果。遇到异常，我会把复现条件和日志整理出来。举一个可以具体算的指标，TPOT 看首 token 到结束这段时间，平均分给后续输出 token。”</p></blockquote>
+<blockquote><strong>口述示例</strong><p>“我用本地银行制度项目练习可信问答。一个深圳柜员查分期手续费，业务日期跨过制度生效日，答案就会从每期 7 个演练点变成 4 个。程序先用身份和日期筛条款，再做词法和向量检索，最后用校验过的制度原文回答。这个项目由 Codex 协助实现，我可以沿一次请求讲清楚在哪一步查版本、哪一步选证据。”</p></blockquote>
+</section>
+</main></div>
+<script>
+const lookup = document.getElementById('lookup');
+const input = document.getElementById('term');
+const message = document.getElementById('matches');
+const hits = document.getElementById('hits');
+const entries = Array.from(document.querySelectorAll('[data-term]'), element => ({
+  id: element.id,
+  name: element.dataset.term,
+  section: element.closest('section').querySelector('h2').textContent,
+  content: element.textContent.toLowerCase().normalize('NFKC')
+}));
+function showResults() {
+  const query = input.value.trim().toLowerCase().normalize('NFKC');
+  hits.replaceChildren();
+  if (!query) {
+    message.textContent = '输入简历中的技术词，选择结果即可跳到对应解释。';
+    hits.hidden = true;
+    return;
+  }
+  const matches = entries.filter(entry => entry.content.includes(query));
+  matches.sort((a,b) => Number(b.name.toLowerCase().normalize('NFKC').includes(query)) - Number(a.name.toLowerCase().normalize('NFKC').includes(query)));
+  for (const entry of matches.slice(0,12)) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + entry.id;
+    link.textContent = entry.name;
+    const sectionName = document.createElement('small');
+    sectionName.textContent = ' · ' + entry.section;
+    item.append(link,sectionName);
+    hits.append(item);
+  }
+  hits.hidden = matches.length === 0;
+  message.textContent = matches.length ? '找到 ' + matches.length + ' 个相关条目' + (matches.length > 12 ? '，显示前 12 个。' : '。') : '词条中未找到匹配。也可用浏览器的页面查找搜索正文。';
+}
+lookup.hidden = false;
+input.addEventListener('input', showResults);
+</script>
+</body></html>

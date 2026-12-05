@@ -1,0 +1,300 @@
+[
+  {
+    "id": "installment-2025",
+    "doc_code": "XZ-FQ-101",
+    "tenant": "demo",
+    "title": "星舟信用卡分期演练办法（旧版）",
+    "version": "1",
+    "valid_from": "2025-01-01",
+    "valid_until": "2026-06-01",
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/installment-2025.md"
+  },
+  {
+    "id": "installment-2026",
+    "doc_code": "XZ-FQ-101",
+    "tenant": "demo",
+    "title": "星舟信用卡分期演练办法（现行版）",
+    "version": "2",
+    "valid_from": "2026-06-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/installment-2026.md"
+  },
+  {
+    "id": "card-safety",
+    "doc_code": "XZ-KP-104",
+    "tenant": "demo",
+    "title": "星舟卡片安全演练手册",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/card-safety.md"
+  },
+  {
+    "id": "statement",
+    "doc_code": "XZ-ZD-201",
+    "tenant": "demo",
+    "title": "星舟模拟账单通知与存取",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/statement.md"
+  },
+  {
+    "id": "account-profile",
+    "doc_code": "XZ-ZH-302",
+    "tenant": "demo",
+    "title": "星舟数字训练账户资料维护",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/account-profile.md"
+  },
+  {
+    "id": "counter-sz",
+    "doc_code": "XZ-GM-SZ-31",
+    "tenant": "demo",
+    "title": "星舟深圳演练网点柜面规则",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "sz",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/counter-sz.md"
+  },
+  {
+    "id": "counter-gz",
+    "doc_code": "XZ-GM-GZ-31",
+    "tenant": "demo",
+    "title": "星舟广州演练网点柜面规则",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "gz",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/counter-gz.md"
+  },
+  {
+    "id": "ticket-sz",
+    "doc_code": "XZ-GD-SZ-42",
+    "tenant": "demo",
+    "title": "星舟深圳电子工单演练办法",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "sz",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/ticket-sz.md"
+  },
+  {
+    "id": "ticket-gz",
+    "doc_code": "XZ-GD-GZ-42",
+    "tenant": "demo",
+    "title": "星舟广州电子工单演练办法",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "gz",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/ticket-gz.md"
+  },
+  {
+    "id": "risk-operations",
+    "doc_code": "XZ-FX-410",
+    "tenant": "demo",
+    "title": "星舟风控岗位红灯复核演练",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "risk"
+    ],
+    "file": "documents/risk-operations.md"
+  },
+  {
+    "id": "audit-operations",
+    "doc_code": "XZ-JH-505",
+    "tenant": "demo",
+    "title": "星舟稽核岗位演练档案准则",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "admin"
+    ],
+    "file": "documents/audit-operations.md"
+  },
+  {
+    "id": "rewards",
+    "doc_code": "XZ-JF-206",
+    "tenant": "demo",
+    "title": "星舟演练积分规则",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/rewards.md"
+  },
+  {
+    "id": "delegate",
+    "doc_code": "XZ-DB-107",
+    "tenant": "demo",
+    "title": "星舟授权代办模拟规则",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/delegate.md"
+  },
+  {
+    "id": "refund-routing",
+    "doc_code": "XZ-TK-304",
+    "tenant": "demo",
+    "title": "星舟模拟退款路由",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/refund-routing.md"
+  },
+  {
+    "id": "invoice",
+    "doc_code": "XZ-KP-309",
+    "tenant": "demo",
+    "title": "星舟模拟商户开票工具",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/invoice.md"
+  },
+  {
+    "id": "partner-ticket",
+    "doc_code": "HL-GD-SZ-42",
+    "tenant": "partner",
+    "title": "合流合作方深圳零售工单演练",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "sz",
+    "roles": [
+      "staff",
+      "admin"
+    ],
+    "file": "documents/partner-ticket.md"
+  },
+  {
+    "id": "partner-installment",
+    "doc_code": "HL-FQ-101",
+    "tenant": "partner",
+    "title": "合流合作方零售分期演练",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "admin"
+    ],
+    "file": "documents/partner-installment.md"
+  },
+  {
+    "id": "release",
+    "doc_code": "XZ-YL-700",
+    "tenant": "demo",
+    "title": "星舟技术发布演练手册",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/release.md"
+  },
+  {
+    "id": "digital-support",
+    "doc_code": "XZ-ZC-611",
+    "tenant": "demo",
+    "title": "星舟支持面板演练手册",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_until": null,
+    "branch": "all",
+    "roles": [
+      "staff",
+      "risk",
+      "admin"
+    ],
+    "file": "documents/digital-support.md"
+  }
+]

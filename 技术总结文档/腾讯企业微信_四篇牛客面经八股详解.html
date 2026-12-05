@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腾讯企业微信 · 四篇牛客面经基础问答</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #edf3f6; color: #162c3e; font: 17px/1.75 system-ui, "Microsoft YaHei", sans-serif; }
+  main { max-width: 1060px; margin: auto; padding: 24px 18px; }
+  header, section { background: #fff; border: 1px solid #bed2de; border-radius: 12px; padding: 24px 32px; margin-bottom: 18px; }
+  h1, h2, h3 { color: #123e62; line-height: 1.4; }
+  h1 { font-size: clamp(26px, 4vw, 36px); margin: 4px 0 12px; }
+  h2 { border-bottom: 2px solid #c8dfeb; padding-bottom: 10px; margin-top: 0; font-size: 25px; }
+  p { margin: 9px 0; }
+  a { color: #00598e; text-underline-offset: 3px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 15px; margin: 14px 0; }
+  details { border: 1px solid #cbdbe5; border-radius: 8px; padding: 10px 14px; margin: 10px 0; scroll-margin: 12px; }
+  details:target { outline: 3px solid #22678b; outline-offset: 2px; }
+  summary { font-weight: 720; color: #123e62; cursor: pointer; }
+  .answer { padding: 9px 13px; border-left: 4px solid #23734e; background: #e9f5ef; }
+  .note { padding: 10px 14px; border-left: 4px solid #245d86; background: #ebf4fa; }
+  .small { font-size: .9em; color: #354f62; }
+  code { color: #142f47; background: #e8f0f6; border-radius: 4px; padding: 1px 4px; overflow-wrap: anywhere; }
+  pre { white-space: pre-wrap; background: #edf3f7; padding: 12px; border-radius: 6px; }
+  button { font: inherit; color: #0b4e7a; background: #eef7fb; border: 1px solid #95b8cb; border-radius: 5px; padding: 3px 10px; margin-right: 8px; cursor: pointer; }
+  :focus-visible { outline: 3px solid #22678b; outline-offset: 2px; }
+  @media(max-width: 650px) { main { padding: 12px; } header, section { padding: 17px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="small">11 月 27 日面试准备 · 基础题逐项讲解</p>
+  <h1>腾讯企业微信 · 四篇牛客面经基础问答</h1>
+  <p>每题先讲这个概念为什么存在，再给一段可以在面试里口述的答案。技术点来自四篇候选人自述，题目已改写并合并。WXG 秋招帖的二、三面基础题也覆盖在内。</p>
+  <p class="note"><strong>第一遍阅读顺序</strong>。网络先学 TCP 和 HTTPS，再看 epoll。数据库先学数据页和索引，再看 Buffer Pool 和事务。Redis 先理解过期、淘汰、写库删缓存，再看高可用和锁。Agent 从工具调用开始，再学评测。Go 和 ClickHouse 可以第二遍看。</p>
+  <nav aria-label="目录">
+    <a href="#net">网络</a><a href="#os">操作系统</a><a href="#db">MySQL 与 ClickHouse</a><a href="#redis">Redis</a><a href="#cpp">C++ 与 Go</a><a href="#agent">Agent 与 RAG</a><a href="#algo">算法口述</a><a href="#sources">按面经查找</a>
+  </nav>
+  <p><button type="button" id="open-all">展开全部答案</button><button type="button" id="close-all">收起全部答案</button></p>
+</header>
+
+<section id="net">
+<h2>网络</h2>
+<details id="n1" open><summary>N1 · TCP 和 UDP 有什么区别？UDP 为什么常被说更快，安全吗？</summary>
+<p>TCP 给应用一条有序的字节流，协议负责确认、重传和控制发送速度。UDP 按一个个数据报收发，保留每个报的边界，传输层没有建立连接的握手，也不承诺送达、顺序或去重。语音通话常宁愿丢掉过时的一小段，也不愿等它重传。实际延迟还要看网络和上层协议。</p>
+<p class="answer"><strong>面试回答</strong>。我会先确认“安全”指可靠送达还是保密。UDP 自身没有确认重传，也没有身份认证和加密。需要可靠传输可用 QUIC 这一类成熟协议，需要给数据报做认证和加密可看 DTLS。TCP 自带可靠性，保密仍依赖 TLS 等上层协议。</p>
+<p class="small"><a href="https://www.rfc-editor.org/rfc/rfc9000.html">QUIC 标准</a> · <a href="https://www.rfc-editor.org/info/rfc9147/">DTLS 1.3 标准</a></p>
+</details>
+<details id="n2"><summary>N2 · TCP 的滑动窗口、发送窗口、拥塞窗口分别是什么？UDP 怎么确认送达？</summary>
+<p>滑动窗口是一种做法。允许连续发一段数据，收到确认以后，窗口向前推进，腾出位置发新的数据。接收窗口 <code>rwnd</code> 是对端告诉发送方自己还能接多少。拥塞窗口 <code>cwnd</code> 是发送方按网络状态估计能放多少在路上。“发送窗口”在面试里常指当前允许发送的范围，先对齐说法。</p>
+<p class="answer"><strong>面试回答</strong>。发送方在途数据通常同时受 rwnd 和 cwnd 限制，扣掉已发未确认的数据，才是还能发的量。用 UDP 做可靠传输时，上层给包编号，接收方用 ACK 回报编号或范围，未确认的根据计时和丢包信息重传，还得处理乱序、重复、接收方背压和拥塞。ACK 表示对端协议收到数据，业务是否已保存要看应用回执。</p>
+<p class="small"><a href="https://www.rfc-editor.org/info/rfc5681/">TCP 拥塞控制标准</a> · <a href="https://www.rfc-editor.org/info/rfc9002/">QUIC 丢包恢复</a></p>
+</details>
+<details id="n3"><summary>N3 · TCP 如何控制拥塞？慢启动为什么上升得快？</summary>
+<p>路上塞车时继续灌包只会更堵。TCP 用拥塞窗口控制在途数据，借 ACK、丢包或 ECN 等反馈调整。传统 Reno 类思路是起步先探测，收到一批 ACK 后可以逐渐发更多。在理想情况下，慢启动每个往返时间窗口大致翻倍，“慢”是从较小窗口开始。到达阈值后进入更缓慢的拥塞避免。</p>
+<p class="answer"><strong>面试回答</strong>。发现丢包时会降低发送强度。经典 Reno 对三个重复 ACK 的典型动作是快速重传并进入快速恢复，超时则更保守地缩窗口并重新探测。实现还有 CUBIC 等不同算法，面试先说明我讲的是经典模型。</p>
+<p class="small"><a href="https://www.rfc-editor.org/info/rfc5681/">RFC 5681</a> · <a href="https://www.rfc-editor.org/info/rfc9438/">CUBIC 规范</a></p>
+</details>
+<details id="n4"><summary>N4 · HTTPS 握手做什么？中间人能从报文里拿到密钥吗？</summary>
+<p>可以把证书理解成服务器出示的身份材料。浏览器还要检查签发链、域名与有效期。以常见的 TLS 1.3 完整握手为例，双方交换临时密钥份额，随后各自算出共享秘密并派生会话密钥。服务器用证书对应的私钥签名证明身份，双方验证握手完整性，再用会话密钥保护应用数据。</p>
+<p class="answer"><strong>面试回答</strong>。网络旁观者能看到公开的握手材料，正常情况下无法只凭这些材料推导会话密钥。要是客户端忽略证书错误、信任了攻击者的 CA，或终端已被控制，前提就变了。讲握手时我会说明版本，TLS 1.3 与旧版握手细节不同。</p>
+<p class="small"><a href="https://www.rfc-editor.org/info/rfc8446/">TLS 1.3 标准</a></p>
+</details>
+<details id="n5"><summary>N5 · 浏览器打开一个 HTTPS URL，直到网页出现发生了什么？</summary>
+<p>以首次访问 HTTP/2 页面为例，浏览器解析 URL，通过 DNS 得到目标域名地址，建 TCP 连接，再走 TLS。之后发送 HTTP 请求，网关或服务器路由、鉴权、查询数据并返回响应。浏览器解析 HTML，加载脚本和样式，布局并绘制。</p>
+<p class="answer"><strong>面试回答</strong>。我先讲域名、连接、加密、应用处理、渲染五层。实际访问可能命中 DNS 或页面缓存，复用已有连接，也可能走基于 QUIC 的 HTTP/3。若页面是 AI 流式问答，首段文本还包含服务端排队、模型首个输出和代理转发的时间。</p>
+</details>
+<details id="n6"><summary>N6 · select 和 epoll 都能等多个连接，区别在哪里？</summary>
+<p>比如一个服务同时等 5,000 个连接，只有两个收到数据。<code>select</code> 每轮传入描述符集合，返回后应用还要检查这个集合，也受常见 fd 集合大小限制。Linux 的 <code>epoll</code> 可以先登记感兴趣的 fd，再等一批就绪事件。</p>
+<p class="answer"><strong>面试回答</strong>。epoll 尤其适合连接很多、活跃比例较低的场景。水平触发下只要仍就绪就可能再通知，边缘触发常配合非阻塞 I/O，在一次通知里读或写到 <code>EAGAIN</code>。就绪表示现在可尝试 I/O，业务处理仍要注意别阻塞事件循环。</p>
+<p class="small"><a href="https://man7.org/linux/man-pages/man7/epoll.7.html">Linux epoll 手册</a> · <a href="https://man7.org/linux/man-pages/man2/select.2.html">select 手册</a></p>
+</details>
+</section>
+
+<section id="os">
+<h2>操作系统与服务</h2>
+<details id="o1" open><summary>O1 · 进程、线程、协程是什么？怎样选多进程或多线程？</summary>
+<p>进程通常各有自己的地址空间和资源边界。线程是操作系统调度的执行流，同一进程的线程共享堆和打开的文件，各有栈、寄存器等执行状态。协程通常由程序或运行时管理，能在等待 I/O 时挂起，让执行线程先去做另外的事。</p>
+<p class="answer"><strong>面试回答</strong>。多进程适合需要故障隔离或隔开资源的任务，代价是进程间通信。多线程共享内存，交换数据方便，但要同步，进程崩溃也可能影响全体线程。协程适合大量 I/O 等待这类高并发任务，比如压测的并发请求。协程会不会并行取决于运行时和底层线程，阻塞调用也可能卡住负责调度的线程。</p>
+</details>
+<details id="o2"><summary>O2 · 进程间怎样通信？共享内存是不是最快就总该用它？</summary>
+<p>管道适合字节流，Unix 域套接字适合同机双向通信，网络套接字可以跨机，消息队列适合按消息传输。共享内存让两边映射同一块内存，能省掉大量来回复制，双方仍需约定数据格式和同步。</p>
+<p class="answer"><strong>面试回答</strong>。大块、高频共享数据可以选共享内存并配合同步机制。需要易用、隔离和请求响应时，套接字往往更合适。信号适合通知简单事件。选型看数据量、跨机需求、同步成本和故障处理。</p>
+</details>
+<details id="o3"><summary>O3 · 什么是虚拟内存？它解决什么问题？</summary>
+<p>程序使用的是虚拟地址。CPU 的内存管理单元根据页表把它翻译到物理地址，常用的翻译会缓存到 TLB。每个进程都能使用自己的地址布局，相同虚拟地址可以映射到不同物理页。</p>
+<p class="answer"><strong>面试回答</strong>。虚拟内存提供地址隔离、按页权限保护和按需加载。访问一个还没映射到物理页的地址可能触发缺页，内核按情况分配内存、从文件加载或报告错误。虚拟内存还支持共享映射和写时复制，磁盘交换只是它的一种用法。</p>
+</details>
+<details id="o4"><summary>O4 · fork 怎么做写时复制（COW）？</summary>
+<p><code>fork()</code> 建立子进程。父子各有地址空间视图，Linux 通常让它们先共享可写私有映射的物理页，并用保护机制捕捉第一次写入。有一方要写时再为该方分离页面。这就是写时复制。</p>
+<p class="answer"><strong>面试回答</strong>。这样做可以省掉马上复制大量内存，尤其是子进程很快要 exec 的情况。fork 仍要创建进程和复制页表等元数据。父子继承的文件描述符可指向同一个打开文件对象，文件偏移可能共享。明确为共享的内存映射和普通私有页要分别讨论。</p>
+<p class="small"><a href="https://man7.org/linux/man-pages/man2/fork.2.html">Linux fork 手册</a></p>
+</details>
+<details id="o5"><summary>O5 · Page Cache 是什么？零拷贝少了哪一步？</summary>
+<p>Page Cache 是操作系统把文件内容按页留在内存中的缓存。再次读同一文件可以先从内存找。常见的文件发送流程是 <code>read</code> 把数据读到用户缓冲区，再 <code>write</code> 给套接字。程序如果只转发文件，数据进入用户缓冲区常常没有必要。</p>
+<p class="answer"><strong>面试回答</strong>。例如用 <code>sendfile</code> 让内核在文件与套接字之间传数据，省掉绕经用户态缓冲的拷贝和调用开销。具体内核、设备和传输方式仍可能有其他复制。用户态 TLS 加密和需要自己改写内容的情况要看实际数据路径。</p>
+<p class="small"><a href="https://man7.org/linux/man-pages/man2/sendfile.2.html">Linux sendfile 手册</a></p>
+</details>
+<details id="o6"><summary>O6 · read 和 write 怎么工作？没传位置怎么办？write 后 read 能读到吗？</summary>
+<p>对已打开的普通文件，<code>read(fd, buf, n)</code> 和 <code>write(fd, buf, n)</code> 通常从打开文件的当前偏移开始，并按实际传输字节数推进。<code>pread</code> 和 <code>pwrite</code> 可指定偏移。若“没指定”是指没打开有效 fd，可能返回 <code>EBADF</code>。若 fd 指向套接字或管道，则没有普通文件的偏移语义。</p>
+<p class="answer"><strong>面试回答</strong>。同一个普通文件 fd 刚写完时偏移已往前，紧接着 read 可能在文件尾读到 0。要读刚写的内容可把偏移调回去，或用 pread。常规缓存 I/O 下成功写入后的内容可从内核看到，持久化是另一件事，需要按要求同步。遇到短读写要检查返回值。</p>
+<p class="small"><a href="https://man7.org/linux/man-pages/man2/read.2.html">read</a> · <a href="https://man7.org/linux/man-pages/man2/write.2.html">write</a></p>
+</details>
+<details id="o7"><summary>O7 · Docker 用什么机制隔离？</summary>
+<p>可以从两件事记。命名空间决定进程看到什么，例如 PID、网络、挂载点。cgroups 负责给这些进程统计和限制 CPU、内存等资源。镜像和容器文件系统让应用带上自己的依赖，容器进程仍共享宿主机内核。</p>
+<p class="answer"><strong>面试回答</strong>。Docker 在 Linux 上主要利用 namespaces 和 cgroups，安全上还用 capabilities、seccomp 等控制权限和系统调用。排障时可以分别问是看不到资源、触达限额，还是镜像或挂载配置有问题。</p>
+<p class="small"><a href="https://docs.docker.com/engine/security/">Docker 引擎安全文档</a></p>
+</details>
+<details id="o8"><summary>O8 · 除了 UUID，怎样生成唯一 ID？</summary>
+<p>单库可以用自增 ID，简单并且数据库能保证唯一。多库可以向中心服务申请不重叠的号段，各实例在自己的号段里发号。Snowflake 类方案用时间戳、节点号和序列号组合，节点号分配、时钟回拨和同一时间单位的序列耗尽都要处理。</p>
+<p class="answer"><strong>面试回答</strong>。先问是全局唯一、单表唯一，还是还要大致有序、能离线生成。低复杂度时用自增，多个实例高吞吐可用号段或 Snowflake 类方案。业务上若重复绝不可接受，还要用持久化唯一约束兜底。</p>
+</details>
+</section>
+
+<section id="db">
+<h2>MySQL、InnoDB 与 ClickHouse</h2>
+<details id="d1" open><summary>D1 · 数据页是什么？一行数据在磁盘上怎样存？</summary>
+<p>InnoDB 把文件空间分成固定大小的页，常见默认页大小为 16 KiB。B+ 树的节点可以占一个页，索引叶子页放记录。一个普通页有页头、记录区域、页目录等，页内按记录组织。表空间由文件承载，数据库用表空间和页编号追踪页面，磁盘上通过页位置定位。长字段在满足条件时还可能放到页外。</p>
+<p class="answer"><strong>面试回答</strong>。页是 InnoDB 管理、缓存和读写数据的基本单位。一页装多行，页目录帮助在页内找记录。查主键时，先通过树里的分隔键定位叶子页，再在页内找到记录。页内结构与表空间文件的页组织都应该提到。</p>
+<p class="small"><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html">InnoDB 行格式</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-tablespace.html">InnoDB 表空间</a></p>
+</details>
+<details id="d2"><summary>D2 · 为什么 InnoDB 选 B+ 树？红黑树加链表行不行？</summary>
+<p>磁盘型索引要尽量少跳页。B+ 树把一页装满多个分隔键和子节点指针，一次读页能排除很多范围，所以树较矮。叶子按键有序相连，找到范围起点后可以沿叶子向后扫。红黑树是二叉，给它加链接能改善顺序遍历，查起点时仍没有 B+ 树按页设计的高扇出优势。</p>
+<p class="answer"><strong>面试回答</strong>。B+ 树适合页存储，同时支持高效点查和范围查。比较时重点是访问多少页、每页能分出多少分支和范围扫描方式。实际查询还要看缓存和扫描规模。</p>
+</details>
+<details id="d3"><summary>D3 · 聚簇索引、二级索引、回表和覆盖索引是什么关系？</summary>
+<p>InnoDB 的聚簇索引叶子里有整行，通常按主键组织。二级索引叶子里有二级索引键和对应主键。假设有 <code>(tenant_id, updated_at)</code> 索引，查询只取其中的字段和主键时，索引通常就能满足查询。还要取正文时，往往得带着主键重查聚簇索引。</p>
+<p class="answer"><strong>面试回答</strong>。二级索引命中后再用主键查整行叫回表。覆盖索引包含查询要用的字段，通常可以省掉回表。主键越宽，二级索引也可能越大。查询效率要通过执行计划与实际读量验证。</p>
+<p class="small"><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html">InnoDB 聚簇与二级索引</a></p>
+</details>
+<details id="d4"><summary>D4 · Buffer Pool 是什么？MySQL 慢一定要加索引吗？</summary>
+<p>Buffer Pool 是 InnoDB 的内存缓存，存放数据页和索引页，避免每次查找都找磁盘。修改后还没刷回磁盘的页叫脏页，后续按策略刷盘。Redo log 的作用之一是支持崩溃恢复。Buffer Pool 属于数据库引擎，前面说的 Page Cache 属于操作系统。</p>
+<p class="answer"><strong>面试回答</strong>。我先确认 CPU、磁盘、连接池、锁等待或 SQL 扫描哪处变慢。对慢 SQL 用执行计划看索引、扫描行数、回表和排序，结合缓存与 I/O 数据再决定改索引、缩短事务还是调容量。索引也有写入和空间成本。</p>
+<p class="small"><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html">InnoDB Buffer Pool</a></p>
+</details>
+<details id="d5"><summary>D5 · MySQL 有哪些引擎？InnoDB 有什么特点？</summary>
+<p>存储引擎可理解为表的存取实现。InnoDB 常用于业务事务，支持事务、行级锁机制、MVCC、外键与崩溃恢复。MyISAM 是旧项目可能遇到的引擎，采用表级锁，缺少 InnoDB 这类事务能力。MEMORY 表把数据放内存，重启后表定义可以保留，数据会丢失。</p>
+<p class="answer"><strong>面试回答</strong>。业务写入需要事务和恢复时优先考虑 InnoDB。可展开两项：聚簇索引组织数据，普通查询可以用 MVCC 读一致性快照。Redo 用来重放恢复，undo 用于回滚，也可帮助读取旧版本。</p>
+</details>
+<details id="d6"><summary>D6 · 四种事务隔离级别是什么？RC 和 RR 怎么读？</summary>
+<p>三种现象先分清。脏读是看见别人还没提交的修改。不可重复读是同一事务两次读同一行，值变了。幻读是两次按条件查，命中的行集合变了。常见级别由弱到强是 Read Uncommitted、Read Committed、Repeatable Read、Serializable。</p>
+<p class="answer"><strong>面试回答</strong>。InnoDB 默认 RR。比如 A 第一次查某行得到 10，B 改成 20 并提交。A 在 RC 的下一次普通一致性读可以看到 20，在 RR 里通常继续看首次一致性读的快照 10。<code>FOR UPDATE</code> 这样的加锁读另看。讨论幻读时，InnoDB 普通快照读与范围锁定读的实现手段不同。</p>
+<p class="small"><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html">InnoDB 一致性读</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html">事务隔离级别</a></p>
+</details>
+<details id="d7"><summary>D7 · ClickHouse 为什么做报表快？</summary>
+<p>想从十亿条日志里统计两个字段。按行放时一行的其他列可能也被带入，列式布局让引擎优先读取相关列，同列数据也更容易压缩。MergeTree 的排序布局和稀疏索引能跳过不相关的块，向量化执行则是一批数据一起算，查询还可以并行分工。</p>
+<p class="answer"><strong>面试回答</strong>。它对大批量过滤、聚合场景的优势来自少读列、跳过块、压缩、批量计算和并行。比如按日期过滤并做聚合，只读所需的几列并利用合适的排序键裁剪扫描。对频繁逐行更新和短事务，选型要按实际负载评估。</p>
+<p class="small"><a href="https://clickhouse.com/resources/engineering/why-columnar-databases-are-fast">ClickHouse 官方工程文章</a></p>
+</details>
+</section>
+
+<section id="redis">
+<h2>Redis</h2>
+<details id="r1" open><summary>R1 · 过期删除和内存淘汰有什么区别？Redis 怎么发现过期 key？</summary>
+<p>过期是给某个 key 定了有效期。Redis 可以在访问 key 时检查并删除，也会后台抽样检查过期 key。淘汰是内存达到设定上限后，按策略决定清掉哪些 key，或者拒绝会增加内存的写操作。</p>
+<p class="answer"><strong>面试回答</strong>。过期关心 TTL，淘汰关心内存压力。<code>allkeys-lru</code> 近似选择最近较少访问的候选，LFU 类策略按访问频率估计。<code>volatile-*</code> 只从设了过期的 key 中选，<code>noeviction</code> 不驱逐 key。Redis 的 LRU/LFU 通常是近似策略。</p>
+<p class="small"><a href="https://redis.io/docs/latest/commands/expire/">EXPIRE</a> · <a href="https://redis.io/docs/latest/develop/reference/eviction/">Redis 淘汰策略</a></p>
+</details>
+<details id="r2"><summary>R2 · 缓存击穿是什么？怎么防？</summary>
+<p>一个特别热门的 key 刚好过期，许多请求同时没命中并去数据库，这叫击穿。大量 key 一起过期或缓存整体故障的冲击常叫雪崩。反复查询从未存在的 key 则常叫穿透。</p>
+<p class="answer"><strong>面试回答</strong>。击穿可以让同一 key 的一个请求负责回源，其余等结果，获取回源锁后再检查一次缓存。允许短暂陈旧时可以返回旧值并后台刷新。TTL 随机抖动更适合缓解批量同时过期。回源队列要有超时与上限。</p>
+</details>
+<details id="r3"><summary>R3 · MySQL 和 Redis 怎样尽量一致？锁什么时候加？</summary>
+<p>常见做法是以数据库为准。读缓存未命中就查库再回填。写时先提交数据库，再删除缓存。仍可能遇到旧值回填：A 读到旧数据库值后暂停，B 改库并删缓存，然后 A 把旧值塞回去。</p>
+<p class="answer"><strong>面试回答</strong>。用 TTL 缩短不一致窗口，用可靠的失效事件或重试补偿删缓存失败。若要挡旧回填，可以用版本标记或在合适的范围内串行化读回填和写入。锁应加在需要互斥的操作前，热点回源和业务写入是不同临界区。对权限或库存这类强约束，最终校验应由权威数据库或业务服务承担。</p>
+</details>
+<details id="r4"><summary>R4 · Redis 重启会丢数据吗？RDB 和 AOF 有何区别？</summary>
+<p>RDB 像定期保存整个数据集的快照，恢复到最近一次成功快照。AOF 记录写操作并按策略刷盘，重启时回放来恢复状态。重写 AOF 能压缩历史命令的体积。</p>
+<p class="answer"><strong>面试回答</strong>。是否丢数据取决于持久化配置、刷盘间隔和故障时机。只用 RDB 可能丢最后一个快照后的数据，AOF 常用每秒刷盘以折中性能与丢失窗口。即使有持久化，也要区分本机恢复、故障切换和异地备份。</p>
+<p class="small"><a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/">Redis 持久化文档</a></p>
+</details>
+<details id="r5"><summary>R5 · Redis 怎样高可用？主从切换为什么会丢写入？</summary>
+<p>主节点接收写入，副本复制数据。Sentinel 可监控和切换主节点，Cluster 还用分片把 key 分到多个主节点，并可为分片配置副本。Redis 常用异步复制，主节点已经回了成功，副本可能还没收到那次写入。</p>
+<p class="answer"><strong>面试回答</strong>。如果此时主节点失效，落后的副本被提升，新主就缺这笔数据。等待副本确认、限制没有健康副本时的写入可以减少风险，但仍要看故障模型与持久化配置。关键业务不能用一次缓存成功响应作为唯一持久证据。</p>
+<p class="small"><a href="https://redis.io/docs/latest/operate/oss_and_stack/management/replication/">Redis 复制</a> · <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/">Redis Sentinel</a></p>
+</details>
+<details id="r6"><summary>R6 · Redis 分布式锁怎样释放？主从切换后两个客户端都拿到锁怎么办？</summary>
+<p>基本做法是用带过期时间的条件写入，值放本次持有者的随机标识。释放时要原子地比较值再删除，以免误删别人重拿的锁。若主节点在锁复制前挂掉，新主没见过这把锁，另一客户端可能再次拿到。持有者超时暂停后恢复，也可能继续执行旧任务。</p>
+<p class="answer"><strong>面试回答</strong>。先明确锁保护的是什么。对可接受偶尔重复的缓存回源，轻量互斥就可能够用。对重要写操作，应让下游自己验证版本、唯一约束、幂等键，或使用下游能拒绝旧持有者的单调递增凭证。只靠异步复制的单主锁，无法保证故障切换时绝对互斥。</p>
+<p class="small"><a href="https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/">Redis 分布式锁文档</a></p>
+</details>
+</section>
+
+<section id="cpp">
+<h2>C++ 与 Go</h2>
+<details id="c1" open><summary>C1 · C++ map 和 unordered_map 怎么选？</summary>
+<p><code>map</code> 按键有序，典型实现为平衡搜索树，查找、插入、删除通常 O(log n)，还能做范围查询。<code>unordered_map</code> 用哈希按 key 找桶，均摊或平均操作通常 O(1)，碰撞集中时可能退化。它的遍历顺序无保证，rehash 会使迭代器失效。</p>
+<p class="answer"><strong>面试回答</strong>。要找某段键范围或稳定按键排序，选 map。按文档 ID 查任务状态、无需顺序，优先考虑 unordered_map，也可以预留容量减少 rehash。具体性能看实际 key 分布和负载。</p>
+</details>
+<details id="c2"><summary>C2 · 用过哪些 C++11 特性？std::function 是什么？</summary>
+<p>可以从四类讲实际用法。<code>auto</code> 做类型推导，lambda 适合比较器或局部回调，智能指针表示所有权，移动语义允许资源转移，线程和互斥量用于并发。<code>std::function&lt;R(Args...)&gt;</code> 像一个固定插口，可以装下签名兼容的函数、lambda 和函数对象。</p>
+<p class="answer"><strong>面试回答</strong>。std::function 用类型擦除把具体可调用对象藏起来，方便不同来源的回调放在同一接口。可能有间接调用和分配开销。lambda 按引用捕获时，我会检查执行回调前对象是否还活着。面试可以用自己写过的堆比较器举例。</p>
+</details>
+<details id="c3"><summary>C3 · 从 .cpp 到可执行文件有哪几步？“没有定义”是哪个阶段报的？</summary>
+<p>常见流程是预处理展开头文件和宏，编译做语义检查并生成汇编等中间产物，汇编把它变成目标文件，链接把目标文件和库组合并解析符号。</p>
+<p class="answer"><strong>面试回答</strong>。先看原文，如果是 <code>a was not declared in this scope</code>，编译时找不到声明。如果能看到 <code>extern int a</code> 这样的声明，却找不到任何定义，通常在链接阶段出现 <code>undefined reference</code>。排查时检查头文件、作用域、目标文件和链接配置。</p>
+</details>
+<details id="c4"><summary>C4 · 自己封装字符串，拷贝赋值 operator= 怎么写？</summary>
+<p>类如果拥有一块字符数组，直接复制指针会让两个对象共享本该独占的内存，析构时可能重复释放。拷贝赋值要复制内容，并安全地替换旧资源。</p>
+<p class="answer"><strong>面试回答</strong>。我会用拷贝并交换。先构造拥有独立缓冲区的临时对象，构造失败时原对象保持原样。成功后用不抛异常的 swap 交换资源，临时对象析构时释放旧内存。参数按 const 引用，返回自身引用，自赋值可自然处理。真实代码优先使用 std::string 管理缓冲。</p>
+<pre><code>String&amp; String::operator=(const String&amp; rhs) {
+    String copy(rhs);  // 前提是复制构造会深拷贝
+    swap(copy);        // 前提是 swap 会交换所有资源状态且不抛异常
+    return *this;
+}</code></pre>
+</details>
+<details id="g1"><summary>G1 · Go map 怎么处理哈希冲突？面经为什么有两套说法？</summary>
+<p>先讲哈希表的核心。有些不同的 key 会落到同一个候选位置，最后还要检查完整 key。Go 旧实现常讲桶、桶内槽位以及溢出桶。Go 1.24 引入 Swiss Table 设计，按组组织槽位，查找时用哈希片段先筛候选，再比完整 key，必要时按探测规则查后续组。</p>
+<p class="answer"><strong>面试回答</strong>。先确认 Go 版本，具体布局属于运行时实现。旧版是桶和溢出桶，新设计在组内用控制信息筛匹配，再向后探测。碰撞发生时仍通过完整 key 的相等判断区分。作为 C++ 候选人可以先从哈希表共性讲。</p>
+<p class="small"><a href="https://go.dev/blog/swisstable">Go 官方 Swiss Tables 说明</a></p>
+</details>
+<details id="g2"><summary>G2 · Go Context 有什么用？超时怎么传？为什么通常不放 struct？</summary>
+<p>把 Context 当成一次请求的控制信息，里面可以带截止时间、取消信号和少量请求范围内的值。入口把它传给下游函数。派生出的子 context 会收到父 context 取消，子 context 还可以设更短的期限。</p>
+<p class="answer"><strong>面试回答</strong>。跨调用显式传 <code>ctx</code>，数据库和 HTTP 客户端等按约定检查信号并尽快退出。取消是协作式的，代码不监听就不会自动停。Context 通常是方法的第一个参数，塞进长生命周期对象会弄混多次请求的生命周期，也让调用者不易看出实际生效的超时。</p>
+<p class="small"><a href="https://pkg.go.dev/context">Go context 文档</a> · <a href="https://go.dev/blog/context-and-structs">Go 官方 Context 与结构体</a></p>
+</details>
+</section>
+
+<section id="agent">
+<h2>Agent、推荐与 RAG</h2>
+<details id="a1" open><summary>A1 · Agent 框架、Harness、Workflow、Skill 都是做什么的？</summary>
+<p>拿“汇总周报”作例子。Workflow 是明确安排步骤的流程，比如取三份文档、汇总、确认、写回。Agent 可以让模型根据情况选择下一步工具。框架通常提供编排、工具接口或状态管理，Harness 常指支撑 Agent 运行的外围代码，例如工具执行、状态、上下文、超时、权限和记录。Skill 通常把某类任务的说明、流程和相关资源打包，供 Agent 需要时加载。具体名词会随产品而变。</p>
+<p class="answer"><strong>面试回答</strong>。任务步骤固定、需要稳定可预期时，我会用工作流。任务要根据输入判断下一步时，可以让 Agent 在白名单工具中选择，由运行层做参数校验、权限和预算限制。Skill 适合重复使用领域流程。被问到用过什么框架，就说自己实际使用的工具和做过的验证。</p>
+<p class="small"><a href="https://github.com/WecomTeam/wecom-cli/blob/main/docs/skills.md">企业微信 CLI 的 Skills 示例</a></p>
+</details>
+<details id="a2"><summary>A2 · RAG 怎么排序？为什么找到了文档还会答错？</summary>
+<p>RAG 是先检索证据再回答。BM25 根据词项匹配、词的稀有程度和文本长度等打分，擅长找文号。向量检索按向量距离或相似度找意思接近的片段。两路结果可用 RRF 按名次融合，再用重排模型逐对细看问题与候选片段。</p>
+<p class="answer"><strong>面试回答</strong>。制度类问题先限定租户、权限和有效版本，再做混合召回，融排名并重排。查错时沿着原文解析、候选召回、上下文入选、生成和引用逐层看。候选里找到了证据，也可能在截断时丢掉，或者模型引用到了证据却理解错了适用条件。</p>
+<p class="small"><a href="银行制度RAG_项目面试理解与追问.html">银行 RAG 专题</a></p>
+</details>
+<details id="a3"><summary>A3 · RAG 的准确率怎么算？怎么用业界方法评测？</summary>
+<p>先定义到底测哪一步。检索可以用 Recall@K 看找回多少标注证据，MRR 看首条正确结果排得多靠前，也可以用 nDCG 衡量多级相关程度下的排序质量。生成阶段看回答准确、引用支撑、无资料拒答与权限约束，各自定义分母。</p>
+<p class="answer"><strong>面试回答</strong>。人工或规则给代表性问题标注证据和正确行为，固定题集、语料和模型跑对照。比如 10 题各有一条证据，6 题在前 5 命中，按题统计是 60%。多证据题要事先明确按条目召回还是按整题找齐。用模型辅助打分时，我会抽样和人工标注对齐，再复盘误判。</p>
+</details>
+<details id="a4"><summary>A4 · 离线评测集怎么设计？题目跟知识库重合算作弊吗？</summary>
+<p>题目应该考知识库里的业务材料，答案带证据位置属于正常评测。需要避免的是把测试问题连同标准答案作为问答条目塞进可检索库或长期记忆，或用测试集反复调参。固定题集后，按问题类型、版本、权限、人群或长文档情况分组。</p>
+<p class="answer"><strong>面试回答</strong>。我会覆盖能答、需澄清、应拒答、版本冲突、跨文档和无权限，按组报告题量与通过情况，保证小众但关键的情况有测试。分开发集和保留测试集，相似题可按文档、时间或模板分组去重。250 条是那位候选人的简历数字，我会报告自己实际整理的规模。</p>
+</details>
+<details id="a5"><summary>A5 · 有哪些公开 Benchmark？能不能直接用来做企微验收？</summary>
+<p>Benchmark 是一套公开的任务、数据和评分方式。BEIR 可以用于理解如何比较不同检索任务和数据集上的排序效果。AgentBench 用多类互动环境评估 Agent 的任务能力。如果你的业务是文档查阅和写回，还要覆盖权限、版本、重复写入和取消。</p>
+<p class="answer"><strong>面试回答</strong>。公开 Benchmark 可用于学习评测方法和作外部对照。我会用自有业务样本来验收，同时记录检索命中、任务完成、工具错误、耗时和成本，并检查敏感业务约束。</p>
+<p class="small"><a href="https://arxiv.org/abs/2104.08663">BEIR 论文</a> · <a href="https://arxiv.org/abs/2308.03688">AgentBench 论文</a></p>
+</details>
+<details id="a6"><summary>A6 · 有了用户画像，如何推荐？用大模型直接召回更好吗？</summary>
+<p>画像是从用户行为或属性里得到的兴趣提示。比如某员工经常查某个项目的会议纪要，可以先召回他有权看的该项目文档和相关主题，再按兴趣、时效等排序。召回负责从大库缩成候选集合，排序负责在候选里选出最适合展示的几条。</p>
+<p class="answer"><strong>面试回答</strong>。先用规则、关键词或向量取候选，再按画像、时效和授权过滤后排序。大模型适合理解复杂意图或处理少量候选，放到召回主路径要评估延迟、成本和稳定性。和已有方案比较时固定候选库与用户样本，报告离线召回和线上采纳，同时看延迟。</p>
+</details>
+<details id="a7"><summary>A7 · 推荐怎么处理冷启动、反馈回流、信息茧房和重复？</summary>
+<p>用户第一次用系统时几乎没有历史，这叫冷启动。可以结合当前任务、组织角色、授权范围内的热门材料，允许用户主动选偏好。采纳、点踩和跳过是反馈，但没有点击有时只是没看到。需要保存展示记录与位置，才能更好解释行为。</p>
+<p class="answer"><strong>面试回答</strong>。冷启动先给有用又可解释的默认候选，再逐步根据反馈调整。重复内容用文档 ID、版本或相似度去重，近期曝光可以降权。为避免只推同类，可以在相关候选里保留主题多样性与少量探索，并看采纳率、多样性和重复率。</p>
+</details>
+<details id="a8"><summary>A8 · 推荐 Agent 用户量上升，怎样找最大瓶颈？</summary>
+<p>把一次请求拆成排队、画像读取、检索与重排、模型调用、工具调用和返回。如果只看总耗时，就像知道车晚到了，却不知道是堵在入口还是堵在中途。</p>
+<p class="answer"><strong>面试回答</strong>。加请求追踪记录每段耗时，用并发梯度压测观察 P95、错误率、队列长度和吞吐。模型调用最多也未必最慢，先用证据定位。模型慢时再考虑减少调用、限制上下文或让简单任务走轻流程。索引或存储慢时，优先看慢查询、热点和缓存命中。压测前后固定负载和成功标准。</p>
+</details>
+<details id="a9"><summary>A9 · 项目是学习项目吗？后端项目概要如何答？</summary>
+<p>“你负责了什么”需要用自己的真实动作回答。把背景、一次请求的链路、自己负责的环节、遇到的实际问题、能复核的证据连起来。原帖有只写“后端项目相关”的地方，没有记录具体题目，这里用答题结构练习。</p>
+<p class="answer"><strong>面试回答</strong>。对客户交付，可以讲 Qwen 按既定目标执行、记录指标和整理异常。银行 RAG 的文档量和指标来自课程案例，能讲的是设计理解和实际参考项目验证。框架或成果用能够核对的经历来回答。</p>
+<p class="small"><a href="腾讯企业微信_1127面试实战手册.html#projects">实战手册的项目提纲</a></p>
+</details>
+</section>
+
+<section id="algo">
+<h2>面经里顺带口述的算法</h2>
+<p>这里覆盖 AI 后台一面中可口述的三个数据结构考点。完整手撕题的备考安排见原实战手册。</p>
+<details id="l1" open><summary>L1 · 十亿个数找最大的十个，数据一次装不下怎么办？</summary>
+<p>只保留当前最大的十个数。维护大小为 10 的最小堆，堆顶是这十个里最小的。新数小于等于堆顶时可以跳过，大于它就替换堆顶。</p>
+<p class="answer"><strong>面试回答</strong>。把数据当流扫一遍，保留大小为 K 的最小堆，时间 O(n log K)，空间 O(K)。如果要按降序输出，再排序堆里的结果。分布式场景可以让每个分区先求局部 Top K，再以同一规则合并。先确认重复值是否单独占排名。</p>
+</details>
+<details id="l2"><summary>L2 · 括号匹配用什么数据结构？</summary>
+<p>后打开的括号必须先关，用栈刚好符合。遇到左括号入栈，遇到右括号就检查是否与栈顶配对。</p>
+<p class="answer"><strong>面试回答</strong>。右括号到来时，栈为空或类型不匹配就失败。扫描结束后栈也要为空。确认是否只包含括号字符。时间 O(n)，最坏额外空间 O(n)。</p>
+</details>
+<details id="l3"><summary>L3 · LRU 为什么要用哈希表加双向链表？</summary>
+<p>哈希表负责快速定位某个 key 的节点。双向链表维护访问先后，命中就把节点移到队首，容量满就从队尾淘汰。双向链接允许已知节点时直接拆下它，无需先沿链表找前驱。</p>
+<p class="answer"><strong>面试回答</strong>。用 <code>unordered_map</code> 存 key 到链表迭代器的映射，用 <code>list::splice</code> 移动已有节点。淘汰时同步删除哈希表项。查询和更新平均 O(1)，空间 O(capacity)。并发时 get 也会改变顺序，需要同步。</p>
+<p class="small"><a href="../../Data-Structures/C++/Hot_100/0146.LRU缓存.cpp">你的本地 146 LRU 代码</a></p>
+</details>
+</section>
+
+<section id="sources">
+<h2>按面经找答案</h2>
+<p>点击编号直接展开对应题。原帖只记录了候选人记下的内容。“二、三面”指第四篇秋招帖的轮次。</p>
+<ol>
+<li><strong>企业微信后端一面</strong>。UDP、窗口、拥塞、HTTPS 对应 <a href="#n1">N1</a> <a href="#n2">N2</a> <a href="#n3">N3</a> <a href="#n4">N4</a>。B+ 树、数据页、Buffer Pool 对应 <a href="#d2">D2</a> <a href="#d1">D1</a> <a href="#d4">D4</a>。Go map、Redis、ClickHouse、进程线程对应 <a href="#g1">G1</a> <a href="#r1">R1</a> <a href="#d7">D7</a> <a href="#o1">O1</a>。<a href="https://www.nowcoder.com/feed/main/detail/bbdf0bac81a847a6b6b763a054530d5b?sourceSSR=users">牛客原帖</a></li>
+<li><strong>腾讯 AI 后台一面</strong>。RAG、评估、项目对应 <a href="#a2">A2</a> <a href="#a3">A3</a> <a href="#a9">A9</a>。MySQL 对应 <a href="#d2">D2</a> <a href="#d4">D4</a> <a href="#d6">D6</a>，Redis 对应 <a href="#r3">R3</a> <a href="#r4">R4</a> <a href="#r5">R5</a> <a href="#r6">R6</a> <a href="#r2">R2</a>。系统网络对应 <a href="#o1">O1</a> <a href="#o2">O2</a> <a href="#o3">O3</a> <a href="#n6">N6</a> <a href="#n1">N1</a> <a href="#n5">N5</a> <a href="#n4">N4</a>。数据结构口述对应 <a href="#l1">L1</a> <a href="#l2">L2</a> <a href="#l3">L3</a>。<a href="https://www.nowcoder.com/feed/main/detail/13f3cca1224240faac3c531085564128?sourceSSR=dynamic">牛客原帖</a></li>
+<li><strong>企业微信日常测开一面</strong>。项目、框架、推荐、Go、性能和评测对应 <a href="#a9">A9</a> <a href="#a1">A1</a> <a href="#a6">A6</a> <a href="#a7">A7</a> <a href="#g2">G2</a> <a href="#a8">A8</a> <a href="#a4">A4</a> <a href="#a5">A5</a>。<a href="https://www.nowcoder.com/feed/main/detail/8171618f020b40f5b88b59e15c22615e?sourceSSR=dynamic">牛客原帖</a></li>
+<li><strong>腾讯 WXG 后端秋招</strong>。一面 <a href="#a9">A9</a> <a href="#o1">O1</a> <a href="#c1">C1</a>。二面 <a href="#o1">O1</a> <a href="#o5">O5</a> <a href="#o6">O6</a> <a href="#c2">C2</a> <a href="#o8">O8</a> <a href="#o2">O2</a> <a href="#o4">O4</a> <a href="#r4">R4</a> <a href="#r5">R5</a> <a href="#c3">C3</a> <a href="#c4">C4</a>。三面基础题 <a href="#o7">O7</a> <a href="#o1">O1</a> <a href="#d5">D5</a> <a href="#d3">D3</a>。<a href="https://www.nowcoder.com/feed/main/detail/594d782ab0654bc0a7f1b03b510f6027">牛客原帖</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+  const questions = [...document.querySelectorAll('details')];
+
+  function openLinkedQuestion() {
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true;
+      question.scrollIntoView();
+    }
+  }
+
+  document.getElementById('open-all').addEventListener('click', () => {
+    questions.forEach(question => { question.open = true; });
+  });
+  document.getElementById('close-all').addEventListener('click', () => {
+    questions.forEach(question => { question.open = false; });
+  });
+  window.addEventListener('hashchange', openLinkedQuestion);
+  openLinkedQuestion();
+</script>
+</body>
+</html>

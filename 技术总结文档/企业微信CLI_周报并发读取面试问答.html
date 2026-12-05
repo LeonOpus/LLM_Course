@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业微信 CLI 面试问答 · 批量读取周报</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172c34;
+      --muted: #435d66;
+      --accent: #0c6056;
+      --border: #ccdce0;
+      --paper: #fff;
+      --background: #edf3f5;
+      --example: #eaf5f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font: 17px/1.8 system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    main { width: min(880px, calc(100% - 32px)); margin: 32px auto 48px; }
+
+    header, article {
+      padding: clamp(18px, 4vw, 34px);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--paper);
+    }
+
+    header { border-top: 5px solid var(--accent); }
+    h1, h2 { margin: 0; line-height: 1.45; }
+    h1 { font-size: clamp(27px, 5vw, 38px); }
+    h2 { font-size: clamp(19px, 3.5vw, 23px); }
+    p { margin: .7em 0 0; }
+    .context { color: var(--muted); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35em 1.1em;
+      margin-top: 1em;
+    }
+
+    a { color: var(--accent); text-underline-offset: .22em; }
+    :focus-visible { outline: 3px solid #94602d; outline-offset: 3px; }
+    article { scroll-margin-top: 1rem; }
+    .question { color: var(--accent); font-weight: 700; }
+
+    blockquote {
+      margin: .9em 0 0;
+      padding: .75em 1em;
+      border-left: 3px solid var(--accent);
+      background: var(--example);
+    }
+
+    blockquote p:first-child { margin-top: 0; }
+
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      main { width: calc(100% - 20px); margin-top: 12px; }
+    }
+
+    @media print {
+      body { font-size: 11pt; background: white; }
+      main { width: auto; margin: 0; }
+      header, article { padding: 0 0 12pt; margin: 0 0 10pt; border: 0; }
+      nav { display: none; }
+      h2 { break-after: avoid; }
+      blockquote { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>企业微信 CLI 面试问答 · 批量读取周报</h1>
+      <p class="context">项目实测跑通了用企微 Bot 给在线文档追加内容，并回读确认写入。下面的 12 份周报是面试中的假设场景，题里的并发数和限流额度是举例。</p>
+      <nav aria-label="问答目录">
+        <a href="#concurrency">并发读取</a>
+        <a href="#rate">接口限流</a>
+        <a href="#retry">失败与重试</a>
+        <a href="#partial">部分结果</a>
+        <a href="#verify">怎么验证</a>
+      </nav>
+    </header>
+
+    <article id="concurrency" aria-labelledby="concurrency-title">
+      <h2 id="concurrency-title">怎么读这 12 份周报？</h2>
+      <p class="question">面试官问</p>
+      <p>现在假设领导有权读这 12 份周报。每次读取都要发一次网络请求。你会让程序一份接一份地读，还是同时读？如果企微接口有限流，你会怎么安排？</p>
+      <blockquote aria-label="参考回答">
+        <p>我会有限并发地读。比如把 12 份周报放进队列，最多同时读 3 份。这样可以让几次网络等待重叠，缩短全部读完的时间。每份读一次，仍然是 12 个请求。</p>
+        <p>我会另外按接口额度控制发请求的速度。有一个读取任务结束，只代表腾出了并发位置。下一份什么时候能发，还要看限流额度。</p>
+      </blockquote>
+    </article>
+
+    <article id="rate" aria-labelledby="rate-title">
+      <h2 id="rate-title">并发上限和限流额度有什么区别？</h2>
+      <p class="question">面试官问</p>
+      <p>每份文档 100 毫秒就能读完，接口每秒只允许发 2 次请求。只设置「最多同时读 3 份」，会发生什么？</p>
+      <blockquote aria-label="参考回答">
+        <p>一开始就可以同时发 3 个请求，当场超过每秒 2 次的额度。100 毫秒后，这 3 个位置又空出来，程序还能继续发。<strong>并发上限管此刻有多少请求在进行，限流额度管这段时间可以发几个新请求。</strong></p>
+        <p>我会让初次读取和重试都走同一个限速队列。比如按「任意连续一秒最多两次」的题设，相邻请求可以至少间隔 550 毫秒。这样第 1 个和第 3 个请求至少相隔 1.1 秒。</p>
+      </blockquote>
+    </article>
+
+    <article id="retry" aria-labelledby="retry-title">
+      <h2 id="retry-title">碰到限流或超时怎么办？</h2>
+      <p class="question">面试官问</p>
+      <p>你已经控制了并发，但还是有请求被限流，另有一份读超时了。这两个请求都立刻重发吗？</p>
+      <blockquote aria-label="参考回答">
+        <p>我会给每次请求设超时，也给整批读取设一个等待上限。接口限流时，如果它告诉我多久可以重试，我就按它给的时间等。读取超时这类临时错误，也可以等一会儿再试。重试仍然进限速队列，并且有次数上限。</p>
+        <p>如果企微明确返回无权限，就把原因记录下来，等权限变化后再读取。这道题做的是读操作，重试不会修改文档内容。</p>
+      </blockquote>
+    </article>
+
+    <article id="partial" aria-labelledby="partial-title">
+      <h2 id="partial-title">有一份一直读不到，汇总还发吗？</h2>
+      <p class="question">面试官问</p>
+      <p>到了整批的等待上限，已经读到 11 份，最后 1 份仍然超时。你怎么让领导知道汇总的范围？</p>
+      <blockquote aria-label="参考回答">
+        <p>我会先交付 11 份的阶段性汇总，开头写「已汇总 11／12 份，剩余 1 份读取超时」，并注明缺的是哪份。覆盖范围和失败原因由程序根据读取结果生成，再把 11 份读到的正文交给 Qwen 归纳。</p>
+      </blockquote>
+    </article>
+
+    <article id="verify" aria-labelledby="verify-title">
+      <h2 id="verify-title">怎么证明这套安排生效了？</h2>
+      <p class="question">面试官问</p>
+      <p>如果让你做个小实验，你会检查什么？</p>
+      <blockquote aria-label="参考回答">
+        <p>我会用模拟接口准备 12 份周报。第一轮让接口正常返回，记录请求的发出和结束时间，检查同一时刻进行中的数量、每秒发出的请求数，以及最后是否汇总了 12 份。</p>
+        <p>第二轮让其中一个请求先返回限流，重试后成功，再让另一份持续超时。检查重试有没有等够时间、有没有占用同一套请求额度，以及最后是否显示「已汇总 11／12 份」和准确的缺失原因。</p>
+      </blockquote>
+    </article>
+  </main>
+</body>
+</html>

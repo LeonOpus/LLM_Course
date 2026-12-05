@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银行制度 RAG｜从零到一技术交付</title>
+<style>
+:root{color-scheme:light;--ink:#14273c;--muted:#40566a;--blue:#07527b;--line:#c9d8e5;--soft:#eef5fa;--green:#0d644c;--green-bg:#e8f7f0;--paper:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eef3f7;color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1060px;margin:auto;padding:26px 20px 55px}
+header,section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 36px;margin:0 0 16px}
+header{border-top:6px solid var(--blue);background:linear-gradient(130deg,#fff 34%,#e6f1f8)}
+h1,h2,h3{line-height:1.35;color:#113b5c}
+h1{font-size:clamp(30px,6vw,45px);margin:5px 0 13px;letter-spacing:-.02em}
+h2{font-size:clamp(22px,4vw,28px);margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid #dce7ef}
+h3{font-size:19px;margin:24px 0 6px}
+p{margin:9px 0}
+a{color:#07547c;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid #176aa5;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:16px}
+small,.muted,figcaption{color:var(--muted)}
+small{font-size:.9rem}
+.callout{padding:12px 16px;border-left:4px solid var(--green);background:var(--green-bg);margin:14px 0}
+.term{padding:12px 16px;border-left:4px solid var(--blue);background:var(--soft);margin:14px 0}
+code,pre{font:0.94em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{background:#edf3f9;color:#143c59;padding:.1em .28em;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre;overflow:auto;background:#142b40;color:#eff6fc;padding:15px;border-radius:8px}
+pre code{color:inherit;background:transparent;padding:0;overflow-wrap:normal}
+figure{margin:17px 0}
+figcaption{margin-top:12px;font-size:14px}
+.map-root{width:max-content;max-width:100%;margin:auto;background:#11466a;color:#fff;padding:8px 16px;border-radius:9px;text-align:center;font-weight:700}
+.map-stem{height:14px;width:2px;margin:auto;background:#96b0c3}
+.map-branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.map-branches>li{position:relative;margin-top:0;padding:16px 5px 0;background:linear-gradient(#96b0c3,#96b0c3) center top / 2px 16px no-repeat}
+.map-branches>li::before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid #96b0c3}
+.map-branches>li:first-child::before{left:50%}
+.map-branches>li:last-child::before{right:50%}
+.map-card{height:100%;padding:10px 12px;border:1px solid #b8d0df;background:#f4f8fc;border-radius:9px}
+.map-card strong,.map-card a{display:block}
+.map-card span{display:block;font-size:14px;margin-top:5px;line-height:1.5}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:13px 0}
+.flow span{padding:4px 9px;background:var(--soft);border:1px solid var(--line);border-radius:6px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left}
+th{background:#e1edf5;color:#183e5a}
+ol,ul{padding-left:1.48em}
+li+li{margin-top:4px}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:650;color:#144767}
+details p{margin-left:8px}
+.links a+a{margin-left:10px}
+@media(max-width:760px){main{padding:12px 10px}header,section{padding:20px 15px}.map-branches{grid-template-columns:1fr 1fr}.map-branches>li{padding-top:8px;background:none}.map-branches>li::before{display:none}.map-stem{height:7px}th,td{padding:6px 8px}}
+@media print{body{background:white}header,section{margin:0 0 12px;padding:16px;border-radius:0}nav{display:none}.map-card,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>银行制度 RAG<br>从零到一技术交付</h1>
+<p>以项目负责人视角复盘一次完整工程演练。员工可以按身份和查询日期问制度，答案带可打开的原文引用。按启动手册可以从原文、代码和本机模型复现这次交付。</p>
+<p class="muted">部署于本机 Linux · 2026-11-23 · 语料、账号、制度数字均为虚构 · 用于面试复盘与工程学习</p>
+<nav aria-label="报告目录">
+<a href="#task">1 需求与验收</a><a href="#architecture">2 架构</a><a href="#data">3 语料与入库</a><a href="#query">4 问答链路</a><a href="#evaluation">5 验收结果</a><a href="#release">6 部署与排查</a><a href="#interview">7 面试复盘</a>
+</nav>
+</header>
+
+<section id="task">
+<h2>1. 先定哪些事必须做到</h2>
+<p>想象两个网点的柜员同时问“工单多久受理”。他们可能看到不同规则。同一个深圳柜员查分期费用，月份一变，生效版本也会变。因此验收先看谁在问、查哪天，以及哪条制度支持答案。</p>
+<figure aria-labelledby="map-title">
+<div class="map-root" id="map-title">银行制度问答交付</div>
+<div class="map-stem" aria-hidden="true"></div>
+<ul class="map-branches">
+<li><div class="map-card"><a href="#data">离线构建证据</a><span>制度原文 → 按条款切片 → 写版本、受众和向量</span><span><b>产物</b> SQLite 索引快照</span></div></li>
+<li><div class="map-card"><a href="#query">在线查询证据</a><span>账号、日期 → 授权过滤 → 双路召回 → 引用原文</span><span><b>产物</b> 答案、候选、请求 ID</span></div></li>
+<li><div class="map-card"><a href="#evaluation">用错例验收</a><span>版本切换、同问异权、改写漏召回 → 找出失败环节</span><span><b>产物</b> 逐题标注和实测记录</span></div></li>
+<li><div class="map-card"><a href="#release">部署和复测</a><span>Compose、持久卷 → 检查健康 → 演练故障 → 恢复</span><span><b>产物</b> 可运行工作台和恢复记录</span></div></li>
+</ul>
+<figcaption>上面的四条分支共享一套可追溯的证据。离线写好的版本和权限决定在线能见范围，同一条证据 ID 又贯穿引用、评测和故障排查。</figcaption>
+</figure>
+<ul>
+<li><b>回答边界</b> 支持制度查询，以及同时查询最多三个识别到的主题。证据不足返回拒答。查制度和执行银行交易属于不同业务，演练只实现查询。</li>
+<li><b>正确性边界</b> 同一问法按身份和生效日返回不同制度。即使用户记住另一份证据的 ID，原文接口仍会重新检查授权。</li>
+<li><b>交付条件</b> 有可点击工作台、一键容器启动、真实本地模型路径、固定回归题和可复现的降级流程。</li>
+</ul>
+</section>
+
+<section id="architecture">
+<h2>2. 再定模块和技术选型</h2>
+<figure>
+<div class="flow" aria-label="请求链路"><span>浏览器工作台</span>→<span>FastAPI 单容器</span>↔<span>SQLite 索引、向量与审计</span></div>
+<div class="flow" aria-label="模型链路"><span>FastAPI</span>↔<span>主机回环 18203</span>↔<span>BGE-M3 和 Qwen 2.5</span></div>
+<figcaption>业务容器通过本机回环访问模型，索引与审计在 Docker 命名卷。模型权重来自服务器已有的本地目录。</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>组件</th><th>这里怎么选</th><th>当前代价</th></tr></thead>
+<tbody>
+<tr><td>工作台</td><td>原生 HTML、CSS、JavaScript，和 API 同源。能切账号、日期和检索方式，展开证据与追踪。</td><td>手工接入状态和错误反馈，免去单独的前端构建与发布。</td></tr>
+<tr><td>后端</td><td>Python + FastAPI。请求校验、SQLite 与模型调用在一个服务编排，Docker 单容器启动。</td><td>压测前没有依据把问题归到 Python。这个版本的向量全量扫描和串行推理更值得先量化。</td></tr>
+<tr><td>数据库</td><td>SQLite。保存文档、授权关系、片段、向量和审计。WAL 支持读写并行，写入仍受单写者约束。</td><td>当前服务只用单主机本地盘，大量写入和多副本需要另外设计。</td></tr>
+<tr><td>嵌入</td><td>BGE-M3 的 dense 向量，实际为 1,024 维。将问题与制度片段映射到同一空间做余弦检索。</td><td>只用 dense 能力。改模型或编码规范要重建文档向量。</td></tr>
+<tr><td>语言模型</td><td>Qwen2.5-1.5B-Instruct。本机 RTX 3090 运行，只给已授权的候选，请它输出证据编号。</td><td>模型负责受限选择，程序复核 JSON 后拼装原文。当前没有做通用生成质量对比。</td></tr>
+</tbody>
+</table></div>
+<p class="links"><a href="https://huggingface.co/BAAI/bge-m3">BGE-M3 模型卡</a><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen 模型卡</a><a href="https://sqlite.org/wal.html">SQLite WAL 官方说明</a></p>
+</section>
+
+<section id="data">
+<h2>3. 先准备证据，再建索引</h2>
+<ol>
+<li><b>确定数据来源。</b> 自行编写 19 份演练制度，覆盖分期、卡片、柜面、工单、稽核等场景。数据构造从验收条件出发，专门保留历史版、地域差异、角色差异和相近干扰条款。没有添加真实客户数据。</li>
+<li><b>让每份文本可追溯。</b> 清单写 <code>doc_code</code>、<code>version</code>、<code>tenant</code>、<code>branch</code>、<code>roles</code> 与生效区间。<code>doc_code</code> 对应业务制度，文档 <code>id</code> 对应其具体版本。</li>
+<li><b>按条款切 44 个片段。</b> 一个 Markdown 二级标题对应一个片段，ID 由版本 ID 和主题键组成，例如 <code>installment-2026:installment_fee</code>。同一段里保留条件、数字和例外，引用能回到完整条款。</li>
+<li><b>预计算向量并整批发布。</b> 将制度编号、标题、条款小标题、正文交给嵌入模型。应用验格式后用 SQLite 事务写入完整索引。计算向量失败发生在发布前，重建过程中遇到入库异常会回滚。</li>
+<li><b>另建 32 条固定回归题。</b> 每道题记录账号、日期、应答状态、证据 ID 与答案关键片段。主题词表参与问答路由，评测文件不进入索引。这套题可以回归已知场景，独立采样的陌生问法还需要额外验收。</li>
+</ol>
+<div class="term"><b>生效日期怎么写。</b> 使用左闭右开区间 <code>valid_from ≤ as_of &lt; valid_until</code>。旧版最后一天是 2026-05-31，2026-06-01 当天直接使用新版。<code>valid_until</code> 为 NULL 时表示暂无截止日期。</div>
+<p class="links"><a href="../Project_02_银行制度RAG/data/README.md">数据制作与验收口径</a><a href="../Project_02_银行制度RAG/data/corpus.json">制度清单</a><a href="../Project_02_银行制度RAG/data/documents/installment-2026.md">制度原文示例</a><a href="../Project_02_银行制度RAG/app/index.py">索引代码</a></p>
+</section>
+
+<section id="query">
+<h2>4. 跟着一条请求走完问答</h2>
+<p>用第二租户柜员问“这家机构月付附加费每次计多少点？”。页面选择 2026-11-23 和混合模式。</p>
+<ol>
+<li><b>服务端先确定范围。</b> 登录返回演练 token。查询时服务端验签和过期时间，从账号映射取得租户、网点和角色。日期来自查询表单。SQL 先查授权且有效的证据池，资格不符的片段无法进候选、模型 Prompt 或前端追踪。</li>
+<li><b>两路找相关证据。</b> 中文 BM25 用相邻汉字组成二元词，如“分期、期手、手续”。它看词出现率、稀有度和文档长度。向量路把问题编码，按余弦相似度找语义相近的条款。这个问法里“月付附加费”和“分期手续费”发生了词面错配。</li>
+<li><b>合并两张排名表。</b> RRF 按排名给每个片段加 <code>1/(60 + rank)</code>，同一片段在两路都靠前会积累两个分数。它不要求 BM25 分数和余弦分数处于同一尺度。这层融合在应用里实现。</li>
+<li><b>把候选过一遍业务校验。</b> 主题词表把“月付附加费”识别为分期费用。每个主题要找到授权证据。若网点版与通用版同时在候选里，优先网点版。候选不足可以拒答，三项以上请求提示拆开查。</li>
+<li><b>模型选编号，程序做最终引用。</b> 只给模型少量授权条款，期望返回如 <code>{"sources":[1]}</code>。服务端检查字段、编号范围与每个主题是否得到覆盖，最后把原文片段和引用互相对应。无模型或输出不合规则时使用确定性证据摘录。</li>
+<li><b>浏览器显示并可继续核验。</b> 回答会写入请求 ID，页面展示引用、候选、分阶段耗时。再打开原文时通过证据接口重新校验同一日期和身份。审计按账号查询，保存状态和耗时，不写问题正文。</li>
+</ol>
+<div class="callout"><b>这题实际结果。</b> 词法模式拒答。混合模式找到 <code>partner-installment:installment_fee</code>，Qwen 给出有效编号，工作台显示“每期 13 演练点”及原文。若只修改日期或账号，需要重新完成整条授权与检索链路。</div>
+<p class="links"><a href="https://doi.org/10.1561/1500000019">BM25 原始综述</a><a href="https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf">RRF 论文</a><a href="../Project_02_银行制度RAG/app/answering.py">问答编排代码</a><a href="../Project_02_银行制度RAG/app/main.py">HTTP API 与审计</a></p>
+</section>
+
+<section id="evaluation">
+<h2>5. 用固定题验收，再拆开看指标</h2>
+<p>检索评测分别取三种检索方式的前五个候选，统计 24 道有证据题。问答验收独立走实际 HTTP 接口，检查 32 道题的回答或拒答状态、引用 ID、关键片段和引用可读性。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>检索方式</th><th>Recall@5</th><th>MRR@5</th></tr></thead>
+<tbody><tr><td>BM25 词法</td><td>95.83%</td><td>0.9306</td></tr><tr><td>BGE 向量</td><td>100.00%</td><td>0.9514</td></tr><tr><td>BM25 + BGE，经 RRF 融合</td><td>100.00%</td><td>0.9514</td></tr></tbody>
+</table></div>
+<ul>
+<li><b>端到端 32/32 通过。</b> 24 道有效问答全部命中预期原文，8 道拒答均未引用。25 次权限或日期不符的证据直链均返回 404。</li>
+<li><b>模型采纳 24/24。</b> 这轮模型版回归降级 0 次。Chrome 从容器入口验收了桌面和手机页面的版本、网点、租户、角色及引用切换。</li>
+<li><b>串行问答耗时。</b> 本机 HTTP 32 个请求，P50 为 119.73 ms，P95 为 167.09 ms，包含 8 个拒答。另有 13 个索引与 API 自动化测试通过。</li>
+</ul>
+<p>这组固定题上，向量和混合检索的聚合结果相同。它们都能补回 E21，继续保留词法作为可复现基线和模型离线时的降级路径。</p>
+<h3>把几组回归题读一遍</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>用了哪组题</th><th>预期与验证重点</th></tr></thead>
+<tbody>
+<tr><td>E01–E03 日期版本</td><td>同一条分期费用，2026-05-31 为 7 演练点，2026-06-01 起为 4 演练点。看引用版本有没有跟着换。</td></tr>
+<tr><td>E07–E09 地域与租户</td><td>同一句工单问法切三个账号，分别取深圳、广州和第二租户文档。看候选与引用有没有串范围。</td></tr>
+<tr><td>E14–E19 角色访问</td><td>风险岗可查授权风控制度，普通柜员或另一租户无依据时拒答。打开引用仍要过服务端检查。</td></tr>
+<tr><td>E21 口语改写</td><td>同身份下，BM25 找不到目标，向量补回相同语义的制度条款。检查召回列表，随后看最终引用。</td></tr>
+</tbody>
+</table></div>
+<div class="term"><b>怎样读指标。</b> Recall@5 看每题的已标注目标有多少进了前五，逐题算召回率再平均，所以多证据题也有意义。MRR@5 看第一个命中排在第几，第一名记 1，第二名记 1/2，前五全漏记 0。两者描述检索，整链路还要核对答复和权限。小样本串行时延用于本机复现和定位，不代表线上容量。</div>
+<p class="links"><a href="../Project_02_银行制度RAG/data/eval.jsonl">固定评测题</a><a href="../Project_02_银行制度RAG/results/evaluation.json">逐题实测</a><a href="../Project_02_银行制度RAG/app/evaluate.py">评测脚本</a></p>
+</section>
+
+<section id="release">
+<h2>6. 像交付一样启动、排查、复测</h2>
+<ol>
+<li><b>先看模型健康。</b> <code>/health</code> 返回本地 BGE、Qwen 已加载。GPU 进程在宿主机，权重无需装进容器镜像。</li>
+<li><b>再看 API 健康。</b> Compose 建镜像和数据卷，入口检查索引。API 在 <code>127.0.0.1:18202</code>，返回文档片段数、可选检索器和当前模型。Chrome 工作台通过同一地址打开。</li>
+<li><b>现场走流程。</b> 切日期测试新版和旧版，切账号测试地域口径，点引用回到条款。若回答不对，先记下请求 ID、身份、日期和检索方式，再按“资格 → 召回 → 主题覆盖 → 编号校验”查。</li>
+<li><b>做故障演练和回归。</b> 实停宿主机模型后，API 仍健康，标准分期问法走 BM25 和原文摘录。E21 变为拒答，显示无依据。恢复模型后 E21 再次引用合作方制度。接着重启 API 容器，重新登录后能看到原审计记录，索引指纹一致。我另外在隔离测试库中制造一次索引写入错误，确认数据库回滚并继续返回先前发布的索引。</li>
+</ol>
+<div class="callout"><b>一套可以交接的启动方式。</b> 在项目目录运行 <code>docker compose up --build -d --wait</code> 可启动词法版。模型版先运行 <code>scripts/run_models.sh</code>，然后带本地模型地址重新运行 Compose。命令、环境变量、重建与停止操作都在项目 README。</div>
+<h3>正式上线前的验收关卡</h3>
+<p>当前是本机模拟上线，演练登录允许直接切预置身份。真实接入先做企业身份映射和数据审批，再扩展解析层覆盖 PDF、扫描件及表格，并抽样核对识别和切片。索引发布要与路由规则绑定版本，记录审计与回滚目标。上线前按真实权限组做灰度与回归，用 p95 时延、检索降级率、拒答率和引用核查结果量化验收。扩到多实例后再根据数据量、QPS 和写入要求选择独立数据库与索引服务。</p>
+<p class="links"><a href="http://127.0.0.1:18202/">打开本机工作台</a><a href="../Project_02_银行制度RAG/README.md">启动与排查手册</a><a href="../Project_02_银行制度RAG/compose.yaml">Compose 配置</a><a href="../Project_02_银行制度RAG/results/acceptance.json">故障与恢复实录</a><a href="../Project_02_银行制度RAG/results/workbench.png">工作台截图</a></p>
+</section>
+
+<section id="interview">
+<h2>7. 按负责人视角复述</h2>
+<p class="callout"><b>60 秒开场。</b> 这是一个我用来演练银行制度问答的本地项目。先确定问答必须带原文，并把身份和生效日期写进验收。接着构造了 19 份演练制度，按条款建索引。后端先限制可见证据，再用 BM25 和本地 BGE 向量召回，交给 Qwen 在小候选里选引用。应用做校验和原文摘录，最后用 Compose 启动并跑浏览器、回归评测和故障恢复。面试时可以拿“同一张信用卡分期制度在切换日前后怎么答”和“口语问法怎么补召回”各举一个例子。</p>
+<details open><summary>为什么先做权限过滤，搜完再过滤行不行？</summary><p>先把候选压到账号有权限且在查询日生效的范围，隐藏文档不会挤掉前五里的可用条款，模型和前端也看不到隐藏内容。原文读取绕开了问答接口，所以它需要独立重复检查同一规则。演练账号选择用于复现边界，真实环境里账号身份由认证系统提供。</p></details>
+<details><summary>检索召回了，模型还是答错，如何定位？</summary><p>先看正确条款是否在候选里。没有就查索引版本、授权或召回策略。条款在候选里，则查主题是否识别、原文是否完整、模型编号是否合规。我们把最终正文建立在通过校验的原文上，方便把生成错误缩小到选错候选。遇到存量规则冲突时还需要负责人核对制度内容。</p></details>
+<details><summary>为什么用混合检索？结果提升了吗？</summary><p>编号、术语和专名适合词法匹配，口语改写容易被向量补到。融合用的是排名。先讲 E21 如何复现，再报告上面的 Top5 聚合指标及样本规模，避免从一个成功例子推断所有请求都变好。</p></details>
+<details><summary>选小模型的理由是什么？它承担什么责任？</summary><p>这次给模型的是受限选择题，候选都经过权限过滤，只要按主题输出证据编号。小模型能在已有显卡本地验证，应用还能在模型不可用时按候选摘录原文。评估时我会分别看召回、编号有效性、服务时延和降级，模型变大需要对同一验收集做比较。</p></details>
+<details><summary>版本更新和回滚怎么考虑？</summary><p>把制度标识和版本标识分开，索引保留历史版本，查询时用日期决定生效版本。同时构建新快照，成功后用事务一次发布。这里验证的是本地索引构建失败后还能读旧快照，正式部署还要保留经过审批的可回滚版本，并让文件、索引和路由配套发布。</p></details>
+<details><summary>变慢时应该看什么，你会直接换 C++ 吗？</summary><p>先分检索、模型和存储耗时，再测并发下的排队和资源使用。现在两个模型请求共用一个锁，语料增长后还有 CPU 扫描候选的成本。我会先收集时延分布、限制并发与测量索引瓶颈，以数据决定是优化模型服务、上独立索引，还是替换某段热路径。</p></details>
+</section>
+</main>
+</body>
+</html>

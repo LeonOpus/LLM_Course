@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-05T04:08:44.882110+00:00",
+  "official_model": "Qwen/Qwen3.5-9B",
+  "weights": "/home/leon/Model/ModelScope/Qwen/Qwen3.5-9B",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "gpu_total_mib": 24120,
+  "torch": "2.5.1+cu121",
+  "torch_cuda": "12.1",
+  "transformers": "5.6.2",
+  "peft": "0.19.1",
+  "bitsandbytes": "0.49.2",
+  "quantization": "NF4, double quantization, BF16 compute",
+  "max_input_tokens": 768,
+  "max_new_tokens": 192,
+  "dataset_sha256": "4aa110cfa78e35e4cdeb85f05cfbda8e197f69d3ef90c5810eccee589b3d3743",
+  "decoding": "greedy, thinking disabled",
+  "adapter_source": null
+}

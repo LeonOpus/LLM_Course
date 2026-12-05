@@ -1,0 +1,12 @@
+{
+  "split_sizes": {
+    "train": 144,
+    "dev": 10,
+    "test": 24
+  },
+  "fixture_seeds": [
+    121,
+    587
+  ],
+  "dataset_sha256": "4aa110cfa78e35e4cdeb85f05cfbda8e197f69d3ef90c5810eccee589b3d3743"
+}

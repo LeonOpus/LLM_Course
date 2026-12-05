@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业 Text-to-SQL｜Qwen3.5-9B 单卡训练与评测</title>
+<style>
+:root{color-scheme:light;--text:#17283a;--muted:#43576b;--title:#144760;--link:#075778;--line:#cbd9e1;--soft:#f1f7f9;--accent:#17624f;--mint:#edf7f1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eef3f6;color:var(--text);font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1040px;padding:28px 20px 48px;margin:auto}
+header,section{margin-bottom:16px;padding:23px 32px;background:white;border:1px solid var(--line);border-radius:12px}
+header{border-top:5px solid var(--title);background:linear-gradient(110deg,#fff 50%,#e3f0f2)}
+h1,h2,h3{line-height:1.35;color:var(--title)}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 12px}
+h2{font-size:clamp(22px,4vw,28px);margin:0 0 12px;border-bottom:2px solid #e0e9ed;padding-bottom:8px}
+h3{font-size:19px;margin:17px 0 6px}
+p{margin:8px 0}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid #076296;outline-offset:3px}
+nav,.links{display:flex;flex-wrap:wrap;gap:4px 15px;margin-top:12px}
+small,.muted,figcaption{color:var(--muted)}
+figure{margin:15px 0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0 0 10px}
+.flow li{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 11px;position:relative}
+.flow li+li::before{content:"→";position:absolute;color:#22566f;left:-12px;top:10px}
+.flow strong{display:block;color:var(--title)}
+figcaption{font-size:14px}
+.callout{border-left:4px solid var(--accent);background:var(--mint);padding:10px 14px;margin:12px 0}
+.term{border-left:4px solid var(--title);background:var(--soft);padding:10px 14px;margin:12px 0}
+code,pre{font:0.91em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{background:#eaf1f5;color:#153c55;padding:.1em .25em;border-radius:3px;overflow-wrap:anywhere}
+pre{overflow:auto;background:#152a3e;color:#edf7fc;padding:12px 14px;border-radius:7px}
+pre code{background:transparent;color:inherit;padding:0;overflow-wrap:normal}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;margin:9px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e5f0f4;color:#15445d}
+ol,ul{padding-left:1.4em}
+details{padding:8px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--title);font-weight:650}
+@media(max-width:700px){main{padding:12px 9px}header,section{padding:17px 13px}.flow{grid-template-columns:1fr 1fr}.flow li+li::before{display:none}}
+@media print{body{background:white}main{padding:0}section,header{box-shadow:none}nav{display:none}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>企业 Text-to-SQL<br>Qwen3.5-9B 单卡训练与评测</h1>
+<p>在 Ubuntu 的一张 RTX 3090 上，把中文业务问题变成可执行 SQL。先做数据与评分，再以 QLoRA 微调 9B，最后对照训练前后的答题结果、推理显存和实际延迟。</p>
+<p class="muted">2026-12-05 · 自建演练数据 · 本地 Transformers 和 SQLite</p>
+<nav aria-label="报告目录"><a href="#scope">需求与架构</a><a href="#data">数据与判分</a><a href="#training">单卡训练</a><a href="#results">评测结果</a><a href="#run">复现</a><a href="#interview">面试复述</a></nav>
+</header>
+
+<section id="scope">
+<h2>1. 先确定模型要交付什么</h2>
+<p>例如问「哪些中心至少受理了 4 张工单？」模型拿到工单表和字段说明，生成带分组和筛选条件的 SQL。程序在只读演练库里执行，返回中心代码及工单数。模型还需要尊重输出列和排序要求，评测会核对这些细节。</p>
+<figure>
+<ol class="flow">
+<li><strong>定义业务口径</strong>问题、表关系、参考 SQL</li>
+<li><strong>按库拆分数据</strong>训练库 → 开发库 → 测试库</li>
+<li><strong>单卡训练</strong>4-bit 权重冻结 → 更新 LoRA</li>
+<li><strong>受控验收</strong>开关 adapter → 两份库判分 → 记录性能</li>
+</ol>
+<figcaption>数据库结构和问题作为模型输入，参考 SQL 提供训练监督。测试时，同一个提示只提供表结构与问题，模型生成结果另在独立数据库验收。</figcaption>
+</figure>
+<p class="callout">Project 02 做的是按权限和版本检索制度原文。这里把重点放到生成结构化查询、在数据库执行，以及验证领域微调带来的变化。</p>
+</section>
+
+<section id="data">
+<h2>2. 用数据库拆分验证泛化</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>数据集</th><th>内容</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>训练 · 144 题</td><td>零售订单、支付转账、理赔。问题和参考 SQL 由模板生成。</td><td>学习过滤、日期区间、关联、优先级排序、聚合和窗口查询。</td></tr>
+<tr><td>开发 · 10 题</td><td>账单和多笔回款，新表名及关联关系。题目单独编写。</td><td>保留为模型开发的回归入口。</td></tr>
+<tr><td>测试 · 24 题</td><td>客服工单、服务中心、等级与更新记录。独立编写，含已结单逾期口径。</td><td>测未见过的表结构及业务约束。</td></tr>
+</tbody>
+</table></div>
+<p>评测把同一句生成 SQL 放到两个不同数据种子的同结构库里跑。两份库的结果都对才计分。要求排序的题会逐行比较，其余按多重集合比较，保留重复行。每份标准 SQL 先执行验收。5 项评测器测试覆盖跨库划分、只读、排序、格式，以及只答对一份库的情况。</p>
+<div class="term"><b>为什么按执行结果打分。</b> 同一业务可以写出几种等价 SQL，例如用窗口函数取最近一条，也可以两段查询先选时间再打破并列。评测器比较结果，所以这些写法都能通过。两份数据仍不能形式化证明 SQL 永远等价。</div>
+<p class="links"><a href="../Project_03_企业Text-to-SQL训练与评测/text2sql/fixtures.py">业务模板和标准答案</a><a href="../Project_03_企业Text-to-SQL训练与评测/text2sql/evaluation.py">执行评分代码</a><a href="../Project_03_企业Text-to-SQL训练与评测/results/dataset.json">数据指纹与种子</a></p>
+</section>
+
+<section id="training">
+<h2>3. 一张 3090 怎么训练 9B</h2>
+<ol>
+<li><b>加载官方权重。</b> 下载并校验四个 Safetensors 分片。从 Qwen3.5-9B 取文本语言模型，视觉模块不进入训练。使用本机 venv 复用 CUDA PyTorch。</li>
+<li><b>冻结基座并加入 LoRA。</b> bitsandbytes 用 NF4 和双重量化保存支持量化的线性层权重，计算用 BF16。低秩矩阵插入注意力与 MLP 选定投影层，秩为 8。只有 adapter 接收优化器更新。</li>
+<li><b>只对目标 SQL 计算交叉熵。</b> 每个样本是聊天模板里的提示加参考 SQL，提示负责给条件。对目标第一个 token 的预测来自前一位置，依次训练到结束标记。代码只取这些位置的 logits。</li>
+<li><b>限制激活和批次。</b> 梯度检查点通过反向时重算前向减少保存的激活。每次只处理一个样本，累积四个样本再更新。QLoRA 解决权重显存，检查点和微批次控制训练激活。</li>
+</ol>
+<div class="callout"><b>本机实测。</b> 完成 36 次更新、144 次样本前反向，训练阶段耗时 180.7 秒。
+可训练参数 16,056,320，PyTorch 峰值已分配显存 13.42 GiB、峰值保留 15.10 GiB。
+训练里最长提示 258 token，最长目标 62 token。单卡可运行的结果由这套长度和批次条件得到。</div>
+<p class="links"><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen 官方模型卡</a><a href="https://huggingface.co/docs/peft/developer_guides/quantization">PEFT 量化微调</a><a href="../Project_03_企业Text-to-SQL训练与评测/text2sql/experiment.py">训练与对照代码</a><a href="../Project_03_企业Text-to-SQL训练与评测/results/training.json">逐步训练记录</a></p>
+</section>
+
+<section id="results">
+<h2>4. 训练完先看对照，再看具体错题</h2>
+<p>微调实验在同一份 NF4 基座上关闭和启用 adapter。两组用同一批问题、聊天模板、生成和判分设置。报告按执行错误、结果错误和格式错误区分落点。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>数据集</th><th>关闭 adapter</th><th>启用 adapter</th><th>准确率变化</th></tr></thead>
+<tbody><tr><td>开发集 · 账单库</td><td>6/10（60.0%）</td><td>6/10（60.0%）</td><td>+0.0 个百分点</td></tr><tr><td>测试集 · 客服库</td><td>9/24（37.5%）</td><td>12/24（50.0%）</td><td>+12.5 个百分点</td></tr></tbody>
+</table></div>
+<p>在这批客服题上启用 adapter 提高了通过率。样本量较小，改善范围应按题型和错例阅读。 测试集逐题修正 8 道，回退 5 道。</p>
+<h3>对照样本 T02</h3>
+<p>列出办理成本至少 5000 分的高优先级工单编号，按编号升序。</p>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>生成 SQL</th></tr></thead><tbody>
+<tr><td>关闭 · 结果不符</td><td><code>SELECT ticket_no
+FROM support_requests
+WHERE priority = &#x27;high&#x27;
+  AND handling_cents &gt;= 5000
+  AND closed_at IS NOT NULL
+  AND (julianday(closed_at) - julianday(opened_at)) * 24 * 60 &gt; promised_hours
+ORDER BY ticket_no ASC;</code></td></tr>
+<tr><td>启用 · 通过</td><td><code>SELECT ticket_no FROM support_requests WHERE priority=&#x27;high&#x27; AND handling_cents&gt;=5000 ORDER BY ticket_no</code></td></tr>
+<tr><td>参考写法</td><td><code>SELECT ticket_no FROM support_requests WHERE handling_cents&gt;=5000 AND priority=&#x27;high&#x27; ORDER BY ticket_no</code></td></tr>
+</tbody></table></div><p>回退例 <code>T10</code> 也需单独回看。它在打开 adapter 后的判分为「执行错误」。双库判分记录可定位哪些输入数据暴露了差异。</p>
+<h3>开发集总分相同，错误去向不同</h3>
+<p><code>D05</code> 的基线查询把回款表外键写成了 <code>receipts.invoice_no</code>，该列不存在。微调后使用了正确的 <code>receipts.invoice</code>。<code>D04</code> 则从正确回退。它用左连接保留了没有账单的单位，但用 <code>COUNT(*)</code> 把空匹配保留的那一行计为 1。这里应数右表的非空主键 <code>COUNT(i.invoice_no)</code>。</p>
+<h3>时间差算对大体，仍可能在严格边界上算错</h3>
+<p><code>T22</code> 问的是严格超过时限的工单。微调后的 SQL 用 <code>julianday()</code> 换算小时。浮点计算可能把恰好到线的记录推过边界，两份库分别多算了 3 件和 1 件。参考 SQL 用 <code>unixepoch()</code> 比较整数秒。这个例子展示了 SQL 可以执行、业务意图也抓到了，但结果仍需评测验证。</p>
+<h3>同一 adapter 的推理精度对照</h3>
+<p>依次加载两种推理精度，保持同一个 adapter、模板、测试集与生成设置。开发集一题预热后再测，延迟随生成长度变化。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>推理精度</th><th>客服测试</th><th>峰值已分配显存</th><th>生成 P50</th><th>生成 P95</th></tr></thead>
+<tbody><tr><td>4-bit NF4</td><td>12/24（50.0%）</td><td>7.34 GiB</td><td>2.02 s</td><td>4.05 s</td></tr><tr><td>BF16</td><td>12/24（50.0%）</td><td>16.84 GiB</td><td>1.41 s</td><td>2.56 s</td></tr></tbody>
+</table></div>
+<p>这张卡上，NF4 的峰值已分配显存少约 56%，BF16 的生成更快。两种精度的总正确数相同，数据库可执行数不同，NF4 为 17/24，BF16 为 21/24。此实验未分离解量化、算子实现和输出长度的耗时，因此按当前配置报告结果。</p>
+<p>数据量和模型选择服务于落地练习。当前只有虚构的几个数据库。样本大小、题型分布和读库约束都会影响准确率。实测是本机生成时延，覆盖提示编码和生成。线上并发、首 token 延迟、继续预训练和强化学习尚未验收。</p>
+<p class="links"><a href="../Project_03_企业Text-to-SQL训练与评测/results/comparison.json">逐题模型输出和判分</a><a href="../Project_03_企业Text-to-SQL训练与评测/results/precision.json">推理精度和显存记录</a></p>
+</section>
+
+<section id="run">
+<h2>5. 自己运行一次完整查询</h2>
+<p>进入项目目录后，加载已经训练保存的 adapter。命令行会展示生成 SQL、列数和实际返回行。使用虚构客服数据。</p>
+<pre><code>.venv/bin/python -m text2sql.ask --adapter runs/3090_qlora/adapter \
+  '哪些中心至少受理了 4 张工单？返回中心代码和数量，按代码升序。'</code></pre>
+<p>如果 SQLite 报时间函数缺失，优先核对命令所用 Python 的 <code>sqlite3.sqlite_version</code>。Ubuntu 自带 Python 的 SQLite 版本可能早于 <code>unixepoch()</code>，项目环境已验证为 3.53.4。遇到模型配置未识别，检查是否使用了项目的 Transformers 和官方权重目录。</p>
+<p class="links"><a href="../Project_03_企业Text-to-SQL训练与评测/README.md">环境与从头复现</a><a href="../Project_03_企业Text-to-SQL训练与评测/results/demo.json">实跑 SQL 和结果</a><a href="https://www.sqlite.org/releaselog/3_38_0.html">SQLite 函数版本</a></p>
+</section>
+
+<section id="interview">
+<h2>6. 面试时沿真实实验回答</h2>
+<details open><summary>你这个项目怎样证明模型学到了东西？</summary><p>我固定了测试题、提示、基座精度和生成参数，在同一模型上切换 LoRA，然后对照独立数据库上的执行结果。测试库的表结构没有出现在训练里，每题用两个数据种子再检查一次。我会报告整体数值，也会拿一个变好和一个仍失败的题解释原因。</p></details>
+<details><summary>为什么显存够用？QLoRA 和普通 LoRA 的作用分别是什么？</summary><p>LoRA 把需要更新的参数压到很小，优化器只维护这些参数。QLoRA 还用低精度存大部分冻结权重。训练中激活依然占显存，所以我用单样本微批次、梯度累积、检查点重算，以及只取目标位置的 logits。峰值显存用实际记录解释。</p></details>
+<details><summary>SQL 能跑但答案错了，先查哪里？</summary><p>先直接对照预期结果。多表关联容易引入重复行，月份边界容易多算一天，最近一笔需要确定并列顺序。区分是模型没读懂业务口径、表结构接错，还是评分器没覆盖等价写法。每个修复都要留反例进回归。</p></details>
+<details><summary>怎样继续验证强化学习？</summary><p>SQL 有可执行结果，可以先在小模型上把执行器接成奖励函数。先给对、错和空结果例子验证奖励的区分度，再跑少量更新，观察同组候选奖励差和梯度，最后在独立库比较 SFT 与 SFT 加 GRPO 的结果。</p></details>
+</section>
+</main>
+</body>
+</html>

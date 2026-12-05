@@ -1,0 +1,1023 @@
+{
+  "dataset_sha256": "4aa110cfa78e35e4cdeb85f05cfbda8e197f69d3ef90c5810eccee589b3d3743",
+  "adapter": "runs/3090_qlora/adapter",
+  "mode": "single request, warmed up",
+  "nf4": {
+    "summary": {
+      "cases": 24,
+      "correct": 12,
+      "execution_accuracy": 0.5,
+      "executable": 17,
+      "status_counts": {
+        "correct": 12,
+        "execution_error": 7,
+        "wrong_result": 5
+      },
+      "by_category": {
+        "date": {
+          "cases": 3,
+          "correct": 3
+        },
+        "filter": {
+          "cases": 3,
+          "correct": 3
+        },
+        "group": {
+          "cases": 3,
+          "correct": 3
+        },
+        "join": {
+          "cases": 5,
+          "correct": 1
+        },
+        "limit": {
+          "cases": 2,
+          "correct": 1
+        },
+        "sla": {
+          "cases": 3,
+          "correct": 0
+        },
+        "subquery": {
+          "cases": 3,
+          "correct": 1
+        },
+        "window": {
+          "cases": 2,
+          "correct": 0
+        }
+      },
+      "median_generation_seconds": 2.018,
+      "p95_generation_seconds": 4.049,
+      "peak_allocated_mib": 7518.3,
+      "peak_reserved_mib": 7608.0
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "schema": "service",
+        "category": "filter",
+        "question": "目前还有几个工单未结单？",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NULL",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NULL",
+        "seconds": 0.927,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T02",
+        "schema": "service",
+        "category": "filter",
+        "question": "列出办理成本至少 5000 分的高优先级工单编号，按编号升序。",
+        "sql": "SELECT ticket_no FROM support_requests WHERE handling_cents>=5000 AND priority='high' ORDER BY ticket_no",
+        "ordered": true,
+        "prediction": "SELECT ticket_no FROM support_requests WHERE priority='high' AND handling_cents>=5000 ORDER BY ticket_no",
+        "seconds": 1.889,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T03",
+        "schema": "service",
+        "category": "filter",
+        "question": "统计已关闭的普通优先级工单数量。",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND priority='normal'",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND priority='normal'",
+        "seconds": 1.348,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T04",
+        "schema": "service",
+        "category": "date",
+        "question": "2026 年 2 月新建的工单有几张？",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE opened_at>='2026-02-01' AND opened_at<'2026-03-01'",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE opened_at>='2026-02-01 00:00:00' AND opened_at<'2026-03-01 00:00:00'",
+        "seconds": 3.734,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T05",
+        "schema": "service",
+        "category": "date",
+        "question": "计算 2026 年 2 月新增工单的成本合计，单位分，没有记录取 0。",
+        "sql": "SELECT COALESCE(SUM(handling_cents),0) FROM support_requests WHERE opened_at>='2026-02-01' AND opened_at<'2026-03-01'",
+        "ordered": false,
+        "prediction": "SELECT COALESCE(SUM(handling_cents),0) FROM support_requests WHERE opened_at>='2026-02-01 00:00:00' AND opened_at<'2026-03-01 00:00:00'",
+        "seconds": 4.658,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T06",
+        "schema": "service",
+        "category": "date",
+        "question": "只返回 2026 年 3 月 1 日当天更新的数量。",
+        "sql": "SELECT COUNT(*) FROM ticket_updates WHERE logged_at>='2026-03-01' AND logged_at<'2026-03-02'",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM ticket_updates WHERE logged_at>='2026-03-01 00:00:00' AND logged_at<'2026-03-02 00:00:00'",
+        "seconds": 3.748,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T07",
+        "schema": "service",
+        "category": "group",
+        "question": "统计各个有工单的中心受理数量，给出中心代码、工单数，按代码升序。",
+        "sql": "SELECT center,COUNT(*) FROM support_requests GROUP BY center ORDER BY center",
+        "ordered": true,
+        "prediction": "SELECT center,COUNT(*) FROM support_requests GROUP BY center ORDER BY center",
+        "seconds": 1.103,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T08",
+        "schema": "service",
+        "category": "group",
+        "question": "哪些中心至少受理了 4 张工单？返回中心代码和数量，按代码升序。",
+        "sql": "SELECT center,COUNT(*) FROM support_requests GROUP BY center HAVING COUNT(*)>=4 ORDER BY center",
+        "ordered": true,
+        "prediction": "SELECT center,COUNT(*) FROM support_requests GROUP BY center HAVING COUNT(*)>=4 ORDER BY center",
+        "seconds": 1.488,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T09",
+        "schema": "service",
+        "category": "group",
+        "question": "按优先级统计未结单数量，只列有未结单的优先级，返回优先级和数量，按优先级升序。",
+        "sql": "SELECT priority,COUNT(*) FROM support_requests WHERE closed_at IS NULL GROUP BY priority ORDER BY priority",
+        "ordered": true,
+        "prediction": "SELECT priority,COUNT(*) FROM support_requests WHERE closed_at IS NULL GROUP BY priority ORDER BY priority",
+        "seconds": 1.476,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T10",
+        "schema": "service",
+        "category": "join",
+        "question": "列出每个服务中心的名称和受理工单数，没工单的要显示 0，按中心名称升序。",
+        "sql": "SELECT c.label,COUNT(s.ticket_no) FROM service_centers c LEFT JOIN support_requests s ON s.center=c.center_code GROUP BY c.center_code ORDER BY c.label",
+        "ordered": true,
+        "prediction": "SELECT s.label,COUNT(*) FROM service_centers s LEFT JOIN support_requests t ON t.center=s.center GROUP BY s.center ORDER BY s.label",
+        "seconds": 2.017,
+        "status": "execution_error",
+        "errors": [
+          "no such column: s.center",
+          "no such column: s.center"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T11",
+        "schema": "service",
+        "category": "join",
+        "question": "列出每个有工单的客户等级名称和办理成本总额（分），按等级名称升序。",
+        "sql": "SELECT c.title,SUM(s.handling_cents) FROM customer_tiers c JOIN support_requests s ON s.tier=c.tier_key GROUP BY c.tier_key ORDER BY c.title",
+        "ordered": true,
+        "prediction": "SELECT t.title,SUM(s.handling_cents) FROM support_requests s JOIN customer_tiers t ON s.tier=t.tier_key WHERE s.closed_at IS NOT NULL AND (s.closed_at-s.opened_at)>s.promised_hours GROUP BY t.tier ORDER BY t.title",
+        "seconds": 4.049,
+        "status": "execution_error",
+        "errors": [
+          "no such column: t.tier",
+          "no such column: t.tier"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T12",
+        "schema": "service",
+        "category": "join",
+        "question": "按区域统计工单数量，没工单的区域也算 0。返回区域和数量，按区域升序。",
+        "sql": "SELECT c.region,COUNT(s.ticket_no) FROM service_centers c LEFT JOIN support_requests s ON s.center=c.center_code GROUP BY c.region ORDER BY c.region",
+        "ordered": true,
+        "prediction": "SELECT s.region,COUNT(*) FROM service_centers s LEFT JOIN support_requests t ON t.center=s.center GROUP BY s.region ORDER BY s.region",
+        "seconds": 2.018,
+        "status": "execution_error",
+        "errors": [
+          "no such column: s.center",
+          "no such column: s.center"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T13",
+        "schema": "service",
+        "category": "join",
+        "question": "找出有电话更新的工单数量，重复更新的工单只计一次。电话渠道值为 phone。",
+        "sql": "SELECT COUNT(DISTINCT ticket) FROM ticket_updates WHERE channel='phone'",
+        "ordered": false,
+        "prediction": "SELECT COUNT(DISTINCT ticket) FROM ticket_updates WHERE channel='phone'",
+        "seconds": 1.172,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T14",
+        "schema": "service",
+        "category": "join",
+        "question": "按中心代码返回所有中心的工单更新次数，没更新的计 0。返回中心代码、次数，按代码升序。",
+        "sql": "SELECT c.center_code,COUNT(u.update_id) FROM service_centers c LEFT JOIN support_requests s ON s.center=c.center_code LEFT JOIN ticket_updates u ON u.ticket=s.ticket_no GROUP BY c.center_code ORDER BY c.center_code",
+        "ordered": true,
+        "prediction": "SELECT center,COALESCE(COUNT(*),0) FROM ticket_updates GROUP BY center ORDER BY center",
+        "seconds": 1.549,
+        "status": "execution_error",
+        "errors": [
+          "no such column: center",
+          "no such column: center"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T15",
+        "schema": "service",
+        "category": "subquery",
+        "question": "按编号升序列出从没记录过更新的工单号。",
+        "sql": "SELECT s.ticket_no FROM support_requests s WHERE NOT EXISTS(SELECT 1 FROM ticket_updates u WHERE u.ticket=s.ticket_no) ORDER BY s.ticket_no",
+        "ordered": true,
+        "prediction": "SELECT t.ticket_no FROM support_requests t WHERE NOT EXISTS (SELECT 1 FROM ticket_updates u WHERE u.ticket=t.ticket_no) ORDER BY t.ticket_no",
+        "seconds": 2.194,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T16",
+        "schema": "service",
+        "category": "subquery",
+        "question": "列出从未办理过高优先级工单的中心代码，按代码升序。",
+        "sql": "SELECT c.center_code FROM service_centers c WHERE NOT EXISTS(SELECT 1 FROM support_requests s WHERE s.center=c.center_code AND s.priority='high') ORDER BY c.center_code",
+        "ordered": true,
+        "prediction": "SELECT center FROM support_requests WHERE priority='normal' GROUP BY center HAVING COUNT(*)=ALL(SELECT COUNT(*) FROM support_requests WHERE priority='high' AND center=s.center) ORDER BY center",
+        "seconds": 2.64,
+        "status": "execution_error",
+        "errors": [
+          "near \"ALL\": syntax error",
+          "near \"ALL\": syntax error"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T17",
+        "schema": "service",
+        "category": "subquery",
+        "question": "有线上更新且还没结单的工单一共有多少张？线上渠道值为 web，每个工单只计一次。",
+        "sql": "SELECT COUNT(*) FROM support_requests s WHERE s.closed_at IS NULL AND EXISTS(SELECT 1 FROM ticket_updates u WHERE u.ticket=s.ticket_no AND u.channel='web')",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM ticket_updates WHERE ticket_no IN (SELECT ticket_no FROM support_requests WHERE closed_at IS NULL) AND channel='web'",
+        "seconds": 1.984,
+        "status": "execution_error",
+        "errors": [
+          "no such column: ticket_no",
+          "no such column: ticket_no"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T18",
+        "schema": "service",
+        "category": "limit",
+        "question": "办理成本最高的 3 张工单，输出工单号和成本分，成本相同编号小的排前面。",
+        "sql": "SELECT ticket_no,handling_cents FROM support_requests ORDER BY handling_cents DESC,ticket_no LIMIT 3",
+        "ordered": true,
+        "prediction": "SELECT ticket_no,handling_cents FROM support_requests ORDER BY handling_cents DESC,ticket_no LIMIT 3",
+        "seconds": 1.619,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T19",
+        "schema": "service",
+        "category": "limit",
+        "question": "列出最后打开的 4 张工单，只要编号，时间相同取编号更大的在前面。",
+        "sql": "SELECT ticket_no FROM support_requests ORDER BY opened_at DESC,ticket_no DESC LIMIT 4",
+        "ordered": true,
+        "prediction": "SELECT ticket_no FROM support_requests ORDER BY opened_at DESC,ticket_no LIMIT 4",
+        "seconds": 1.307,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T20",
+        "schema": "service",
+        "category": "window",
+        "question": "每个有工单的中心取最近打开的一件。时间相同取编号大的。返回中心代码和工单号，按中心代码升序。",
+        "sql": "WITH x AS (SELECT center,ticket_no,ROW_NUMBER() OVER(PARTITION BY center ORDER BY opened_at DESC,ticket_no DESC) rn FROM support_requests) SELECT center,ticket_no FROM x WHERE rn=1 ORDER BY center",
+        "ordered": true,
+        "prediction": "SELECT center,ticket_no FROM support_requests WHERE closed_at IS NOT NULL ORDER BY opened_at DESC,ticket_no LIMIT 1 UNION ALL SELECT center,ticket_no FROM support_requests WHERE closed_at IS NULL ORDER BY opened_at DESC,ticket_no LIMIT 1 ORDER BY center",
+        "seconds": 3.637,
+        "status": "execution_error",
+        "errors": [
+          "near \"ORDER\": syntax error",
+          "near \"ORDER\": syntax error"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T21",
+        "schema": "service",
+        "category": "window",
+        "question": "每个有工单的客户等级按成本选出最多两张工单，同成本优先小编号。输出等级代码、工单号，按等级和排名升序。",
+        "sql": "WITH x AS (SELECT tier,ticket_no,ROW_NUMBER() OVER(PARTITION BY tier ORDER BY handling_cents DESC,ticket_no) rn FROM support_requests) SELECT tier,ticket_no FROM x WHERE rn<=2 ORDER BY tier,rn",
+        "ordered": true,
+        "prediction": "SELECT tier,ticket_no,ROW_NUMBER() OVER(PARTITION BY tier ORDER BY handling_cents,ticket_no) AS r FROM support_requests WHERE closed_at IS NOT NULL AND handling_cents>promised_hours ORDER BY tier,r LIMIT 20",
+        "seconds": 3.446,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T22",
+        "schema": "service",
+        "category": "sla",
+        "question": "已结单的工单中，逾期工单有多少张？",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND unixepoch(closed_at)-unixepoch(opened_at)>promised_hours*3600",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND (julianday(closed_at)-julianday(opened_at))*24>promised_hours",
+        "seconds": 2.486,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T23",
+        "schema": "service",
+        "category": "sla",
+        "question": "列出每个有逾期工单的中心代码及逾期工单数量，按中心代码升序。",
+        "sql": "SELECT center,COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND unixepoch(closed_at)-unixepoch(opened_at)>promised_hours*3600 GROUP BY center ORDER BY center",
+        "ordered": true,
+        "prediction": "SELECT center,COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND (julianday(closed_at)-julianday(opened_at))*24>promised_hours GROUP BY center ORDER BY center",
+        "seconds": 3.007,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T24",
+        "schema": "service",
+        "category": "sla",
+        "question": "所有已结单工单中，恰好耗完承诺时限才结单的有几张？",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND unixepoch(closed_at)-unixepoch(opened_at)=promised_hours*3600",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE closed_at>='#{opened_at}' AND closed_at<datetime('#{opened_at}', '+'+CAST(promised_hours AS TEXT)||' hours')",
+        "seconds": 2.568,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "bf16": {
+    "summary": {
+      "cases": 24,
+      "correct": 12,
+      "execution_accuracy": 0.5,
+      "executable": 21,
+      "status_counts": {
+        "correct": 12,
+        "execution_error": 3,
+        "wrong_result": 9
+      },
+      "by_category": {
+        "date": {
+          "cases": 3,
+          "correct": 3
+        },
+        "filter": {
+          "cases": 3,
+          "correct": 3
+        },
+        "group": {
+          "cases": 3,
+          "correct": 3
+        },
+        "join": {
+          "cases": 5,
+          "correct": 1
+        },
+        "limit": {
+          "cases": 2,
+          "correct": 1
+        },
+        "sla": {
+          "cases": 3,
+          "correct": 0
+        },
+        "subquery": {
+          "cases": 3,
+          "correct": 1
+        },
+        "window": {
+          "cases": 2,
+          "correct": 0
+        }
+      },
+      "median_generation_seconds": 1.405,
+      "p95_generation_seconds": 2.558,
+      "peak_allocated_mib": 17243.6,
+      "peak_reserved_mib": 17284.0
+    },
+    "rows": [
+      {
+        "id": "T01",
+        "schema": "service",
+        "category": "filter",
+        "question": "目前还有几个工单未结单？",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NULL",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NULL",
+        "seconds": 0.696,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T02",
+        "schema": "service",
+        "category": "filter",
+        "question": "列出办理成本至少 5000 分的高优先级工单编号，按编号升序。",
+        "sql": "SELECT ticket_no FROM support_requests WHERE handling_cents>=5000 AND priority='high' ORDER BY ticket_no",
+        "ordered": true,
+        "prediction": "SELECT ticket_no FROM support_requests WHERE priority='high' AND handling_cents>=5000 ORDER BY ticket_no",
+        "seconds": 1.21,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T03",
+        "schema": "service",
+        "category": "filter",
+        "question": "统计已关闭的普通优先级工单数量。",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND priority='normal'",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND priority='normal'",
+        "seconds": 0.931,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T04",
+        "schema": "service",
+        "category": "date",
+        "question": "2026 年 2 月新建的工单有几张？",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE opened_at>='2026-02-01' AND opened_at<'2026-03-01'",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE opened_at>='2026-02-01 00:00:00' AND opened_at<'2026-03-01 00:00:00'",
+        "seconds": 2.539,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T05",
+        "schema": "service",
+        "category": "date",
+        "question": "计算 2026 年 2 月新增工单的成本合计，单位分，没有记录取 0。",
+        "sql": "SELECT COALESCE(SUM(handling_cents),0) FROM support_requests WHERE opened_at>='2026-02-01' AND opened_at<'2026-03-01'",
+        "ordered": false,
+        "prediction": "SELECT COALESCE(SUM(handling_cents),0) FROM support_requests WHERE opened_at>='2026-02-01 00:00:00' AND opened_at<'2026-03-01 00:00:00'",
+        "seconds": 2.981,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T06",
+        "schema": "service",
+        "category": "date",
+        "question": "只返回 2026 年 3 月 1 日当天更新的数量。",
+        "sql": "SELECT COUNT(*) FROM ticket_updates WHERE logged_at>='2026-03-01' AND logged_at<'2026-03-02'",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM ticket_updates WHERE logged_at>='2026-03-01 00:00:00' AND logged_at<'2026-03-02 00:00:00'",
+        "seconds": 2.558,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T07",
+        "schema": "service",
+        "category": "group",
+        "question": "统计各个有工单的中心受理数量，给出中心代码、工单数，按代码升序。",
+        "sql": "SELECT center,COUNT(*) FROM support_requests GROUP BY center ORDER BY center",
+        "ordered": true,
+        "prediction": "SELECT center,COUNT(*) FROM support_requests GROUP BY center ORDER BY center",
+        "seconds": 0.797,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T08",
+        "schema": "service",
+        "category": "group",
+        "question": "哪些中心至少受理了 4 张工单？返回中心代码和数量，按代码升序。",
+        "sql": "SELECT center,COUNT(*) FROM support_requests GROUP BY center HAVING COUNT(*)>=4 ORDER BY center",
+        "ordered": true,
+        "prediction": "SELECT center,COUNT(*) FROM support_requests GROUP BY center HAVING COUNT(*)>=4 ORDER BY center",
+        "seconds": 1.04,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T09",
+        "schema": "service",
+        "category": "group",
+        "question": "按优先级统计未结单数量，只列有未结单的优先级，返回优先级和数量，按优先级升序。",
+        "sql": "SELECT priority,COUNT(*) FROM support_requests WHERE closed_at IS NULL GROUP BY priority ORDER BY priority",
+        "ordered": true,
+        "prediction": "SELECT priority,COUNT(*) FROM support_requests WHERE closed_at IS NULL GROUP BY priority ORDER BY priority",
+        "seconds": 0.987,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T10",
+        "schema": "service",
+        "category": "join",
+        "question": "列出每个服务中心的名称和受理工单数，没工单的要显示 0，按中心名称升序。",
+        "sql": "SELECT c.label,COUNT(s.ticket_no) FROM service_centers c LEFT JOIN support_requests s ON s.center=c.center_code GROUP BY c.center_code ORDER BY c.label",
+        "ordered": true,
+        "prediction": "SELECT s.label,COUNT(*) FROM service_centers s LEFT JOIN support_requests t ON t.center=s.center GROUP BY s.center_code ORDER BY s.label",
+        "seconds": 1.418,
+        "status": "execution_error",
+        "errors": [
+          "no such column: s.center",
+          "no such column: s.center"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T11",
+        "schema": "service",
+        "category": "join",
+        "question": "列出每个有工单的客户等级名称和办理成本总额（分），按等级名称升序。",
+        "sql": "SELECT c.title,SUM(s.handling_cents) FROM customer_tiers c JOIN support_requests s ON s.tier=c.tier_key GROUP BY c.tier_key ORDER BY c.title",
+        "ordered": true,
+        "prediction": "SELECT t.title,SUM(s.handling_cents) FROM support_requests s JOIN customer_tiers t ON s.tier=t.tier_key WHERE s.closed_at IS NOT NULL GROUP BY t.tier_key ORDER BY t.title",
+        "seconds": 2.087,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T12",
+        "schema": "service",
+        "category": "join",
+        "question": "按区域统计工单数量，没工单的区域也算 0。返回区域和数量，按区域升序。",
+        "sql": "SELECT c.region,COUNT(s.ticket_no) FROM service_centers c LEFT JOIN support_requests s ON s.center=c.center_code GROUP BY c.region ORDER BY c.region",
+        "ordered": true,
+        "prediction": "SELECT s.region,COUNT(*) FROM service_centers s LEFT JOIN support_requests t ON t.center=s.center GROUP BY s.region ORDER BY s.region",
+        "seconds": 1.392,
+        "status": "execution_error",
+        "errors": [
+          "no such column: s.center",
+          "no such column: s.center"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T13",
+        "schema": "service",
+        "category": "join",
+        "question": "找出有电话更新的工单数量，重复更新的工单只计一次。电话渠道值为 phone。",
+        "sql": "SELECT COUNT(DISTINCT ticket) FROM ticket_updates WHERE channel='phone'",
+        "ordered": false,
+        "prediction": "SELECT COUNT(DISTINCT ticket) FROM ticket_updates WHERE channel='phone'",
+        "seconds": 0.83,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T14",
+        "schema": "service",
+        "category": "join",
+        "question": "按中心代码返回所有中心的工单更新次数，没更新的计 0。返回中心代码、次数，按代码升序。",
+        "sql": "SELECT c.center_code,COUNT(u.update_id) FROM service_centers c LEFT JOIN support_requests s ON s.center=c.center_code LEFT JOIN ticket_updates u ON u.ticket=s.ticket_no GROUP BY c.center_code ORDER BY c.center_code",
+        "ordered": true,
+        "prediction": "SELECT s.center,COUNT(u.update_id) FROM support_requests s LEFT JOIN ticket_updates u ON s.ticket_no=u.ticket GROUP BY s.center ORDER BY s.center",
+        "seconds": 1.544,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T15",
+        "schema": "service",
+        "category": "subquery",
+        "question": "按编号升序列出从没记录过更新的工单号。",
+        "sql": "SELECT s.ticket_no FROM support_requests s WHERE NOT EXISTS(SELECT 1 FROM ticket_updates u WHERE u.ticket=s.ticket_no) ORDER BY s.ticket_no",
+        "ordered": true,
+        "prediction": "SELECT ticket_no FROM support_requests WHERE NOT EXISTS (SELECT 1 FROM ticket_updates WHERE ticket_updates.ticket=support_requests.ticket_no) ORDER BY ticket_no",
+        "seconds": 1.471,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T16",
+        "schema": "service",
+        "category": "subquery",
+        "question": "列出从未办理过高优先级工单的中心代码，按代码升序。",
+        "sql": "SELECT c.center_code FROM service_centers c WHERE NOT EXISTS(SELECT 1 FROM support_requests s WHERE s.center=c.center_code AND s.priority='high') ORDER BY c.center_code",
+        "ordered": true,
+        "prediction": "SELECT center FROM support_requests WHERE priority='high' GROUP BY center HAVING COUNT(*)=0 ORDER BY center",
+        "seconds": 1.155,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T17",
+        "schema": "service",
+        "category": "subquery",
+        "question": "有线上更新且还没结单的工单一共有多少张？线上渠道值为 web，每个工单只计一次。",
+        "sql": "SELECT COUNT(*) FROM support_requests s WHERE s.closed_at IS NULL AND EXISTS(SELECT 1 FROM ticket_updates u WHERE u.ticket=s.ticket_no AND u.channel='web')",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM ticket_updates WHERE channel='web' AND NOT EXISTS (SELECT 1 FROM support_requests WHERE ticket=update_id AND closed_at IS NOT NULL)",
+        "seconds": 1.588,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T18",
+        "schema": "service",
+        "category": "limit",
+        "question": "办理成本最高的 3 张工单，输出工单号和成本分，成本相同编号小的排前面。",
+        "sql": "SELECT ticket_no,handling_cents FROM support_requests ORDER BY handling_cents DESC,ticket_no LIMIT 3",
+        "ordered": true,
+        "prediction": "SELECT ticket_no,handling_cents FROM support_requests ORDER BY handling_cents DESC,ticket_no LIMIT 3",
+        "seconds": 1.146,
+        "status": "correct",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "T19",
+        "schema": "service",
+        "category": "limit",
+        "question": "列出最后打开的 4 张工单，只要编号，时间相同取编号更大的在前面。",
+        "sql": "SELECT ticket_no FROM support_requests ORDER BY opened_at DESC,ticket_no DESC LIMIT 4",
+        "ordered": true,
+        "prediction": "SELECT ticket_no FROM ticket_updates ORDER BY logged_at DESC,ticket_no LIMIT 4",
+        "seconds": 0.916,
+        "status": "execution_error",
+        "errors": [
+          "no such column: ticket_no",
+          "no such column: ticket_no"
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T20",
+        "schema": "service",
+        "category": "window",
+        "question": "每个有工单的中心取最近打开的一件。时间相同取编号大的。返回中心代码和工单号，按中心代码升序。",
+        "sql": "WITH x AS (SELECT center,ticket_no,ROW_NUMBER() OVER(PARTITION BY center ORDER BY opened_at DESC,ticket_no DESC) rn FROM support_requests) SELECT center,ticket_no FROM x WHERE rn=1 ORDER BY center",
+        "ordered": true,
+        "prediction": "SELECT center,ticket_no FROM support_requests WHERE closed_at IS NOT NULL ORDER BY center,opened_at DESC,ticket_no DESC LIMIT 1",
+        "seconds": 1.374,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T21",
+        "schema": "service",
+        "category": "window",
+        "question": "每个有工单的客户等级按成本选出最多两张工单，同成本优先小编号。输出等级代码、工单号，按等级和排名升序。",
+        "sql": "WITH x AS (SELECT tier,ticket_no,ROW_NUMBER() OVER(PARTITION BY tier ORDER BY handling_cents DESC,ticket_no) rn FROM support_requests) SELECT tier,ticket_no FROM x WHERE rn<=2 ORDER BY tier,rn",
+        "ordered": true,
+        "prediction": "SELECT tier,ticket_no,ROW_NUMBER() OVER(PARTITION BY tier ORDER BY handling_cents,ticket_no) AS r FROM support_requests WHERE closed_at IS NOT NULL AND (closed_at-opened_at)>promised_hours ORDER BY tier,r LIMIT 20",
+        "seconds": 2.464,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T22",
+        "schema": "service",
+        "category": "sla",
+        "question": "已结单的工单中，逾期工单有多少张？",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND unixepoch(closed_at)-unixepoch(opened_at)>promised_hours*3600",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND (julianday(closed_at)-julianday(opened_at))*24*60>promised_hours",
+        "seconds": 1.835,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T23",
+        "schema": "service",
+        "category": "sla",
+        "question": "列出每个有逾期工单的中心代码及逾期工单数量，按中心代码升序。",
+        "sql": "SELECT center,COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND unixepoch(closed_at)-unixepoch(opened_at)>promised_hours*3600 GROUP BY center ORDER BY center",
+        "ordered": true,
+        "prediction": "SELECT center,COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND (closed_at-opened_at)>promised_hours GROUP BY center ORDER BY center",
+        "seconds": 1.541,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "T24",
+        "schema": "service",
+        "category": "sla",
+        "question": "所有已结单工单中，恰好耗完承诺时限才结单的有几张？",
+        "sql": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND unixepoch(closed_at)-unixepoch(opened_at)=promised_hours*3600",
+        "ordered": false,
+        "prediction": "SELECT COUNT(*) FROM support_requests WHERE closed_at IS NOT NULL AND (julianday(closed_at)-julianday(opened_at))*24*60=promised_hours",
+        "seconds": 1.835,
+        "status": "wrong_result",
+        "errors": [
+          null,
+          null
+        ],
+        "fixture_matches": [
+          false,
+          false
+        ]
+      }
+    ]
+  }
+}

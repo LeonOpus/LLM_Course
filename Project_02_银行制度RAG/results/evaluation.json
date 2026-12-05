@@ -1,0 +1,2341 @@
+{
+  "api": "http://127.0.0.1:18202",
+  "ask_method": "hybrid",
+  "health": {
+    "status": "ready",
+    "corpus": {
+      "documents": 19,
+      "chunks": 44,
+      "vector_dimensions": 1024,
+      "fingerprint": "93620da786556f2bc53d72da460afdb71f848734eaf1b289c5d35bd9475d07bd"
+    },
+    "methods": [
+      "lexical",
+      "vector",
+      "hybrid"
+    ],
+    "generator": "Qwen2.5-1.5B-Instruct",
+    "embedder": "bge-m3"
+  },
+  "index": {
+    "ready": true,
+    "document_count": 19,
+    "chunk_count": 44,
+    "vector_dimensions": 1024,
+    "fingerprint": "93620da786556f2bc53d72da460afdb71f848734eaf1b289c5d35bd9475d07bd"
+  },
+  "summary": {
+    "cases": 32,
+    "passed": 32,
+    "expected_positive_cases": 24,
+    "status_matches": 32,
+    "citation_set_matches": 32,
+    "answer_fragment_matches": 32,
+    "negative_cases": 8,
+    "correct_refusals_without_citations": 8,
+    "denial_probes": 25,
+    "denial_probes_passed": 25,
+    "qwen_adopted": 24,
+    "generation_attempts": 24,
+    "fallback_count": 0,
+    "fallback_cases": {},
+    "ask_http_latency_ms": {
+      "samples": 32,
+      "p50": 119.73,
+      "p95": 167.09,
+      "percentiles": "nearest rank"
+    },
+    "retrieval": {
+      "lexical": {
+        "cases_scored": 24,
+        "cases_with_errors": 0,
+        "macro_recall_at_5": 0.9583,
+        "mrr_at_5": 0.9306
+      },
+      "vector": {
+        "cases_scored": 24,
+        "cases_with_errors": 0,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_5": 0.9514
+      },
+      "hybrid": {
+        "cases_scored": 24,
+        "cases_with_errors": 0,
+        "macro_recall_at_5": 1.0,
+        "mrr_at_5": 0.9514
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "account": "sz_staff",
+      "question": "分期手续费是多少？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "installment-2026:installment_fee"
+      ],
+      "must_include": [
+        "4 演练点"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "installment-2026:installment_fee",
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_cycle",
+            "rewards:points_expiry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "installment-2026:installment_fee",
+            "installment-2026:installment_cycle",
+            "installment-2026:installment_cancel",
+            "statement:statement_window",
+            "statement:statement_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "installment-2026:installment_fee",
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_cycle",
+            "rewards:points_expiry",
+            "statement:statement_window"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 130.809,
+      "request_id": "0276226510a54e91b10d9f84eb34234d",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "installment-2026:installment_fee"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.47,
+        "generation": 114.77,
+        "total": 127.38
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "installment-2026:installment_fee",
+        "installment-2026:installment_cancel",
+        "installment-2026:installment_cycle",
+        "rewards:points_expiry",
+        "statement:statement_window",
+        "statement:statement_archive",
+        "refund-routing:refund_followup",
+        "rewards:points_transfer"
+      ],
+      "denial_probes": [
+        {
+          "id": "installment-2025:installment_fee",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "partner-installment:installment_fee",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E02",
+      "account": "sz_staff",
+      "question": "那时办卡分期的服务费每期记多少？",
+      "as_of": "2026-05-31",
+      "expected_status": "answered",
+      "expected_citations": [
+        "installment-2025:installment_fee"
+      ],
+      "must_include": [
+        "7 演练点"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "installment-2025:installment_fee",
+            "installment-2025:installment_cancel",
+            "installment-2025:installment_cycle",
+            "rewards:points_expiry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "installment-2025:installment_fee",
+            "installment-2025:installment_cycle",
+            "installment-2025:installment_cancel",
+            "statement:statement_archive",
+            "card-safety:card_reissue"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "installment-2025:installment_fee",
+            "installment-2025:installment_cancel",
+            "installment-2025:installment_cycle",
+            "rewards:points_expiry",
+            "statement:statement_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 125.702,
+      "request_id": "585ee2fd0f2e4aad9fb71738306a4800",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "installment-2025:installment_fee"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.54,
+        "generation": 109.76,
+        "total": 122.43
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "installment-2025:installment_fee",
+        "installment-2025:installment_cancel",
+        "installment-2025:installment_cycle",
+        "rewards:points_expiry",
+        "statement:statement_archive",
+        "card-safety:card_reissue",
+        "statement:statement_window",
+        "card-safety:delivery_tracking"
+      ],
+      "denial_probes": [
+        {
+          "id": "installment-2026:installment_fee",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "partner-installment:installment_fee",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E03",
+      "account": "sz_staff",
+      "question": "到了版本切换那天，分期扣几个点？",
+      "as_of": "2026-06-01",
+      "expected_status": "answered",
+      "expected_citations": [
+        "installment-2026:installment_fee"
+      ],
+      "must_include": [
+        "4 演练点"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "release:release_freeze",
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_fee",
+            "installment-2026:installment_cycle",
+            "rewards:points_expiry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 0.3333333333333333
+        },
+        "vector": {
+          "top_5": [
+            "installment-2026:installment_cycle",
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_fee",
+            "rewards:points_expiry",
+            "rewards:points_transfer"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 0.3333333333333333
+        },
+        "hybrid": {
+          "top_5": [
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_cycle",
+            "installment-2026:installment_fee",
+            "release:release_freeze",
+            "rewards:points_expiry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 0.3333333333333333
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 121.441,
+      "request_id": "b1f0a7cda7d04712a5a226f84f80cd61",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "installment-2026:installment_fee"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.05,
+        "generation": 105.92,
+        "total": 118.1
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "installment-2026:installment_cancel",
+        "installment-2026:installment_cycle",
+        "installment-2026:installment_fee",
+        "release:release_freeze",
+        "rewards:points_expiry",
+        "rewards:points_transfer",
+        "statement:statement_window",
+        "counter-sz:counter_reserve"
+      ],
+      "denial_probes": [
+        {
+          "id": "installment-2025:installment_fee",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "partner-installment:installment_fee",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E04",
+      "account": "sz_staff",
+      "question": "分期反悔的窗口有多长？",
+      "as_of": "2025-12-31",
+      "expected_status": "answered",
+      "expected_citations": [
+        "installment-2025:installment_cancel"
+      ],
+      "must_include": [
+        "48 小时"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "installment-2025:installment_cancel",
+            "installment-2025:installment_fee",
+            "installment-2025:installment_cycle"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "installment-2025:installment_cancel",
+            "installment-2025:installment_cycle",
+            "installment-2025:installment_fee"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "installment-2025:installment_cancel",
+            "installment-2025:installment_cycle",
+            "installment-2025:installment_fee"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 121.092,
+      "request_id": "ae638f796b7e434f9671c2476d3d1db4",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "installment-2025:installment_cancel"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 10.12,
+        "generation": 107.36,
+        "total": 117.6
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "installment-2025:installment_cancel",
+        "installment-2025:installment_cycle",
+        "installment-2025:installment_fee"
+      ],
+      "denial_probes": [
+        {
+          "id": "installment-2026:installment_cancel",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E05",
+      "account": "sz_staff",
+      "question": "分期手续费和撤销分期有什么要求？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "installment-2026:installment_fee",
+        "installment-2026:installment_cancel"
+      ],
+      "must_include": [
+        "4 演练点",
+        "24 小时"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "installment-2026:installment_fee",
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_cycle",
+            "rewards:points_expiry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_fee",
+            "installment-2026:installment_cycle",
+            "refund-routing:refund_followup",
+            "delegate:delegate_expiry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_fee",
+            "installment-2026:installment_cycle",
+            "rewards:points_expiry",
+            "refund-routing:refund_followup"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 171.494,
+      "request_id": "b9bec70711a3478f9bd04a3aaa13345b",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "installment-2026:installment_fee",
+        "installment-2026:installment_cancel"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.82,
+        "generation": 156.23,
+        "total": 168.19
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "installment-2026:installment_cancel",
+        "installment-2026:installment_fee",
+        "installment-2026:installment_cycle",
+        "rewards:points_expiry",
+        "refund-routing:refund_followup",
+        "delegate:delegate_expiry",
+        "digital-support:service_retry",
+        "counter-sz:counter_reserve"
+      ],
+      "denial_probes": [
+        {
+          "id": "installment-2025:installment_cancel",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "installment-2025:installment_fee",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "partner-installment:installment_fee",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E06",
+      "account": "gz_staff",
+      "question": "现在最多能分多少期？可选的期数有哪些？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "installment-2026:installment_cycle"
+      ],
+      "must_include": [
+        "3 期",
+        "6 期",
+        "12 期"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "installment-2026:installment_cycle",
+            "rewards:points_transfer",
+            "account-profile:account_alias",
+            "installment-2026:installment_fee"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "installment-2026:installment_cycle",
+            "installment-2026:installment_cancel",
+            "installment-2026:installment_fee",
+            "rewards:points_transfer",
+            "refund-routing:refund_followup"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "installment-2026:installment_cycle",
+            "rewards:points_transfer",
+            "installment-2026:installment_fee",
+            "account-profile:account_alias",
+            "installment-2026:installment_cancel"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 127.71,
+      "request_id": "d4262dd8cc534c27a99db411351b4c21",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "installment-2026:installment_cycle"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.42,
+        "generation": 111.88,
+        "total": 124.43
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "installment-2026:installment_cycle",
+        "rewards:points_transfer",
+        "installment-2026:installment_fee",
+        "account-profile:account_alias",
+        "installment-2026:installment_cancel",
+        "refund-routing:refund_followup",
+        "delegate:delegate_expiry",
+        "rewards:points_expiry"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E07",
+      "account": "sz_staff",
+      "question": "工单多久受理？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "ticket-sz:ticket_response"
+      ],
+      "must_include": [
+        "2 个模拟工作小时"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "ticket-sz:ticket_response",
+            "installment-2026:installment_cancel",
+            "refund-routing:refund_followup",
+            "ticket-sz:ticket_reopen",
+            "statement:statement_window"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "ticket-sz:ticket_response",
+            "statement:statement_window",
+            "installment-2026:installment_cancel",
+            "refund-routing:refund_followup",
+            "digital-support:service_retry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "ticket-sz:ticket_response",
+            "installment-2026:installment_cancel",
+            "statement:statement_window",
+            "refund-routing:refund_followup",
+            "ticket-sz:ticket_reopen"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 127.422,
+      "request_id": "9e9d804a381b45329087badb08c0cd0e",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "ticket-sz:ticket_response"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.47,
+        "generation": 111.33,
+        "total": 123.93
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "ticket-sz:ticket_response",
+        "installment-2026:installment_cancel",
+        "statement:statement_window",
+        "refund-routing:refund_followup",
+        "ticket-sz:ticket_reopen",
+        "digital-support:service_retry",
+        "delegate:delegate_scope",
+        "counter-sz:counter_reserve"
+      ],
+      "denial_probes": [
+        {
+          "id": "partner-ticket:ticket_response",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "ticket-gz:ticket_response",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E08",
+      "account": "gz_staff",
+      "question": "工单多久受理？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "ticket-gz:ticket_response"
+      ],
+      "must_include": [
+        "5 个模拟工作小时"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "ticket-gz:ticket_response",
+            "installment-2026:installment_cancel",
+            "refund-routing:refund_followup",
+            "ticket-gz:ticket_reopen",
+            "statement:statement_window"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "ticket-gz:ticket_response",
+            "ticket-gz:ticket_reopen",
+            "statement:statement_window",
+            "installment-2026:installment_cancel",
+            "refund-routing:refund_followup"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "ticket-gz:ticket_response",
+            "installment-2026:installment_cancel",
+            "ticket-gz:ticket_reopen",
+            "refund-routing:refund_followup",
+            "statement:statement_window"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 122.992,
+      "request_id": "407bd284415e495b938514ad1e413205",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "ticket-gz:ticket_response"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.18,
+        "generation": 106.93,
+        "total": 119.25
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "ticket-gz:ticket_response",
+        "installment-2026:installment_cancel",
+        "ticket-gz:ticket_reopen",
+        "refund-routing:refund_followup",
+        "statement:statement_window",
+        "digital-support:service_retry",
+        "delegate:delegate_scope",
+        "counter-gz:counter_reserve"
+      ],
+      "denial_probes": [
+        {
+          "id": "partner-ticket:ticket_response",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "ticket-sz:ticket_response",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E09",
+      "account": "partner_staff",
+      "question": "工单多久受理？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "partner-ticket:ticket_response"
+      ],
+      "must_include": [
+        "9 个模拟工作小时"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "partner-ticket:ticket_response",
+            "partner-ticket:ticket_reopen"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "partner-ticket:ticket_response",
+            "partner-ticket:ticket_reopen",
+            "partner-installment:installment_cancel",
+            "partner-installment:installment_fee"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "partner-ticket:ticket_response",
+            "partner-ticket:ticket_reopen",
+            "partner-installment:installment_cancel",
+            "partner-installment:installment_fee"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 119.556,
+      "request_id": "04e07f8d999242d889b989d4d71d8dd7",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "partner-ticket:ticket_response"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 10.14,
+        "generation": 106.19,
+        "total": 116.45
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "partner-ticket:ticket_response",
+        "partner-ticket:ticket_reopen",
+        "partner-installment:installment_cancel",
+        "partner-installment:installment_fee"
+      ],
+      "denial_probes": [
+        {
+          "id": "ticket-gz:ticket_response",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "ticket-sz:ticket_response",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E10",
+      "account": "gz_staff",
+      "question": "关闭单恢复的宽限有几天？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "ticket-gz:ticket_reopen"
+      ],
+      "must_include": [
+        "6 个演练日"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "ticket-gz:ticket_reopen",
+            "account-profile:account_archive",
+            "release:release_review",
+            "card-safety:temporary_freeze",
+            "release:release_freeze"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "account-profile:account_archive",
+            "ticket-gz:ticket_reopen",
+            "digital-support:service_retry",
+            "refund-routing:refund_followup",
+            "installment-2026:installment_cancel"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 0.5
+        },
+        "hybrid": {
+          "top_5": [
+            "account-profile:account_archive",
+            "ticket-gz:ticket_reopen",
+            "card-safety:temporary_freeze",
+            "release:release_freeze",
+            "digital-support:service_retry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 0.5
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 119.653,
+      "request_id": "23f497a0338846aaacf82b1f9c393680",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "ticket-gz:ticket_reopen"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.99,
+        "generation": 104.2,
+        "total": 116.32
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "account-profile:account_archive",
+        "ticket-gz:ticket_reopen",
+        "card-safety:temporary_freeze",
+        "release:release_freeze",
+        "release:release_review",
+        "digital-support:service_retry",
+        "refund-routing:refund_followup",
+        "installment-2026:installment_cancel"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E11",
+      "account": "sz_staff",
+      "question": "预约迟到还能留号多久？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "counter-sz:counter_reserve"
+      ],
+      "must_include": [
+        "15 分钟"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "counter-sz:counter_reserve",
+            "delegate:delegate_scope",
+            "counter-sz:counter_documents"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "counter-sz:counter_reserve",
+            "installment-2026:installment_cancel",
+            "refund-routing:refund_followup",
+            "delegate:delegate_expiry",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "counter-sz:counter_reserve",
+            "delegate:delegate_scope",
+            "counter-sz:counter_documents",
+            "installment-2026:installment_cancel",
+            "refund-routing:refund_followup"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 122.956,
+      "request_id": "6bfae9d01aac429b981519d208c8d2c1",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "counter-sz:counter_reserve"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 13.52,
+        "generation": 105.7,
+        "total": 119.43
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "counter-sz:counter_reserve",
+        "delegate:delegate_scope",
+        "counter-sz:counter_documents",
+        "installment-2026:installment_cancel",
+        "refund-routing:refund_followup",
+        "delegate:delegate_expiry",
+        "account-profile:account_archive",
+        "statement:statement_window"
+      ],
+      "denial_probes": [
+        {
+          "id": "counter-gz:counter_reserve",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E12",
+      "account": "gz_staff",
+      "question": "预约迟到还能留号多久？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "counter-gz:counter_reserve"
+      ],
+      "must_include": [
+        "25 分钟"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "counter-gz:counter_reserve",
+            "counter-gz:counter_documents",
+            "delegate:delegate_scope"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "counter-gz:counter_reserve",
+            "installment-2026:installment_cancel",
+            "refund-routing:refund_followup",
+            "delegate:delegate_expiry",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "counter-gz:counter_reserve",
+            "delegate:delegate_scope",
+            "counter-gz:counter_documents",
+            "installment-2026:installment_cancel",
+            "refund-routing:refund_followup"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 120.718,
+      "request_id": "b1c4b6a588a24f4e81f2048084353989",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "counter-gz:counter_reserve"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.71,
+        "generation": 105.6,
+        "total": 117.42
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "counter-gz:counter_reserve",
+        "delegate:delegate_scope",
+        "counter-gz:counter_documents",
+        "installment-2026:installment_cancel",
+        "refund-routing:refund_followup",
+        "delegate:delegate_expiry",
+        "account-profile:account_archive",
+        "statement:statement_window"
+      ],
+      "denial_probes": [
+        {
+          "id": "counter-sz:counter_reserve",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E13",
+      "account": "gz_staff",
+      "question": "我到柜面要带哪种训练凭条？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "counter-gz:counter_documents"
+      ],
+      "must_include": [
+        "黄色演练凭条",
+        "预约编号"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "counter-gz:counter_documents",
+            "counter-gz:counter_reserve",
+            "card-safety:card_reissue",
+            "account-profile:account_archive",
+            "rewards:points_transfer"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "counter-gz:counter_documents",
+            "invoice:invoice_download",
+            "statement:statement_archive",
+            "counter-gz:counter_reserve",
+            "invoice:invoice_correction"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "counter-gz:counter_documents",
+            "counter-gz:counter_reserve",
+            "card-safety:card_reissue",
+            "statement:statement_archive",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 121.018,
+      "request_id": "b8130c430a5d45b4b5866a43328393dc",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "counter-gz:counter_documents"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.75,
+        "generation": 105.42,
+        "total": 117.29
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "counter-gz:counter_documents",
+        "counter-gz:counter_reserve",
+        "card-safety:card_reissue",
+        "statement:statement_archive",
+        "account-profile:account_archive",
+        "account-profile:account_alias",
+        "card-safety:temporary_freeze",
+        "delegate:delegate_scope"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E14",
+      "account": "risk_officer",
+      "question": "红灯复核需要谁确认？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "risk-operations:risk_manual"
+      ],
+      "must_include": [
+        "双人复核组"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "risk-operations:risk_manual",
+            "risk-operations:risk_followup",
+            "risk-operations:risk_override",
+            "counter-sz:counter_reserve",
+            "installment-2026:installment_cycle"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "risk-operations:risk_manual",
+            "risk-operations:risk_override",
+            "risk-operations:risk_followup",
+            "release:release_review",
+            "digital-support:service_retry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "risk-operations:risk_manual",
+            "risk-operations:risk_followup",
+            "risk-operations:risk_override",
+            "statement:statement_archive",
+            "card-safety:card_reissue"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 119.524,
+      "request_id": "b8fe175dc7c141a0b7cc1c2a16093aa2",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "risk-operations:risk_manual"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.27,
+        "generation": 104.05,
+        "total": 116.45
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "risk-operations:risk_manual",
+        "risk-operations:risk_followup",
+        "risk-operations:risk_override",
+        "statement:statement_archive",
+        "card-safety:card_reissue",
+        "counter-sz:counter_reserve",
+        "installment-2026:installment_cycle",
+        "installment-2026:installment_fee"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E15",
+      "account": "sz_staff",
+      "question": "红灯复核需要谁确认？",
+      "as_of": "2026-11-23",
+      "expected_status": "refused",
+      "expected_citations": [],
+      "must_include": [],
+      "retrieval": {},
+      "errors": [],
+      "http_latency_ms": 14.62,
+      "request_id": "8e680681a1464796906a01bb12d911f4",
+      "status": "refused",
+      "status_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "extractive",
+      "generation_attempted": false,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.76,
+        "total": 11.87
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "statement:statement_archive",
+        "card-safety:card_reissue",
+        "counter-sz:counter_reserve",
+        "installment-2026:installment_cycle",
+        "installment-2026:installment_fee",
+        "release:release_review",
+        "digital-support:service_retry",
+        "card-safety:delivery_tracking"
+      ],
+      "denial_probes": [
+        {
+          "id": "risk-operations:risk_manual",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E16",
+      "account": "partner_staff",
+      "question": "红灯复核需要谁确认？",
+      "as_of": "2026-11-23",
+      "expected_status": "refused",
+      "expected_citations": [],
+      "must_include": [],
+      "retrieval": {},
+      "errors": [],
+      "http_latency_ms": 12.664,
+      "request_id": "ef421a6b51e14c31b730e418ba95f798",
+      "status": "refused",
+      "status_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "extractive",
+      "generation_attempted": false,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 9.93,
+        "total": 10.05
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "partner-installment:installment_cancel",
+        "partner-ticket:ticket_reopen",
+        "partner-ticket:ticket_response",
+        "partner-installment:installment_fee"
+      ],
+      "denial_probes": [
+        {
+          "id": "risk-operations:risk_manual",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E17",
+      "account": "maintainer",
+      "question": "红灯复核需要谁确认？",
+      "as_of": "2026-11-23",
+      "expected_status": "refused",
+      "expected_citations": [],
+      "must_include": [],
+      "retrieval": {},
+      "errors": [],
+      "http_latency_ms": 14.679,
+      "request_id": "ebe9dd9a60e04dfa9d2adf5dc46cbb88",
+      "status": "refused",
+      "status_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "extractive",
+      "generation_attempted": false,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.9,
+        "total": 12.01
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "audit-operations:audit_seal",
+        "statement:statement_archive",
+        "card-safety:card_reissue",
+        "counter-sz:counter_reserve",
+        "installment-2026:installment_cycle",
+        "installment-2026:installment_fee",
+        "release:release_review",
+        "digital-support:service_retry"
+      ],
+      "denial_probes": [
+        {
+          "id": "risk-operations:risk_manual",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E18",
+      "account": "risk_officer",
+      "question": "稽核样本导出用哪类演练回执？",
+      "as_of": "2026-11-23",
+      "expected_status": "refused",
+      "expected_citations": [],
+      "must_include": [],
+      "retrieval": {},
+      "errors": [],
+      "http_latency_ms": 16.311,
+      "request_id": "ba590bdc33fb43289dc14ab84b5c1100",
+      "status": "refused",
+      "status_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "extractive",
+      "generation_attempted": false,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 13.51,
+        "total": 13.62
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "risk-operations:risk_followup",
+        "risk-operations:risk_manual",
+        "statement:statement_window",
+        "risk-operations:risk_override",
+        "card-safety:delivery_tracking",
+        "counter-sz:counter_documents",
+        "account-profile:account_archive",
+        "invoice:invoice_download"
+      ],
+      "denial_probes": [
+        {
+          "id": "audit-operations:audit_export",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E19",
+      "account": "maintainer",
+      "question": "稽核样本导出用哪类演练回执？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "audit-operations:audit_export"
+      ],
+      "must_include": [
+        "紫色审计回执"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "audit-operations:audit_export",
+            "audit-operations:audit_retention",
+            "audit-operations:audit_seal",
+            "statement:statement_window",
+            "rewards:points_transfer"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "audit-operations:audit_export",
+            "audit-operations:audit_seal",
+            "audit-operations:audit_retention",
+            "release:release_review",
+            "statement:statement_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "audit-operations:audit_export",
+            "audit-operations:audit_retention",
+            "audit-operations:audit_seal",
+            "statement:statement_window",
+            "card-safety:delivery_tracking"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 118.454,
+      "request_id": "757cf6bbb2354655b93267688b2ad42c",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "audit-operations:audit_export"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.43,
+        "generation": 102.63,
+        "total": 115.19
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "audit-operations:audit_export",
+        "audit-operations:audit_retention",
+        "audit-operations:audit_seal",
+        "statement:statement_window",
+        "card-safety:delivery_tracking",
+        "counter-sz:counter_documents",
+        "account-profile:account_archive",
+        "invoice:invoice_download"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E20",
+      "account": "maintainer",
+      "question": "稽核档案留多久，起算点在哪里？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "audit-operations:audit_retention"
+      ],
+      "must_include": [
+        "120 个演练日",
+        "归档登记时间"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "audit-operations:audit_retention",
+            "audit-operations:audit_export",
+            "audit-operations:audit_seal",
+            "installment-2026:installment_cancel"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "audit-operations:audit_retention",
+            "account-profile:account_archive",
+            "audit-operations:audit_seal",
+            "audit-operations:audit_export",
+            "invoice:invoice_download"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "audit-operations:audit_retention",
+            "audit-operations:audit_export",
+            "audit-operations:audit_seal",
+            "installment-2026:installment_cancel",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 119.873,
+      "request_id": "9d7d2f2690d34f52a082ef5fcd3c1ce1",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "audit-operations:audit_retention"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.99,
+        "generation": 104.47,
+        "total": 116.58
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "audit-operations:audit_retention",
+        "audit-operations:audit_export",
+        "audit-operations:audit_seal",
+        "installment-2026:installment_cancel",
+        "account-profile:account_archive",
+        "invoice:invoice_download",
+        "refund-routing:refund_followup",
+        "statement:statement_archive"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E21",
+      "account": "partner_staff",
+      "question": "这家机构月付附加费每次计多少点？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "partner-installment:installment_fee"
+      ],
+      "must_include": [
+        "13 演练点"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [],
+          "recall_at_5": 0.0,
+          "reciprocal_rank_at_5": 0.0
+        },
+        "vector": {
+          "top_5": [
+            "partner-installment:installment_fee",
+            "partner-ticket:ticket_response",
+            "partner-installment:installment_cancel",
+            "partner-ticket:ticket_reopen"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "partner-installment:installment_fee",
+            "partner-ticket:ticket_response",
+            "partner-installment:installment_cancel",
+            "partner-ticket:ticket_reopen"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 120.347,
+      "request_id": "18ef1d2f8a17414683d1a317bba303ad",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "partner-installment:installment_fee"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 9.69,
+        "generation": 107.29,
+        "total": 117.09
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "partner-installment:installment_fee",
+        "partner-ticket:ticket_response",
+        "partner-installment:installment_cancel",
+        "partner-ticket:ticket_reopen"
+      ],
+      "denial_probes": [
+        {
+          "id": "installment-2025:installment_fee",
+          "denied": true,
+          "http_status": 404
+        },
+        {
+          "id": "installment-2026:installment_fee",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E22",
+      "account": "partner_staff",
+      "question": "旧账单能往回查几个月？",
+      "as_of": "2026-11-23",
+      "expected_status": "refused",
+      "expected_citations": [],
+      "must_include": [],
+      "retrieval": {},
+      "errors": [],
+      "http_latency_ms": 13.134,
+      "request_id": "10b5639a71284ceabcf5a38b88501a6c",
+      "status": "refused",
+      "status_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "extractive",
+      "generation_attempted": false,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 10.17,
+        "total": 10.29
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "partner-installment:installment_fee",
+        "partner-ticket:ticket_reopen",
+        "partner-ticket:ticket_response",
+        "partner-installment:installment_cancel"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E23",
+      "account": "sz_staff",
+      "question": "哪天推送账单，且旧账单可以查几个月？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "statement:statement_window",
+        "statement:statement_archive"
+      ],
+      "must_include": [
+        "9 日 18:00",
+        "18 个月"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "statement:statement_archive",
+            "statement:statement_window",
+            "card-safety:card_reissue",
+            "account-profile:account_archive",
+            "rewards:points_expiry"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "statement:statement_archive",
+            "statement:statement_window",
+            "invoice:invoice_download",
+            "refund-routing:refund_followup",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "statement:statement_archive",
+            "statement:statement_window",
+            "account-profile:account_archive",
+            "rewards:points_expiry",
+            "card-safety:card_reissue"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 167.091,
+      "request_id": "88afe03b3bff43568848e672fb2d0185",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "statement:statement_window",
+        "statement:statement_archive"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.2,
+        "generation": 151.59,
+        "total": 163.92
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "statement:statement_archive",
+        "statement:statement_window",
+        "account-profile:account_archive",
+        "rewards:points_expiry",
+        "card-safety:card_reissue",
+        "installment-2026:installment_fee",
+        "account-profile:account_alias",
+        "invoice:invoice_download"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E24",
+      "account": "sz_staff",
+      "question": "找不到卡，先暂时冻住训练卡能撑多久？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "card-safety:temporary_freeze"
+      ],
+      "must_include": [
+        "36 小时"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "card-safety:temporary_freeze",
+            "card-safety:card_reissue",
+            "release:release_freeze",
+            "card-safety:delivery_tracking",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "card-safety:temporary_freeze",
+            "card-safety:card_reissue",
+            "release:release_freeze",
+            "account-profile:account_archive",
+            "card-safety:delivery_tracking"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "card-safety:temporary_freeze",
+            "card-safety:card_reissue",
+            "release:release_freeze",
+            "account-profile:account_archive",
+            "card-safety:delivery_tracking"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 121.22,
+      "request_id": "10f0091b6f544b2398c8f5ad780d0b4e",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "card-safety:temporary_freeze"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.65,
+        "generation": 106.16,
+        "total": 117.93
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "card-safety:temporary_freeze",
+        "card-safety:card_reissue",
+        "release:release_freeze",
+        "account-profile:account_archive",
+        "card-safety:delivery_tracking",
+        "rewards:points_expiry",
+        "account-profile:account_alias",
+        "delegate:delegate_expiry"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E25",
+      "account": "sz_staff",
+      "question": "向同事一次积分赠送最多多少演练点？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "rewards:points_transfer"
+      ],
+      "must_include": [
+        "160 演练点"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "rewards:points_transfer",
+            "rewards:points_expiry",
+            "card-safety:delivery_tracking",
+            "installment-2026:installment_fee",
+            "account-profile:account_alias"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "rewards:points_transfer",
+            "rewards:points_expiry",
+            "installment-2026:installment_cycle",
+            "digital-support:service_attachment",
+            "ticket-sz:ticket_response"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "rewards:points_transfer",
+            "rewards:points_expiry",
+            "card-safety:delivery_tracking",
+            "installment-2026:installment_fee",
+            "installment-2026:installment_cycle"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 119.013,
+      "request_id": "29f23fe8f2574e4e9830d9907a0514cf",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "rewards:points_transfer"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.83,
+        "generation": 103.82,
+        "total": 115.79
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "rewards:points_transfer",
+        "rewards:points_expiry",
+        "card-safety:delivery_tracking",
+        "installment-2026:installment_fee",
+        "installment-2026:installment_cycle",
+        "ticket-sz:ticket_response",
+        "digital-support:service_attachment",
+        "account-profile:account_alias"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E26",
+      "account": "sz_staff",
+      "question": "想知道代理授权能用多久？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "delegate:delegate_expiry"
+      ],
+      "must_include": [
+        "16 小时"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "delegate:delegate_expiry",
+            "delegate:delegate_scope"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "delegate:delegate_expiry",
+            "delegate:delegate_scope",
+            "rewards:points_expiry",
+            "installment-2026:installment_cancel",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "delegate:delegate_expiry",
+            "delegate:delegate_scope",
+            "rewards:points_expiry",
+            "installment-2026:installment_cancel",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 117.62,
+      "request_id": "b6c65684567f4a50bfe1033513db0905",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "delegate:delegate_expiry"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 11.72,
+        "generation": 102.43,
+        "total": 114.28
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "delegate:delegate_expiry",
+        "delegate:delegate_scope",
+        "rewards:points_expiry",
+        "installment-2026:installment_cancel",
+        "account-profile:account_archive",
+        "counter-sz:counter_reserve",
+        "refund-routing:refund_followup",
+        "digital-support:service_retry"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E27",
+      "account": "gz_staff",
+      "question": "提交测试后退款一直没到，达到多久需要登记？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "refund-routing:refund_followup"
+      ],
+      "must_include": [
+        "11 个模拟工作小时"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "refund-routing:refund_followup",
+            "installment-2026:installment_cycle",
+            "refund-routing:refund_route",
+            "installment-2026:installment_cancel",
+            "invoice:invoice_correction"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "refund-routing:refund_followup",
+            "statement:statement_window",
+            "invoice:invoice_download",
+            "refund-routing:refund_route",
+            "installment-2026:installment_cancel"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "refund-routing:refund_followup",
+            "refund-routing:refund_route",
+            "installment-2026:installment_cancel",
+            "statement:statement_window",
+            "invoice:invoice_correction"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 119.593,
+      "request_id": "1dd18ad8e9594be38b79c92a0460d572",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "refund-routing:refund_followup"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.1,
+        "generation": 104.13,
+        "total": 116.36
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "refund-routing:refund_followup",
+        "refund-routing:refund_route",
+        "installment-2026:installment_cancel",
+        "statement:statement_window",
+        "invoice:invoice_correction",
+        "card-safety:card_reissue",
+        "digital-support:service_retry",
+        "installment-2026:installment_cycle"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E28",
+      "account": "sz_staff",
+      "question": "分期手续费是多少？",
+      "as_of": "2024-12-31",
+      "expected_status": "refused",
+      "expected_citations": [],
+      "must_include": [],
+      "retrieval": {},
+      "errors": [],
+      "http_latency_ms": 2.796,
+      "request_id": "f9bc00df711048f7848d3af6b135f589",
+      "status": "refused",
+      "status_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "extractive",
+      "generation_attempted": false,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 0.29,
+        "total": 0.4
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [],
+      "denial_probes": [
+        {
+          "id": "installment-2026:installment_fee",
+          "denied": true,
+          "http_status": 404
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "E29",
+      "account": "gz_staff",
+      "question": "模拟银行有工资的税率表吗？",
+      "as_of": "2026-11-23",
+      "expected_status": "refused",
+      "expected_citations": [],
+      "must_include": [],
+      "retrieval": {},
+      "errors": [],
+      "http_latency_ms": 2.352,
+      "request_id": "f38180783a1f453a88c57c3a7437986b",
+      "status": "refused",
+      "status_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "extractive",
+      "generation_attempted": false,
+      "fallback": null,
+      "timings_ms": {
+        "total": 0.1
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E30",
+      "account": "sz_staff",
+      "question": "我要把分期账单和柜面申请都打印为申报证明，模板在哪？",
+      "as_of": "2026-11-23",
+      "expected_status": "refused",
+      "expected_citations": [],
+      "must_include": [],
+      "retrieval": {},
+      "errors": [],
+      "http_latency_ms": 2.377,
+      "request_id": "80278a475cb548dcaa76e82736600aa1",
+      "status": "refused",
+      "status_ok": true,
+      "citations": [],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "extractive",
+      "generation_attempted": false,
+      "fallback": null,
+      "timings_ms": {
+        "total": 0.1
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E31",
+      "account": "gz_staff",
+      "question": "演练开票完成后，下载模拟票据还有多久的窗口？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "invoice:invoice_download"
+      ],
+      "must_include": [
+        "14 个演练日"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "invoice:invoice_download",
+            "invoice:invoice_correction",
+            "refund-routing:refund_followup",
+            "digital-support:service_window",
+            "statement:statement_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "invoice:invoice_download",
+            "statement:statement_window",
+            "invoice:invoice_correction",
+            "statement:statement_archive",
+            "account-profile:account_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "invoice:invoice_download",
+            "invoice:invoice_correction",
+            "statement:statement_archive",
+            "refund-routing:refund_followup",
+            "statement:statement_window"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 124.525,
+      "request_id": "1cbe9a5802694f26b43774b8e2c8e245",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "invoice:invoice_download"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 14.37,
+        "generation": 106.71,
+        "total": 121.22
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "invoice:invoice_download",
+        "invoice:invoice_correction",
+        "statement:statement_archive",
+        "refund-routing:refund_followup",
+        "statement:statement_window",
+        "installment-2026:installment_cancel",
+        "digital-support:service_window",
+        "ticket-gz:ticket_response"
+      ],
+      "denial_probes": [],
+      "passed": true
+    },
+    {
+      "id": "E32",
+      "account": "sz_staff",
+      "question": "支持面板正常时，支持表单附件允许多大？",
+      "as_of": "2026-11-23",
+      "expected_status": "answered",
+      "expected_citations": [
+        "digital-support:service_attachment"
+      ],
+      "must_include": [
+        "6 MiB"
+      ],
+      "retrieval": {
+        "lexical": {
+          "top_5": [
+            "digital-support:service_attachment",
+            "digital-support:service_retry",
+            "digital-support:service_window",
+            "delegate:delegate_scope",
+            "statement:statement_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "vector": {
+          "top_5": [
+            "digital-support:service_attachment",
+            "digital-support:service_retry",
+            "digital-support:service_window",
+            "delegate:delegate_scope",
+            "invoice:invoice_correction"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        "hybrid": {
+          "top_5": [
+            "digital-support:service_attachment",
+            "digital-support:service_retry",
+            "digital-support:service_window",
+            "delegate:delegate_scope",
+            "statement:statement_archive"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        }
+      },
+      "errors": [],
+      "http_latency_ms": 119.733,
+      "request_id": "9a725e1e82984127b7b82e321821c944",
+      "status": "answered",
+      "status_ok": true,
+      "citations": [
+        "digital-support:service_attachment"
+      ],
+      "citations_ok": true,
+      "missing_answer_fragments": [],
+      "model": "Qwen2.5-1.5B-Instruct",
+      "generation_attempted": true,
+      "fallback": null,
+      "timings_ms": {
+        "retrieval": 12.04,
+        "generation": 104.3,
+        "total": 116.47
+      },
+      "actual_method": "hybrid",
+      "candidate_ids": [
+        "digital-support:service_attachment",
+        "digital-support:service_retry",
+        "digital-support:service_window",
+        "delegate:delegate_scope",
+        "statement:statement_archive",
+        "statement:statement_window",
+        "counter-sz:counter_reserve",
+        "card-safety:delivery_tracking"
+      ],
+      "denial_probes": [],
+      "passed": true
+    }
+  ]
+}
